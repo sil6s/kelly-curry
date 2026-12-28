@@ -1,9 +1,11 @@
+import Link from 'next/link';
 import { SectionEyebrow } from './Atoms';
 import styles from '../styles/Website.module.css';
 
 const CATEGORIES = [
   {
     label: 'Anxiety & Stress',
+    href: '/specialties/anxiety-therapy',
     items: [
       'Worry and overthinking',
       'Panic and fear',
@@ -13,6 +15,7 @@ const CATEGORIES = [
   },
   {
     label: 'Relationships',
+    href: '/services/couples-therapy',
     items: [
       'Communication patterns',
       'Conflict and tension',
@@ -22,6 +25,7 @@ const CATEGORIES = [
   },
   {
     label: 'Life Transitions',
+    href: '/specialties/life-transitions',
     items: [
       'Career and identity shifts',
       'Grief and loss',
@@ -31,6 +35,7 @@ const CATEGORIES = [
   },
   {
     label: 'Burnout & Overwhelm',
+    href: '/specialties/stress-and-burnout',
     items: [
       'Emotional exhaustion',
       'Difficulty feeling present',
@@ -40,6 +45,7 @@ const CATEGORIES = [
   },
   {
     label: 'Self-Esteem & Identity',
+    href: '/specialties/self-esteem-therapy',
     items: [
       'Self-worth and confidence',
       'Purpose and direction',
@@ -49,6 +55,7 @@ const CATEGORIES = [
   },
   {
     label: 'Depression & Trauma',
+    href: '/specialties',
     items: [
       'Persistent low mood',
       'Trauma-informed support',
@@ -77,7 +84,9 @@ export default function HelpWith() {
         <div className={styles['kbc-helpwith-categories']}>
           {CATEGORIES.map((cat) => (
             <div key={cat.label} className={styles['kbc-helpwith-cat']}>
-              <div className={styles['kbc-helpwith-cat-label']}>{cat.label}</div>
+              <h3 className={styles['kbc-helpwith-cat-label']}>
+                <Link href={cat.href}>{cat.label}</Link>
+              </h3>
               <ul className={styles['kbc-helpwith-cat-list']}>
                 {cat.items.map((item) => (
                   <li key={item}>{item}</li>

@@ -16,6 +16,7 @@ import {
   type ServiceDetail,
   type ServiceSlug,
 } from '../data/serviceDetails';
+import type { LinkCard } from '../data/content';
 import styles from '../styles/Website.module.css';
 
 const IMAGE_BY_SLUG: Record<ServiceSlug, StaticImageData> = {
@@ -58,8 +59,7 @@ function schemaFor(service: ServiceDetail) {
         name: `${service.title} with Kelly Baker Curry, MSW, MEd, LCSW`,
         url,
         provider: {
-          '@type': 'Person',
-          name: 'Kelly Baker Curry, MSW, MEd, LCSW',
+          '@id': 'https://kbc-therapy.com/#business',
         },
         areaServed: [
           'Fort Thomas, KY',
@@ -91,7 +91,13 @@ function schemaFor(service: ServiceDetail) {
   };
 }
 
-export default function ServiceDetailPage({ slug }: { slug: string }) {
+export default function ServiceDetailPage({
+  slug,
+  focusCards,
+}: {
+  slug: string;
+  focusCards: LinkCard[];
+}) {
   const service = getServiceDetail(slug);
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [activeInteractive, setActiveInteractive] = useState(0);
@@ -248,10 +254,6 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
               {service.supportItems.map((item) => (
                 <div className={styles['kbc-support-card']} key={item}>
                   <h3>{item}</h3>
-                  <p>
-                    A focused place to slow down, name what is happening, and
-                    consider what kind of support would help.
-                  </p>
                 </div>
               ))}
             </div>
@@ -427,10 +429,6 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
                 <div className={styles['kbc-begin-step']} key={step}>
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <h3>{step}</h3>
-                  <p>
-                    The early work is paced carefully so the next step is clear
-                    enough to feel grounded and useful.
-                  </p>
                 </div>
               ))}
             </div>
@@ -529,6 +527,17 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
               Explore related therapy services
             </h2>
             <div className={styles['kbc-support-card-grid']}>
+              {focusCards.map((card) => (
+                <a
+                  key={card.href}
+                  href={card.href}
+                  className={styles['kbc-support-card']}
+                >
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                  <span>Learn more</span>
+                </a>
+              ))}
               {relatedServices.map((related) => (
                 <a
                   key={related.slug}

@@ -45,25 +45,25 @@ const SUPPORT_AREAS = [
   {
     title: 'Individual Therapy',
     body: 'Support for anxiety, grief, trauma, depression, self-understanding, and life transitions.',
-    href: '/services#individual-therapy',
+    href: '/services/individual-therapy',
     cta: 'Learn about individual therapy',
   },
   {
     title: 'Couples Therapy',
     body: 'A space to work through communication patterns, trust, conflict, disconnection, and repair.',
-    href: '/services#couples-therapy',
+    href: '/services/couples-therapy',
     cta: 'Learn about couples therapy',
   },
   {
     title: 'Family Therapy',
     body: 'Support for families navigating conflict, transition, parenting stress, or relationship strain.',
-    href: '/services#family-therapy',
+    href: '/services/family-therapy',
     cta: 'Learn about family therapy',
   },
   {
     title: 'Co-parenting Therapy',
     body: 'Focused support for co-parents who need clearer communication, boundaries, and steadier shared decisions.',
-    href: '/services#co-parenting-therapy',
+    href: '/services/coparenting-therapy',
     cta: 'Learn about co-parenting therapy',
   },
 ];

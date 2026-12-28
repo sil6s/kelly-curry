@@ -11,6 +11,24 @@ const serviceLinks = [
   { label: 'Coparenting Therapy', href: '/services/coparenting-therapy' },
 ];
 
+const specialtyLinks = [
+  { label: 'Anxiety', href: '/specialties/anxiety-therapy' },
+  { label: 'Depression', href: '/specialties/depression-therapy' },
+  { label: 'Grief', href: '/specialties/grief-counseling' },
+  { label: 'Trauma', href: '/specialties/trauma-therapy' },
+  { label: 'Life Transitions', href: '/specialties/life-transitions' },
+  { label: 'Stress & Burnout', href: '/specialties/stress-and-burnout' },
+  { label: 'Self-Esteem', href: '/specialties/self-esteem-therapy' },
+  { label: 'Premarital', href: '/specialties/premarital-counseling' },
+];
+
+const resourceLinks = [
+  { label: 'Forms & First Visit', href: '/patient-resources' },
+  { label: 'Fees & Insurance', href: '/fees-insurance' },
+  { label: 'Online Therapy', href: '/online-therapy' },
+  { label: 'Therapy Guides', href: '/resources' },
+];
+
 const links: Array<{
   label: string;
   href: string;
@@ -18,8 +36,9 @@ const links: Array<{
 }> = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services', children: serviceLinks },
+  { label: 'Specialties', href: '/specialties', children: specialtyLinks },
   { label: 'Approach', href: '/approach' },
-  { label: 'Patient Resources', href: '/patient-resources' },
+  { label: 'Resources', href: '/resources', children: resourceLinks },
   { label: 'Contact', href: '/contact' },
 ];
 

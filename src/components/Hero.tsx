@@ -12,10 +12,10 @@ export default function Hero({
     <section className={styles['kbc-hero']} id="top">
       <div className={styles['kbc-hero-grid']}>
         <div className={styles['kbc-hero-text']}>
-          <SectionEyebrow>Talk Therapy in Fort Thomas, Kentucky</SectionEyebrow>
+          <SectionEyebrow>Individuals, Couples, Families &amp; Co-parents</SectionEyebrow>
           <h1 className={styles['kbc-h1']}>
-            A calm, supportive space to <em>heal</em>, grow, and feel more like
-            yourself.
+            Therapy in Fort Thomas, Kentucky: a calm space to <em>heal</em> and
+            grow.
           </h1>
           <p className={styles['kbc-hero-body']}>
             Kelly Baker Curry, MSW, MEd, LCSW provides therapy in Fort Thomas,

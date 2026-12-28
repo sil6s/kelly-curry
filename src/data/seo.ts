@@ -1,4 +1,7 @@
-export const SITE_URL = 'https://kbc-therapy.com';
+import type { ContentPage } from './content/types';
+import { EMAIL, PHONE, SITE_URL } from './practice';
+
+export { SITE_URL };
 
 export const homeFaq = [
   {
@@ -38,6 +41,29 @@ export const servicesFaq = [
     question: 'What concerns can therapy help with?',
     answer:
       'Therapy may support anxiety, grief, trauma, depression, relationship stress, family conflict, communication concerns, life transitions, and emotional overwhelm.',
+  },
+];
+
+export const feesFaq = [
+  {
+    question: 'How much does therapy with Kelly cost?',
+    answer:
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
+  },
+  {
+    question: 'Does Kelly take insurance?',
+    answer:
+      'Insurance may be available for individual therapy, and Kelly is in network with several insurers. Benefits and eligibility may need to be verified before an appointment is confirmed.',
+  },
+  {
+    question: 'Is couples or family therapy covered by insurance?',
+    answer:
+      'No. Couples, family, and coparenting therapy are private-pay services at this practice and are not billed through insurance.',
+  },
+  {
+    question: 'Can I use out-of-network benefits?',
+    answer:
+      'Kelly can provide a superbill for you to submit to your insurer. Your plan decides whether it reimburses you and how much.',
   },
 ];
 
@@ -89,6 +115,64 @@ export function breadcrumbSchema(
   };
 }
 
+/** Structured data for a content page. `crumbs` excludes Home. */
+export function contentSchema(
+  page: ContentPage,
+  crumbs: Array<{ name: string; path: string }>,
+) {
+  const url = `${SITE_URL}${page.path}`;
+  const kelly = { '@id': `${SITE_URL}/#kelly` };
+  const business = { '@id': `${SITE_URL}/#business` };
+
+  let main: Record<string, unknown>;
+  if (page.kind === 'article') {
+    // Credited to the practice, not to Kelly, until she has reviewed the text.
+    main = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: page.h1,
+      description: page.metaDescription,
+      image: `${SITE_URL}/og.png`,
+      mainEntityOfPage: url,
+      datePublished: page.updated,
+      dateModified: page.updated,
+      author: business,
+      publisher: business,
+    };
+  } else if (page.kind === 'approach') {
+    main = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: page.h1,
+      description: page.metaDescription,
+      url,
+      dateModified: page.updated,
+      about: page.name,
+    };
+  } else {
+    main = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: page.name,
+      serviceType: page.kind === 'specialty' ? page.name : 'Psychotherapy',
+      description: page.metaDescription,
+      url,
+      provider: [business, kelly],
+      areaServed:
+        page.kind === 'area' ? page.name : ['Kentucky', 'Ohio'],
+    };
+  }
+
+  return [
+    main,
+    faqSchema(page.faq),
+    breadcrumbSchema([
+      { name: 'Home', url: SITE_URL },
+      ...crumbs.map((c) => ({ name: c.name, url: `${SITE_URL}${c.path}` })),
+    ]),
+  ];
+}
+
 export const siteSchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -106,10 +190,20 @@ export const siteSchema = {
       '@id': `${SITE_URL}/#business`,
       name: 'Kelly Baker Curry, LCSW',
       url: SITE_URL,
-      image: `${SITE_URL}/icon.svg`,
+      image: `${SITE_URL}/og.png`,
       logo: `${SITE_URL}/icon.svg`,
-      telephone: '(859) 555-0102',
-      email: 'contact@kbc-therapy.com',
+      ...(PHONE ? { telephone: PHONE } : {}),
+      email: EMAIL,
+      hasMap:
+        'https://www.google.com/maps/search/?api=1&query=337%20Tower%20Hill%20Road%20Fort%20Thomas%20KY%2041075',
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+          opens: '09:00',
+          closes: '18:00',
+        },
+      ],
       priceRange: '$150-$225',
       description:
         'Kelly Baker Curry, MSW, MEd, LCSW provides individual therapy, couples therapy, family therapy, and coparenting therapy in Fort Thomas, Kentucky, serving clients in Kentucky and Ohio.',
@@ -187,10 +281,28 @@ export const siteSchema = {
       name: 'Kelly Baker Curry',
       honorificSuffix: 'MSW, MEd, LCSW',
       jobTitle: 'Licensed Clinical Social Worker',
+      url: `${SITE_URL}/about`,
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'license',
+          name: 'Licensed Clinical Social Worker (LCSW), Kentucky',
+          identifier: '254927',
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'license',
+          name: 'Licensed Independent Social Worker (LISW), Ohio',
+          identifier: 'I.2304547',
+        },
+      ],
       worksFor: {
         '@id': `${SITE_URL}/#business`,
       },
-      alumniOf: 'Northern Kentucky University',
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Northern Kentucky University',
+      },
       areaServed: [
         'Fort Thomas, KY',
         'Northern Kentucky',

@@ -106,6 +106,7 @@ const AUDIENCES = [
 const TOOLS = [
   {
     title: 'Cognitive Behavioral Therapy, CBT',
+    href: '/approach/cognitive-behavioral-therapy',
     plain:
       'CBT helps clients notice how thoughts, emotions, behaviors, and stress responses influence each other.',
     helpfulFor: ['Anxiety', 'Depression', 'Self-criticism', 'Recurring patterns'],
@@ -114,6 +115,7 @@ const TOOLS = [
   },
   {
     title: 'Acceptance and Commitment Therapy, ACT',
+    href: '/approach/acceptance-and-commitment-therapy',
     plain:
       'ACT helps clients make room for difficult emotions while moving toward choices that reflect their values.',
     helpfulFor: ['Avoidance', 'Anxiety', 'Grief', 'Stuckness', 'Life transitions'],
@@ -122,6 +124,7 @@ const TOOLS = [
   },
   {
     title: 'Emotionally Focused Therapy, EFT',
+    href: '/approach/emotionally-focused-therapy',
     plain:
       'EFT helps individuals, couples, and families understand emotional patterns and attachment needs.',
     helpfulFor: ['Couples conflict', 'Disconnection', 'Trust', 'Emotional reactivity'],
@@ -130,6 +133,7 @@ const TOOLS = [
   },
   {
     title: 'Relational and Cognitive Processing',
+    href: '/specialties/trauma-therapy',
     plain:
       'This work explores how past experiences, relationships, beliefs, and trauma shape how clients see themselves and relate to others.',
     helpfulFor: ['Trauma', 'Grief', 'Relationship patterns', 'Identity', 'Family history'],
@@ -527,6 +531,9 @@ export default function ApproachPage() {
                       <span>What this can look like in session</span>
                       <p>{tool.inSession}</p>
                     </div>
+                    <a href={tool.href} className={styles['kbc-link-quiet']}>
+                      Learn more about this approach
+                    </a>
                   </div>
                 </details>
               ))}

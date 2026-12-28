@@ -1,4 +1,5 @@
 import { SectionEyebrow } from './Atoms';
+import { PHONE } from '../data/practice';
 import styles from '../styles/Website.module.css';
 
 export default function Office() {
@@ -80,8 +81,12 @@ export default function Office() {
           <div className={styles['kbc-info-label']}>Contact</div>
           <div className={styles['kbc-info-value']}>
             contact@kbc-therapy.com
-            <br />
-            (859) 555 0102
+            {PHONE ? (
+              <>
+                <br />
+                {PHONE}
+              </>
+            ) : null}
           </div>
         </div>
       </div>

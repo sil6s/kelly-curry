@@ -10,6 +10,7 @@ import LogoMark from '../components/LogoMark';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
   DIRECTIONS_URL,
   MAP_EMBED_URL,
   OFFICE_ADDRESS_LINE_1,
@@ -218,8 +219,9 @@ export default function ContactPage() {
                 </span>
               </a>
 
+              {CONTACT_PHONE && CONTACT_PHONE_HREF ? (
               <a
-                href={`tel:${CONTACT_PHONE.replace(/\D/g, '').replace(/^/, '+1')}`}
+                href={CONTACT_PHONE_HREF}
                 className={styles['kbc-contact-option-card']}
               >
                 <div className={styles['kbc-contact-option-icon']}>
@@ -248,6 +250,7 @@ export default function ContactPage() {
                   Call now →
                 </span>
               </a>
+              ) : null}
 
               <button
                 type="button"
