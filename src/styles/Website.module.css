@@ -21,9 +21,9 @@
   --cream: #f5f0e8;
   --linen: #ede8df;
   --charcoal: #2e2b26;
-  --muted: #7a7570;
+  --muted: #6b6660;
   --footer-dark: #28241f;
-  --clay: #8f7458;
+  --clay: #7a6147;
   --clay-dark: #735a43;
   --sage: #7d8c76;
   --dusty-rose: #8f6258;
@@ -734,7 +734,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: #c2a98c;
   margin-top: 8px;
 }
 .kbc-footer-col-head {
@@ -742,7 +742,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: #c2a98c;
   font-weight: 500;
   margin-bottom: 22px;
 }
@@ -1253,7 +1253,6 @@
   gap: 6px;
   flex: 1;
   position: relative;
-  opacity: 0.38;
 }
 .kbc-step-item::after {
   content: '';
@@ -1266,12 +1265,6 @@
 }
 .kbc-step-item:last-child::after {
   display: none;
-}
-.kbc-step-item-active {
-  opacity: 1;
-}
-.kbc-step-item-done {
-  opacity: 0.7;
 }
 .kbc-step-num {
   width: 28px;
@@ -1296,8 +1289,8 @@
   background: var(--white);
 }
 .kbc-step-item-done .kbc-step-num {
-  background: var(--sage);
-  border-color: var(--sage);
+  background: #5f6e58;
+  border-color: #5f6e58;
   color: var(--white);
 }
 .kbc-step-label {
@@ -1309,6 +1302,7 @@
   white-space: nowrap;
 }
 .kbc-step-item-active .kbc-step-label {
+  font-weight: 700;
   color: var(--charcoal);
 }
 .kbc-step-heading {
@@ -2656,7 +2650,7 @@
 .kbc-card-number {
   font-family: var(--font-display);
   font-size: 1.65rem;
-  color: rgba(143, 116, 88, 0.55);
+  color: var(--clay);
   line-height: 1;
   margin-bottom: 18px;
 }
@@ -2834,7 +2828,7 @@
   font-family: var(--font-display);
   font-size: 1.65rem;
   line-height: 1;
-  color: rgba(143, 116, 88, 0.58);
+  color: var(--clay);
   margin-bottom: 18px;
 }
 .kbc-timeline-card h4,
@@ -3011,7 +3005,7 @@
   font-family: var(--font-display);
   font-size: 2rem;
   line-height: 1;
-  color: rgba(143, 116, 88, 0.58);
+  color: var(--clay);
   margin-bottom: 24px;
 }
 .kbc-start-option-grid {

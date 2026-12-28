@@ -37,7 +37,7 @@ export default function SiteShell() {
             Individuals, Couples, Families &amp; Co-parents
           </SectionEyebrow>
           <h1 className={styles['kbc-h1']}>
-            Therapy in Fort&nbsp;Thomas, Kentucky
+            Therapy in Fort&nbsp;Thomas, Kentucky{' '}
             <span className={styles['kbc-hero-sub']}>
               A calm space to <em>heal</em> and grow.
             </span>

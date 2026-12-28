@@ -354,7 +354,12 @@ export default function ConsultationFlow({
         only.
       </p>
 
-      <div className={styles['kbc-steps-bar']}>
+      <div
+        className={styles['kbc-steps-bar']}
+        role="group"
+        aria-label={`Step ${step} of ${STEP_LABELS.length}`}
+        tabIndex={0}
+      >
         {STEP_LABELS.map((label, i) => {
           const n = i + 1;
           const isDone = n < step;
@@ -384,6 +389,8 @@ export default function ConsultationFlow({
           value={form.companyWebsite}
           onChange={(e) => set('companyWebsite', e.target.value)}
           className={styles['kbc-honeypot']}
+          aria-hidden="true"
+          aria-label="Leave this field empty"
           tabIndex={-1}
           autoComplete="off"
         />

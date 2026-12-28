@@ -15,6 +15,11 @@ export default function PhotoHero({
   position?: string;
   children: ReactNode;
 }) {
+  // The photo is cropped to fill the space, so a wide photo is drawn wider than
+  // its frame. Ask for that width, or browsers pick a file that looks soft.
+  const ratio = photo.width / photo.height;
+  const sizes = `(max-width: 880px) max(100vw, ${Math.ceil(300 * ratio)}px), max(52vw, ${Math.ceil(640 * ratio)}px)`;
+
   return (
     <section className={styles['kbc-photo-hero']}>
       <div className={styles['kbc-photo-hero-copy']}>{children}</div>
@@ -25,7 +30,11 @@ export default function PhotoHero({
           fill
           style={{ objectFit: 'cover', objectPosition: position }}
           placeholder="blur"
-          sizes="(max-width: 880px) 100vw, 52vw"
+          sizes={sizes}
+          quality={82}
+          // Decode before painting. Otherwise the opening zoom on the homepage
+          // can start with an empty frame when the photo is already cached.
+          decoding="sync"
           priority
         />
       </div>

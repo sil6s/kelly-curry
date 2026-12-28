@@ -126,6 +126,8 @@ export default function MessageForm() {
         value={generalForm.companyWebsite}
         onChange={(e) => setField('companyWebsite', e.target.value)}
         className={styles['kbc-honeypot']}
+        aria-hidden="true"
+        aria-label="Leave this field empty"
         tabIndex={-1}
         autoComplete="off"
       />
