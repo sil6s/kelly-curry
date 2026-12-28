@@ -1,28 +1,113 @@
-'use client';
-
 import Image, { type StaticImageData } from 'next/image';
-import { useState } from 'react';
-import healingHero from '../assets/images/healing-hero.jpg';
+import Link from 'next/link';
 import coupleHealing from '../assets/images/couple-healing.jpg';
-import therapyStock from '../assets/images/therapy-stock.jpg';
-import healingHands from '../assets/images/healing-hands.jpg';
-import ConsultationModal from './ConsultationModal';
-import Footer from './Footer';
-import Header from './Header';
-import { SectionEyebrow } from './Atoms';
+import familyInMeadow from '../assets/images/family-in-meadow.jpg';
+import familySunset from '../assets/images/family-sunset.jpg';
+import fatherCarrying from '../assets/images/father-carrying-children.jpg';
+import handsHeart from '../assets/images/hands-sharing-heart.jpg';
+import hillside from '../assets/images/sitting-on-hillside.jpg';
+import holdingHands from '../assets/images/holding-hands.jpg';
+import openArms from '../assets/images/open-arms-field.jpg';
+import sessionPhoto from '../assets/images/therapy-stock.jpg';
+import yellowField from '../assets/images/woman-in-yellow-field.jpg';
+import type { LinkCard } from '../data/content';
+import { PHONE, PHONE_HREF } from '../data/practice';
 import {
   getServiceDetail,
-  serviceDetails,
+  type Heading,
   type ServiceDetail,
   type ServiceSlug,
 } from '../data/serviceDetails';
+import { SectionEyebrow } from './Atoms';
+import CtaBand from './CtaBand';
+import { GardenArt, GrowthArt, type GardenScene } from './Illustrations';
+import InsuranceLogos from './InsuranceLogos';
+import MeetStrip from './MeetStrip';
+import PageShell, { RequestButton } from './PageShell';
+import PhotoHero from './PhotoHero';
+import RichText from './RichText';
+import SoftIcon, { type SoftIconName } from './SoftIcon';
+import { KentuckyArt, StoryIcon, type StoryIconName } from './StoryArt';
 import styles from '../styles/Website.module.css';
 
-const IMAGE_BY_SLUG: Record<ServiceSlug, StaticImageData> = {
-  'individual-therapy': healingHero,
-  'couples-therapy': coupleHealing,
-  'family-therapy': therapyStock,
-  'coparenting-therapy': healingHands,
+type Photo = { src: StaticImageData; alt: string; position?: string };
+
+type Look = {
+  hero: Photo;
+  side: Photo;
+  work: Photo;
+  scene: GardenScene;
+  /** One for each reason, in order. */
+  icons: SoftIconName[];
+};
+
+const LOOKS: Record<ServiceSlug, Look> = {
+  'individual-therapy': {
+    hero: {
+      src: yellowField,
+      alt: 'Woman in a cream sweater looking out over a field of yellow flowers',
+    },
+    side: {
+      src: hillside,
+      alt: 'Person sitting on a grassy hill, watching the sun rise over misty hills',
+    },
+    work: {
+      src: openArms,
+      alt: 'Woman in a sun hat with her arms raised in a golden field',
+    },
+    scene: 'individual',
+    icons: ['compass', 'heart', 'sun', 'clock', 'leaf'],
+  },
+  'couples-therapy': {
+    hero: { src: holdingHands, alt: 'Couple holding hands beside a tree' },
+    side: {
+      src: handsHeart,
+      alt: 'One hand passing a paper heart to another',
+    },
+    work: {
+      src: coupleHealing,
+      alt: 'Couple laughing and leaning into each other beside a lake',
+    },
+    scene: 'couple',
+    icons: ['chat', 'home', 'key', 'heart', 'compass'],
+  },
+  'family-therapy': {
+    hero: {
+      src: familyInMeadow,
+      alt: 'Family of four standing together in a meadow at sunset',
+    },
+    side: {
+      src: familySunset,
+      alt: 'A child pointing toward the sunset beside two family members',
+      position: '72% center',
+    },
+    work: {
+      src: fatherCarrying,
+      alt: 'Father carrying two small children through a field of poppies',
+      position: '24% center',
+    },
+    scene: 'family',
+    icons: ['chat', 'sun', 'home', 'heart', 'people'],
+  },
+  'coparenting-therapy': {
+    hero: {
+      src: fatherCarrying,
+      alt: 'Father carrying two small children through a field of poppies as another runs ahead',
+      position: '10% center',
+    },
+    side: {
+      src: sessionPhoto,
+      alt: 'Two people sitting together in conversation',
+      position: '70% center',
+    },
+    work: {
+      src: handsHeart,
+      alt: 'One hand passing a paper heart to another',
+      position: '45% center',
+    },
+    scene: 'coparents',
+    icons: ['mail', 'heart', 'home', 'leaf', 'people'],
+  },
 };
 
 function schemaFor(service: ServiceDetail) {
@@ -58,8 +143,7 @@ function schemaFor(service: ServiceDetail) {
         name: `${service.title} with Kelly Baker Curry, MSW, MEd, LCSW`,
         url,
         provider: {
-          '@type': 'Person',
-          name: 'Kelly Baker Curry, MSW, MEd, LCSW',
+          '@id': 'https://kbc-therapy.com/#business',
         },
         areaServed: [
           'Fort Thomas, KY',
@@ -91,21 +175,71 @@ function schemaFor(service: ServiceDetail) {
   };
 }
 
-export default function ServiceDetailPage({ slug }: { slug: string }) {
-  const service = getServiceDetail(slug);
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
-  const [activeInteractive, setActiveInteractive] = useState(0);
-
-  if (!service) return null;
-
-  const relatedServices = serviceDetails.filter(
-    (related) => related.slug !== service.slug,
+function H2({ heading }: { heading: Heading }) {
+  return (
+    <h2 className={styles['kbc-h2']}>
+      {heading.text} <em>{heading.em}</em>
+    </h2>
   );
+}
 
+function Paragraphs({ items }: { items: string[] }) {
   return (
     <>
-      <Header onRequestConsultation={() => setIsConsultationOpen(true)} />
-      <main className={`${styles['kbc-page']} ${styles['kbc-subservice-page']}`}>
+      {items.map((text) => (
+        <p key={text}>
+          <RichText text={text} />
+        </p>
+      ))}
+    </>
+  );
+}
+
+export default function ServiceDetailPage({
+  slug,
+  readNext,
+}: {
+  slug: string;
+  readNext: LinkCard[];
+}) {
+  const service = getServiceDetail(slug);
+  if (!service) return null;
+
+  const { hero, side, work, scene, icons } = LOOKS[service.slug];
+  const isIndividual = service.slug === 'individual-therapy';
+  const name = service.title.toLowerCase();
+  const facts: Array<{ icon: StoryIconName; title: string; body: string }> = [
+    {
+      icon: 'counsel',
+      title: `${service.rate} a session`,
+      body: '50 minutes, never rushed',
+    },
+    {
+      icon: 'door',
+      title: 'In person or online',
+      body: 'Or a mix of both',
+    },
+    isIndividual
+      ? {
+          icon: 'community',
+          title: 'Insurance accepted',
+          body: 'Or self-pay if you prefer',
+        }
+      : {
+          icon: 'community',
+          title: 'Self-pay',
+          body: 'No diagnosis needed',
+        },
+    {
+      icon: 'family',
+      title: 'Always with Kelly',
+      body: 'No hand-offs, no rotating staff',
+    },
+  ];
+
+  return (
+    <PageShell service={service.serviceKey}>
+      <div className={styles['kbc-service']}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -113,365 +247,264 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
           }}
         />
 
-        <section className={styles['kbc-subservice-hero']}>
-          <div className={styles['kbc-subservice-hero-grid']}>
-            <div>
-              <SectionEyebrow>Services</SectionEyebrow>
-              <h1 className={styles['kbc-h1']}>{service.title}</h1>
-              <p className={styles['kbc-hero-body']}>{service.heroCopy}</p>
-              <div className={styles['kbc-subservice-rate-card']}>
+        <PhotoHero photo={hero.src} alt={hero.alt} position={hero.position}>
+          <SectionEyebrow>{service.title}</SectionEyebrow>
+          <h1 className={styles['kbc-h1']}>
+            {service.heading.text} <em>{service.heading.em}</em>
+          </h1>
+          <p className={styles['kbc-body']}>{service.lede}</p>
+          <div className={styles['kbc-photo-hero-actions']}>
+            <RequestButton>Request an Appointment</RequestButton>
+            {PHONE_HREF ? (
+              <a href={PHONE_HREF} className={styles['kbc-text-link']}>
+                or call {PHONE}
+              </a>
+            ) : null}
+          </div>
+        </PhotoHero>
+
+        <section className={styles['kbc-story']}>
+          <ul className={styles['kbc-story-facts']}>
+            {facts.map((fact) => (
+              <li key={fact.title}>
+                <StoryIcon name={fact.icon} />
                 <div>
-                  <span>{service.rate}</span>
-                  <small>{service.rateNote}</small>
+                  <strong>{fact.title}</strong>
+                  <span>{fact.body}</span>
                 </div>
-                <p>{service.paymentNote}</p>
-              </div>
-              <div className={styles['kbc-hero-actions']}>
-                <button
-                  type="button"
-                  className={styles['kbc-pill']}
-                  onClick={() => setIsConsultationOpen(true)}
-                >
-                  Request an Appointment
-                </button>
-                <a href="/contact" className={styles['kbc-link-quiet']}>
-                  Ask a General Question
-                </a>
+              </li>
+            ))}
+          </ul>
+          <div
+            className={`${styles['kbc-chapter']} ${styles['kbc-chapter-flip']}`}
+          >
+            <div className={styles['kbc-chapter-art']}>
+              <div className={styles['kbc-garden-arch']}>
+                <GardenArt scene={scene} />
               </div>
             </div>
-            <div className={styles['kbc-subservice-image-wrap']}>
+            <div className={styles['kbc-chapter-copy']}>
+              <H2 heading={service.opening.heading} />
+              <Paragraphs items={service.opening.paragraphs} />
+            </div>
+          </div>
+        </section>
+
+        <section className={styles['kbc-page-section-wrap']}>
+          <div
+            className={`${styles['kbc-page-inner']} ${styles['kbc-beside']}`}
+          >
+            <div className={styles['kbc-beside-photo']}>
               <Image
-                src={IMAGE_BY_SLUG[service.slug]}
-                alt={service.imageAlt}
-                className={styles['kbc-subservice-image']}
+                src={side.src}
+                alt={side.alt}
+                fill
+                style={{ objectFit: 'cover', objectPosition: side.position }}
                 placeholder="blur"
-                sizes="(max-width: 880px) 100vw, 44vw"
-                priority
+                sizes="(max-width: 880px) 100vw, 440px"
               />
             </div>
-          </div>
-        </section>
-
-        <section className={styles['kbc-page-section']}>
-          <div className={styles['kbc-subservice-intro-grid']}>
             <div>
-              <SectionEyebrow>{service.title}</SectionEyebrow>
-              <h2 className={styles['kbc-page-h2']}>
-                Therapy that meets the real shape of your life.
-              </h2>
-            </div>
-            <p className={styles['kbc-body']}>{service.intro}</p>
-          </div>
-
-          <div className={styles['kbc-quiet-cta-card']}>
-            <p>
-              Not sure which service fits? Start with an appointment request and
-              the office will follow up about service fit, availability, and
-              next steps.
-            </p>
-            <button
-              type="button"
-              className={styles['kbc-pill']}
-              onClick={() => setIsConsultationOpen(true)}
-            >
-              Request an Appointment
-            </button>
-          </div>
-        </section>
-
-        <section className={styles['kbc-page-section-wrap-linen']}>
-          <div className={styles['kbc-page-inner']}>
-            <div className={styles['kbc-subservice-local-grid']}>
-              <div>
-                <SectionEyebrow>Local Therapy</SectionEyebrow>
-                <h2 className={styles['kbc-page-h2']}>
-                  {service.title} in Fort Thomas, Kentucky.
-                </h2>
-                <p className={styles['kbc-body']} style={{ marginTop: '20px' }}>
-                  Kelly Baker Curry, MSW, MEd, LCSW provides {service.title.toLowerCase()}{' '}
-                  through a Northern Kentucky therapy practice based in Fort
-                  Thomas. Services may be available in person at the Fort Thomas
-                  office and virtually for clients in Kentucky and Ohio,
-                  depending on fit, availability, service type, and clinical
-                  appropriateness.
-                </p>
-              </div>
-              <div className={styles['kbc-subservice-local-cards']}>
-                <div className={styles['kbc-subservice-local-card']}>
-                  <h3>Fort Thomas office</h3>
-                  <p>
-                    In-person appointments are held at a calm private practice
-                    setting in Fort Thomas, KY, serving clients from Northern
-                    Kentucky and nearby communities.
-                  </p>
-                </div>
-                <div className={styles['kbc-subservice-local-card']}>
-                  <h3>Kentucky and Ohio</h3>
-                  <p>
-                    Kelly is licensed in Kentucky and Ohio. Virtual therapy may
-                    be an option when location, service type, and scheduling
-                    align.
-                  </p>
-                </div>
-                <div className={styles['kbc-subservice-local-card']}>
-                  <h3>Next step</h3>
-                  <p>
-                    The appointment request form helps the office understand
-                    what you are looking for, how to coordinate scheduling, and
-                    which service may fit.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className={styles['kbc-section-link-row']}>
-              <a href="/about" className={styles['kbc-link-quiet']}>
-                Meet Kelly Baker Curry
-              </a>
-              <a href="/approach" className={styles['kbc-link-quiet']}>
-                Read about Kelly&rsquo;s therapy approach
-              </a>
-              <a href="/patient-resources" className={styles['kbc-link-quiet']}>
-                Review patient resources
-              </a>
-              <a href="/contact" className={styles['kbc-link-quiet']}>
-                Contact the Fort Thomas office
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles['kbc-page-section-wrap']}>
-          <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>Support</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>{service.supportTitle}</h2>
-            <div className={styles['kbc-support-card-grid']}>
-              {service.supportItems.map((item) => (
-                <div className={styles['kbc-support-card']} key={item}>
-                  <h3>{item}</h3>
-                  <p>
-                    A focused place to slow down, name what is happening, and
-                    consider what kind of support would help.
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles['kbc-page-section']}>
-          <div className={styles['kbc-subservice-two-column']}>
-            <div>
-              <SectionEyebrow>In Session</SectionEyebrow>
-              <h2 className={styles['kbc-page-h2']}>{service.helpTitle}</h2>
-              <p className={styles['kbc-body']}>
-                Sessions are collaborative and grounded in what is actually
-                happening. Kelly may help clarify patterns, practice
-                communication, and identify next steps without rushing the work.
-              </p>
-            </div>
-            <div className={styles['kbc-soft-check-grid']}>
-              {service.helpItems.map((item) => (
-                <div className={styles['kbc-soft-check-item']} key={item}>
-                  <span aria-hidden="true" />
-                  <p>{item}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles['kbc-page-section-wrap-linen']}>
-          <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>How This Helps</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>
-              Support that stays practical and human.
-            </h2>
-            <div className={styles['kbc-subservice-seo-grid']}>
-              <div>
-                <h3>Clearer direction</h3>
-                <p>
-                  Therapy does not require having the right words before you
-                  begin. Sessions can help sort through what feels urgent, what
-                  has been building over time, and what kind of support may be
-                  useful now.
-                </p>
-              </div>
-              <div>
-                <h3>Patterns and context</h3>
-                <p>
-                  Kelly pays attention to relationships, history, stress,
-                  communication, and the conditions of daily life. The work is
-                  not only about symptoms; it is also about understanding what
-                  keeps patterns in motion.
-                </p>
-              </div>
-              <div>
-                <h3>Low-pressure next steps</h3>
-                <p>
-                  If you are looking for a therapist in Fort Thomas KY or
-                  therapy in Kentucky and Ohio, the appointment request is a
-                  simple way to ask about fit, availability, rates, and service
-                  options without committing to ongoing care.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {service.extraSection ? (
-          <section className={styles['kbc-page-section-wrap-linen']}>
-            <div className={styles['kbc-page-inner']}>
-              <SectionEyebrow>Details</SectionEyebrow>
-              <h2 className={styles['kbc-page-h2']}>
-                {service.extraSection.title}
-              </h2>
-              {service.extraSection.type === 'insurance' ? (
-                <>
-                  <p className={styles['kbc-body']}>
-                    {service.extraSection.copy}
-                  </p>
-                  <div className={styles['kbc-subservice-pill-grid']}>
-                    {service.extraSection.items.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <div className={styles['kbc-subservice-comparison']}>
-                  <div>
-                    <h3>This service can help with</h3>
-                    <ul>
-                      {service.extraSection.canHelp.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3>This service is not</h3>
-                    <ul>
-                      {service.extraSection.isNot.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
-            </div>
-          </section>
-        ) : null}
-
-        <section className={styles['kbc-page-section-wrap']}>
-          <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>Approach</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>
-              Approaches Kelly may draw from
-            </h2>
-            <p className={styles['kbc-body']}>
-              Depending on your goals and needs, sessions may include elements
-              of the following. The approach is adapted to the person,
-              relationship, or family in the room.
-            </p>
-            <div className={styles['kbc-subservice-pill-grid']}>
-              {service.approachItems.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles['kbc-page-section']}>
-          <div className={styles['kbc-subservice-interactive']}>
-            <div>
-              <SectionEyebrow>Reflection</SectionEyebrow>
-              <h2 className={styles['kbc-page-h2']}>
-                {service.interactiveTitle}
-              </h2>
-              {service.interactiveNote ? (
-                <p className={styles['kbc-body']}>{service.interactiveNote}</p>
-              ) : null}
-            </div>
-            <div className={styles['kbc-subservice-selectors']}>
-              {service.interactiveItems.map((item, index) => (
-                <button
-                  key={item.title}
-                  type="button"
-                  className={
-                    index === activeInteractive
-                      ? styles['kbc-subservice-selector-active']
-                      : ''
-                  }
-                  onClick={() => setActiveInteractive(index)}
-                >
-                  {item.title}
-                </button>
-              ))}
-            </div>
-            <div className={styles['kbc-subservice-selected-card']}>
-              <h3>{service.interactiveItems[activeInteractive].title}</h3>
-              <p>
-                {service.interactiveItems[activeInteractive].body ??
-                  'This may be a sign that a steady, private place to reflect and practice new responses could be useful.'}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles['kbc-page-section-wrap-linen']}>
-          <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>What to Expect</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>
-              What to expect when you begin {service.title.toLowerCase()}
-            </h2>
-            <div className={styles['kbc-begin-journey']}>
-              {service.expectSteps.map((step, index) => (
-                <div className={styles['kbc-begin-step']} key={step}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <h3>{step}</h3>
-                  <p>
-                    The early work is paced carefully so the next step is clear
-                    enough to feel grounded and useful.
-                  </p>
-                </div>
-              ))}
-            </div>
-            <div className={styles['kbc-section-link-row']}>
-              <button
-                type="button"
-                className={styles['kbc-pill']}
-                onClick={() => setIsConsultationOpen(true)}
+              <H2 heading={service.reasons.heading} />
+              <ul
+                className={`${styles['kbc-lines']} ${styles['kbc-lines-icons']}`}
               >
-                Request an Appointment
-              </button>
-              <a href="/approach" className={styles['kbc-link-quiet']}>
-                Learn about Kelly’s approach
-              </a>
+                {service.reasons.items.map((item, index) => (
+                  <li key={item.title}>
+                    <SoftIcon name={icons[index]} />
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>
+                        <RichText text={item.body} />
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        <section className={styles['kbc-page-section']}>
-          <div className={styles['kbc-subservice-rate-band']}>
-            <div>
-              <SectionEyebrow>Rate and Payment</SectionEyebrow>
-              <h2 className={styles['kbc-page-h2']}>Rate information</h2>
-              <p className={styles['kbc-body']}>{service.paymentNote}</p>
+        <section className={styles['kbc-warm-section']}>
+          <div className={styles['kbc-page-inner']}>
+            <div className={styles['kbc-career-intro']}>
+              <H2 heading={service.change.heading} />
             </div>
-            <div className={styles['kbc-service-pricing-card']}>
-              <div className={styles['kbc-service-pricing-amount']}>
-                {service.rate}
-              </div>
-              <div className={styles['kbc-service-pricing-meta']}>
-                <span>{service.rateNote}</span>
+            <ol className={styles['kbc-growth']}>
+              {service.change.items.map((item, index) => (
+                <li key={item.title}>
+                  <GrowthArt stage={index as 0 | 1 | 2 | 3} />
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className={styles['kbc-story']}>
+          <div className={styles['kbc-chapter']}>
+            <div className={styles['kbc-chapter-art']}>
+              <div className={styles['kbc-story-portrait']}>
+                <div>
+                  <Image
+                    src={work.src}
+                    alt={work.alt}
+                    fill
+                    style={{
+                      objectFit: 'cover',
+                      objectPosition: work.position,
+                    }}
+                    placeholder="blur"
+                    sizes="(max-width: 880px) 320px, 420px"
+                  />
+                </div>
               </div>
             </div>
+            <div className={styles['kbc-chapter-copy']}>
+              <H2 heading={service.work.heading} />
+              <Paragraphs items={service.work.paragraphs} />
+              <div className={styles['kbc-letter-actions']}>
+                <RequestButton>Request an Appointment</RequestButton>
+                <Link href="/approach" className={styles['kbc-text-link']}>
+                  How Kelly works
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles['kbc-story-quote']}>
+          <blockquote>
+            {service.quote.text} <em>{service.quote.em}</em>
+          </blockquote>
+          <p>Kelly Baker Curry</p>
+        </section>
+
+        <MeetStrip />
+
+        <section className={styles['kbc-page-section-wrap']}>
+          <div className={styles['kbc-page-inner']}>
+            <div className={styles['kbc-career-intro']}>
+              <H2 heading={service.fit.heading} />
+            </div>
+            <div className={styles['kbc-fit']}>
+              <div>
+                <h3>It may be a good fit if</h3>
+                <ul>
+                  {service.fit.yes.map((text) => (
+                    <li key={text}>
+                      <SoftIcon name="leaf" />
+                      <p>{text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Something else may help more</h3>
+                <ul>
+                  {service.fit.instead.map((text) => (
+                    <li key={text}>
+                      <SoftIcon name="compass" />
+                      <p>
+                        <RichText text={text} />
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles['kbc-warm-section']}>
+          <div className={styles['kbc-page-inner']}>
+            <H2 heading={service.steps.heading} />
+            <ol className={styles['kbc-first-steps']}>
+              {service.steps.items.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>
+                    <RichText text={item.body} />
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className={styles['kbc-story']}>
+          <div className={styles['kbc-chapter']}>
+            <div className={styles['kbc-chapter-art']}>
+              <KentuckyArt className={styles['kbc-story-art']} />
+            </div>
+            <div className={styles['kbc-chapter-copy']}>
+              <h2 className={styles['kbc-h2']}>
+                {service.title} in Fort Thomas <em>and online</em>
+              </h2>
+              <p>{service.local}</p>
+              <p>
+                Meet in person Monday to Thursday at Kelly’s quiet home office
+                in{' '}
+                <Link
+                  href="/areas-served/northern-kentucky"
+                  className={styles['kbc-text-link']}
+                >
+                  Fort Thomas, Kentucky
+                </Link>
+                , a short drive from Newport, Bellevue, Highland Heights, Cold
+                Spring, Covington, and{' '}
+                <Link
+                  href="/areas-served/cincinnati-ohio"
+                  className={styles['kbc-text-link']}
+                >
+                  Cincinnati
+                </Link>
+                . Or meet{' '}
+                <Link
+                  href="/online-therapy"
+                  className={styles['kbc-text-link']}
+                >
+                  by video on Fridays
+                </Link>{' '}
+                from anywhere in Kentucky or Ohio.
+              </p>
+              <p>
+                You can also{' '}
+                <Link
+                  href="/resources/in-person-or-online-therapy"
+                  className={styles['kbc-text-link']}
+                >
+                  mix the two
+                </Link>{' '}
+                as your schedule changes and times allow.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles['kbc-warm-section']}>
+          <div className={styles['kbc-page-inner']}>
+            <div
+              className={`${styles['kbc-career-intro']} ${styles['kbc-cost']}`}
+            >
+              <h2 className={styles['kbc-h2']}>
+                What {name} <em>costs</em>
+              </h2>
+              <Paragraphs items={service.cost} />
+            </div>
+            {isIndividual ? (
+              <div className={styles['kbc-cost-logos']}>
+                <InsuranceLogos />
+              </div>
+            ) : null}
           </div>
         </section>
 
         <section className={styles['kbc-page-section-wrap']}>
           <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>FAQs</SectionEyebrow>
             <h2 className={styles['kbc-page-h2']}>
-              Questions about {service.title.toLowerCase()}
+              Questions about <em>{name}</em>
             </h2>
             <div className={styles['kbc-faq-list']}>
               {service.faq.map((item) => (
@@ -481,109 +514,53 @@ export default function ServiceDetailPage({ slug }: { slug: string }) {
                 </details>
               ))}
             </div>
-            <div className={styles['kbc-section-link-row']}>
-              <button
-                type="button"
-                className={styles['kbc-pill']}
-                onClick={() => setIsConsultationOpen(true)}
-              >
-                Request an Appointment
-              </button>
-              <a href="/contact" className={styles['kbc-link-quiet']}>
-                Ask a General Question
-              </a>
-            </div>
           </div>
         </section>
 
-        <section className={styles['kbc-page-section']}>
-          <div className={styles['kbc-subservice-two-column']}>
-            <div>
-              <SectionEyebrow>Resources</SectionEyebrow>
-              <h2 className={styles['kbc-page-h2']}>Helpful resources</h2>
-              <p className={styles['kbc-body']}>
-                These outside resources are provided for general education and
-                are not a substitute for therapy, diagnosis, legal advice, or
-                emergency care.
-              </p>
-            </div>
-            <div className={styles['kbc-subservice-resource-list']}>
-              {service.resources.map((resource) => (
-                <a
-                  key={resource.href}
-                  href={resource.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {resource.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles['kbc-page-section-wrap-linen']}>
+        <section className={styles['kbc-warm-section']}>
           <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>Related Services</SectionEyebrow>
             <h2 className={styles['kbc-page-h2']}>
-              Explore related therapy services
+              Something to read <em>in the meantime</em>
             </h2>
-            <div className={styles['kbc-support-card-grid']}>
-              {relatedServices.map((related) => (
-                <a
-                  key={related.slug}
-                  href={`/services/${related.slug}`}
-                  className={styles['kbc-support-card']}
-                >
-                  <h3>{related.title}</h3>
-                  <p>{related.heroCopy}</p>
-                  <span>Learn more</span>
-                </a>
+            <ul
+              className={`${styles['kbc-lines']} ${styles['kbc-lines-wide']}`}
+            >
+              {readNext.map((link) => (
+                <li key={link.href}>
+                  <h3>
+                    <Link href={link.href}>{link.title}</Link>
+                  </h3>
+                  <p>{link.body}</p>
+                </li>
               ))}
-            </div>
+            </ul>
+            <p className={styles['kbc-fine-print']}>
+              From other organizations:{' '}
+              {service.resources.map((resource, index) => (
+                <span key={resource.href}>
+                  {index > 0 ? '; ' : ''}
+                  <a href={resource.href} target="_blank" rel="noreferrer">
+                    {resource.label}
+                  </a>
+                </span>
+              ))}
+              . This page is general education, not a diagnosis or a substitute
+              for care. In an emergency, call 911. For crisis support, call or
+              text 988.
+            </p>
           </div>
         </section>
 
-        <section className={styles['kbc-page-section']}>
-          <div className={styles['kbc-subservice-disclaimer']}>
-            Information on this page is for general educational purposes only
-            and is not a substitute for therapy, diagnosis, or emergency care.
-            If this is an emergency or crisis, call 911 or go to the nearest
-            emergency room.
-          </div>
-        </section>
-
-        <div className={styles['kbc-page-cta-section']}>
-          <SectionEyebrow>Ready to take the next step?</SectionEyebrow>
-          <h2 className={styles['kbc-h2']}>Ready to take the next step?</h2>
-          <p className={styles['kbc-body']}>
-            Complete the secure appointment request form and the office will
-            follow up about availability, service fit, and next steps.
-          </p>
-          <div className={styles['kbc-page-cta-actions']}>
-            <button
-              type="button"
-              className={styles['kbc-pill']}
-              onClick={() => setIsConsultationOpen(true)}
-            >
-              Request an Appointment
-            </button>
-            <a
-              href="/contact"
-              className={styles['kbc-link-quiet']}
-              style={{ color: 'rgba(245,240,232,0.78)' }}
-            >
-              Ask a General Question
-            </a>
-          </div>
-        </div>
-      </main>
-      <Footer />
-      <ConsultationModal
-        isOpen={isConsultationOpen}
-        onClose={() => setIsConsultationOpen(false)}
-        defaultService={service.serviceKey}
-      />
-    </>
+        <CtaBand
+          title="You can start with one sentence."
+          body="Tell the office a little about what is going on. You will hear back about fit, open times, and what happens next."
+        >
+          <RequestButton>Request an Appointment</RequestButton>
+          <Link href="/contact" className={styles['kbc-link-quiet']}>
+            Ask a question first
+          </Link>
+        </CtaBand>
+      </div>
+    </PageShell>
   );
 }

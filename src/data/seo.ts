@@ -1,43 +1,84 @@
-export const SITE_URL = 'https://kbc-therapy.com';
+import type { ContentPage } from './content/types';
+import { EMAIL, PHONE, SITE_URL } from './practice';
+
+export { SITE_URL };
 
 export const homeFaq = [
   {
-    question: 'What types of therapy does Kelly Baker Curry offer?',
+    question: 'How much does therapy cost?',
     answer:
-      'Kelly offers individual therapy, couples therapy, family therapy, and coparenting therapy for clients navigating anxiety, grief, trauma, relationship stress, life transitions, and communication challenges.',
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
   },
   {
-    question: 'Does Kelly work with clients in Kentucky and Ohio?',
+    question: 'Do you take insurance?',
     answer:
-      'Yes. Kelly is licensed in Kentucky and Ohio and offers therapy options based on location, fit, availability, and service type.',
+      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, MedBen, Custom Design Benefits, and Lyra. Couples, family, and coparenting therapy are self-pay.',
   },
   {
-    question: 'How do I know which therapy service is right for me?',
+    question: 'What happens in the first session?',
     answer:
-      'You do not need to know exactly where to begin. The appointment request form helps the office understand whether individual, couples, family, or coparenting therapy may be the best fit.',
+      'You and Kelly get to know each other. You will talk about what brought you in, what you hope will change, and any questions you have. You do not need to prepare, and you choose how much to share.',
+  },
+  {
+    question: 'Can I do therapy online?',
+    answer:
+      'Yes. Kelly is licensed in Kentucky and Ohio and offers video sessions on Fridays. You can also meet in person in Fort Thomas, or do a mix of both.',
+  },
+  {
+    question: 'What if I do not know which type of therapy I need?',
+    answer:
+      'That is fine, and it is common. Choose the closest fit on the request form. Kelly will help you decide between individual, couples, family, and coparenting therapy.',
   },
 ];
 
 export const servicesFaq = [
   {
-    question: 'Does Kelly offer individual therapy?',
+    question: 'Which of these therapy services is right for me?',
     answer:
-      'Yes. Individual therapy is available for adults seeking support with anxiety, grief, trauma, stress, life transitions, relationship patterns, and personal growth.',
+      'Start with who the problem involves. If it is mostly about how you feel, choose individual therapy. If it is between you and a partner, choose couples therapy. Family therapy is for the wider family, and coparenting therapy is for parents who live apart. If you are unsure, say so on the request form and the office can help.',
   },
   {
-    question: 'Does Kelly offer couples therapy?',
+    question: 'How much do therapy services cost?',
     answer:
-      'Yes. Couples therapy supports partners working on communication, recurring conflict, trust, disconnection, repair, and relationship stress.',
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
   },
   {
-    question: 'Does Kelly offer family therapy?',
+    question: 'Which therapy services does insurance cover?',
     answer:
-      'Yes. Family therapy supports families navigating communication challenges, conflict, parenting stress, transitions, boundaries, and reconnection.',
+      'Kelly accepts several insurance plans for individual therapy. Couples, family, and coparenting therapy are self-pay at this practice.',
   },
   {
-    question: 'What concerns can therapy help with?',
+    question: 'Are therapy services available online?',
     answer:
-      'Therapy may support anxiety, grief, trauma, depression, relationship stress, family conflict, communication concerns, life transitions, and emotional overwhelm.',
+      'Yes. Kelly is licensed in Kentucky and Ohio and offers online sessions on Fridays for clients who are in either state. In-person sessions are Monday to Thursday in Fort Thomas.',
+  },
+  {
+    question: 'What can therapy help with?',
+    answer:
+      'People come to therapy for anxiety, grief, trauma, depression, relationship stress, family conflict, and life changes, or because something feels off and they want to understand it.',
+  },
+];
+
+export const feesFaq = [
+  {
+    question: 'How much does therapy with Kelly cost?',
+    answer:
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
+  },
+  {
+    question: 'Does Kelly take insurance?',
+    answer:
+      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, MedBen, Custom Design Benefits, and Lyra. Benefits and eligibility may need to be verified before an appointment is confirmed.',
+  },
+  {
+    question: 'Is couples or family therapy covered by insurance?',
+    answer:
+      'No. Couples, family, and coparenting therapy are self-pay at this practice. Insurance generally covers treatment of a diagnosed condition in one person, while this work focuses on the relationship itself.',
+  },
+  {
+    question: 'Can I use out-of-network benefits?',
+    answer:
+      'Kelly can provide a superbill for any service, including couples and family therapy, for you to submit to your insurer. Your plan decides whether it reimburses you and how much. Couples and family sessions are often not reimbursed, so check with your insurer first.',
   },
 ];
 
@@ -50,12 +91,17 @@ export const contactFaq = [
   {
     question: 'Where is Kelly’s office located?',
     answer:
-      'Kelly’s office is located at Watch Point in Fort Thomas, Kentucky, with in-person therapy options available by appointment.',
+      'Kelly sees clients at her home office at Watch Point in Fort Thomas, Kentucky. It is a house at the top of a long driveway, and in-person sessions are by appointment.',
   },
   {
-    question: 'Are virtual sessions available?',
+    question: 'Where do I park for my therapy session?',
     answer:
-      'Virtual therapy options may be available for clients in Kentucky and Ohio based on service type, fit, and availability.',
+      'Follow the long driveway to Kelly’s house at the very top and park in the bottom driveway. Then text the office to say you have arrived.',
+  },
+  {
+    question: 'Can I meet online, or mix online and in-person sessions?',
+    answer:
+      'Yes, to both. In-person sessions are Monday to Thursday in Fort Thomas, and online sessions are on Fridays for clients in Kentucky or Ohio. You can combine them when times are open and it suits the work.',
   },
 ];
 
@@ -74,9 +120,7 @@ export function faqSchema(faq: Array<{ question: string; answer: string }>) {
   };
 }
 
-export function breadcrumbSchema(
-  items: Array<{ name: string; url: string }>,
-) {
+export function breadcrumbSchema(items: Array<{ name: string; url: string }>) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -87,6 +131,63 @@ export function breadcrumbSchema(
       item: item.url,
     })),
   };
+}
+
+/** Structured data for a content page. `crumbs` excludes Home. */
+export function contentSchema(
+  page: ContentPage,
+  crumbs: Array<{ name: string; path: string }>,
+) {
+  const url = `${SITE_URL}${page.path}`;
+  const kelly = { '@id': `${SITE_URL}/#kelly` };
+  const business = { '@id': `${SITE_URL}/#business` };
+
+  let main: Record<string, unknown>;
+  if (page.kind === 'article') {
+    // Credited to the practice, not to Kelly, until she has reviewed the text.
+    main = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: page.h1,
+      description: page.metaDescription,
+      image: `${SITE_URL}/og.png`,
+      mainEntityOfPage: url,
+      datePublished: page.updated,
+      dateModified: page.updated,
+      author: business,
+      publisher: business,
+    };
+  } else if (page.kind === 'approach' || page.kind === 'insurance') {
+    main = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: page.h1,
+      description: page.metaDescription,
+      url,
+      dateModified: page.updated,
+      about: page.name,
+    };
+  } else {
+    main = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: page.name,
+      serviceType: page.kind === 'specialty' ? page.name : 'Psychotherapy',
+      description: page.metaDescription,
+      url,
+      provider: [business, kelly],
+      areaServed: page.kind === 'area' ? page.name : ['Kentucky', 'Ohio'],
+    };
+  }
+
+  return [
+    main,
+    faqSchema(page.faq),
+    breadcrumbSchema([
+      { name: 'Home', url: SITE_URL },
+      ...crumbs.map((c) => ({ name: c.name, url: `${SITE_URL}${c.path}` })),
+    ]),
+  ];
 }
 
 export const siteSchema = {
@@ -106,10 +207,20 @@ export const siteSchema = {
       '@id': `${SITE_URL}/#business`,
       name: 'Kelly Baker Curry, LCSW',
       url: SITE_URL,
-      image: `${SITE_URL}/icon.svg`,
+      image: `${SITE_URL}/og.png`,
       logo: `${SITE_URL}/icon.svg`,
-      telephone: '(859) 555-0102',
-      email: 'contact@kbc-therapy.com',
+      ...(PHONE ? { telephone: PHONE } : {}),
+      email: EMAIL,
+      hasMap:
+        'https://www.google.com/maps/search/?api=1&query=337%20Tower%20Hill%20Road%20Fort%20Thomas%20KY%2041075',
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+          opens: '09:00',
+          closes: '18:00',
+        },
+      ],
       priceRange: '$150-$225',
       description:
         'Kelly Baker Curry, MSW, MEd, LCSW provides individual therapy, couples therapy, family therapy, and coparenting therapy in Fort Thomas, Kentucky, serving clients in Kentucky and Ohio.',
@@ -121,12 +232,7 @@ export const siteSchema = {
         postalCode: '41075',
         addressCountry: 'US',
       },
-      areaServed: [
-        'Fort Thomas, KY',
-        'Northern Kentucky',
-        'Kentucky',
-        'Ohio',
-      ],
+      areaServed: ['Fort Thomas, KY', 'Northern Kentucky', 'Kentucky', 'Ohio'],
       founder: {
         '@id': `${SITE_URL}/#kelly`,
       },
@@ -187,16 +293,29 @@ export const siteSchema = {
       name: 'Kelly Baker Curry',
       honorificSuffix: 'MSW, MEd, LCSW',
       jobTitle: 'Licensed Clinical Social Worker',
+      url: `${SITE_URL}/about`,
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'license',
+          name: 'Licensed Clinical Social Worker (LCSW), Kentucky',
+          identifier: '254927',
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'license',
+          name: 'Licensed Independent Social Worker (LISW), Ohio',
+          identifier: 'I.2304547',
+        },
+      ],
       worksFor: {
         '@id': `${SITE_URL}/#business`,
       },
-      alumniOf: 'Northern Kentucky University',
-      areaServed: [
-        'Fort Thomas, KY',
-        'Northern Kentucky',
-        'Kentucky',
-        'Ohio',
-      ],
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Northern Kentucky University',
+      },
+      areaServed: ['Fort Thomas, KY', 'Northern Kentucky', 'Kentucky', 'Ohio'],
       knowsAbout: [
         'Individual therapy',
         'Couples therapy',

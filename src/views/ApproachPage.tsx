@@ -6,6 +6,10 @@ import Header from '../components/Header';
 import ConsultationModal from '../components/ConsultationModal';
 import { SectionEyebrow } from '../components/Atoms';
 import { breadcrumbSchema, faqSchema, SITE_URL } from '../data/seo';
+import CtaBand from '../components/CtaBand';
+import { GrowthArt } from '../components/Illustrations';
+import SoftIcon from '../components/SoftIcon';
+import TopicArch from '../components/TopicArt';
 import styles from '../styles/Website.module.css';
 
 const PAGE_NAV = [
@@ -71,7 +75,13 @@ const AUDIENCES = [
       'Kelly helps partners slow the pattern, understand what is underneath the conflict, and rebuild communication with more honesty and care.',
     focus:
       'The work may focus on trust, conflict cycles, emotional safety, repair, communication, and the needs that can be hard to name in the moment.',
-    tags: ['Relationship stress', 'Conflict', 'Trust', 'Communication', 'Repair'],
+    tags: [
+      'Relationship stress',
+      'Conflict',
+      'Trust',
+      'Communication',
+      'Repair',
+    ],
   },
   {
     id: 'families',
@@ -85,7 +95,13 @@ const AUDIENCES = [
       "Kelly helps family members communicate more clearly, reduce defensiveness, and better understand one another's needs.",
     focus:
       'The work may focus on roles, boundaries, transition, parenting stress, communication patterns, and ways to reconnect without making one person the problem.',
-    tags: ['Family conflict', 'Parenting stress', 'Transitions', 'Boundaries', 'Reconnection'],
+    tags: [
+      'Family conflict',
+      'Parenting stress',
+      'Transitions',
+      'Boundaries',
+      'Reconnection',
+    ],
   },
   {
     id: 'coparenting',
@@ -99,40 +115,72 @@ const AUDIENCES = [
       'Kelly helps co-parents slow reactive patterns, keep the focus on practical coordination, and communicate with more clarity and less escalation.',
     focus:
       'The work may focus on boundaries, decision-making, parenting communication, transitions between households, and reducing conflict around shared responsibilities.',
-    tags: ['Coparenting', 'Boundaries', 'Shared decisions', 'Parenting communication', 'Transition'],
+    tags: [
+      'Coparenting',
+      'Boundaries',
+      'Shared decisions',
+      'Parenting communication',
+      'Transition',
+    ],
   },
 ];
 
 const TOOLS = [
   {
     title: 'Cognitive Behavioral Therapy, CBT',
+    href: '/approach/cognitive-behavioral-therapy',
     plain:
       'CBT helps clients notice how thoughts, emotions, behaviors, and stress responses influence each other.',
-    helpfulFor: ['Anxiety', 'Depression', 'Self-criticism', 'Recurring patterns'],
+    helpfulFor: [
+      'Anxiety',
+      'Depression',
+      'Self-criticism',
+      'Recurring patterns',
+    ],
     inSession:
       'You might identify thought patterns, test assumptions, or practice new responses.',
   },
   {
     title: 'Acceptance and Commitment Therapy, ACT',
+    href: '/approach/acceptance-and-commitment-therapy',
     plain:
       'ACT helps clients make room for difficult emotions while moving toward choices that reflect their values.',
-    helpfulFor: ['Avoidance', 'Anxiety', 'Grief', 'Stuckness', 'Life transitions'],
+    helpfulFor: [
+      'Avoidance',
+      'Anxiety',
+      'Grief',
+      'Stuckness',
+      'Life transitions',
+    ],
     inSession:
       'You might clarify what matters, notice avoidance patterns, and practice responding differently.',
   },
   {
     title: 'Emotionally Focused Therapy, EFT',
+    href: '/approach/emotionally-focused-therapy',
     plain:
       'EFT helps individuals, couples, and families understand emotional patterns and attachment needs.',
-    helpfulFor: ['Couples conflict', 'Disconnection', 'Trust', 'Emotional reactivity'],
+    helpfulFor: [
+      'Couples conflict',
+      'Disconnection',
+      'Trust',
+      'Emotional reactivity',
+    ],
     inSession:
       'You might slow down a conflict cycle and name the softer emotions underneath.',
   },
   {
     title: 'Relational and Cognitive Processing',
+    href: '/specialties/trauma-therapy',
     plain:
       'This work explores how past experiences, relationships, beliefs, and trauma shape how clients see themselves and relate to others.',
-    helpfulFor: ['Trauma', 'Grief', 'Relationship patterns', 'Identity', 'Family history'],
+    helpfulFor: [
+      'Trauma',
+      'Grief',
+      'Relationship patterns',
+      'Identity',
+      'Family history',
+    ],
     inSession:
       'You might connect past experiences to present reactions and begin creating new meaning.',
   },
@@ -226,7 +274,8 @@ const FAQS = [
       'No. You do not need to know whether CBT, ACT, EFT, individual therapy, couples therapy, family therapy, or coparenting therapy is the right fit before reaching out.',
   },
   {
-    question: 'Does Kelly work with individuals, couples, families, and co-parents?',
+    question:
+      'Does Kelly work with individuals, couples, families, and co-parents?',
     answer:
       'Yes. Kelly works with individuals, couples, families, and co-parents, tailoring the work to who is in the room and what kind of support is needed.',
   },
@@ -247,11 +296,15 @@ const FAQS = [
   },
 ];
 
+const GROWTH = [0, 1, 2, 3] as const;
+const GUIDE_ICONS = ['heart', 'chat', 'home', 'clock'] as const;
+
 export default function ApproachPage() {
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [activeAudience, setActiveAudience] = useState(AUDIENCES[0].id);
   const selectedAudience =
-    AUDIENCES.find((audience) => audience.id === activeAudience) ?? AUDIENCES[0];
+    AUDIENCES.find((audience) => audience.id === activeAudience) ??
+    AUDIENCES[0];
 
   return (
     <>
@@ -272,33 +325,12 @@ export default function ApproachPage() {
         <section
           className={`${styles['kbc-page-hero']} ${styles['kbc-approach-hero-clean']} ${styles['kbc-approach-journey-hero']}`}
         >
-          <div className={styles['kbc-subtle-pattern']} aria-hidden="true">
-            <svg viewBox="0 0 420 300" fill="none">
-              <path
-                d="M28 230C92 176 98 110 166 78C232 46 286 84 360 34"
-                stroke="currentColor"
-                strokeWidth="1.3"
-              />
-              <path
-                d="M74 264C132 216 150 148 208 118C270 86 316 118 392 70"
-                stroke="currentColor"
-                strokeWidth="1.3"
-              />
-              <circle
-                cx="314"
-                cy="198"
-                r="56"
-                stroke="currentColor"
-                strokeWidth="1.1"
-              />
-            </svg>
-          </div>
           <div className={styles['kbc-page-inner']}>
             <div className={styles['kbc-approach-hero-grid']}>
               <div>
                 <SectionEyebrow>Approach</SectionEyebrow>
                 <h1 className={styles['kbc-h1']} style={{ maxWidth: '18ch' }}>
-                  Therapy rooted in relationship.
+                  A therapy approach rooted in relationship.
                 </h1>
                 <p className={styles['kbc-body']}>
                   Kelly&rsquo;s approach is calm, direct, and collaborative.
@@ -315,26 +347,29 @@ export default function ApproachPage() {
                     className={styles['kbc-pill']}
                     onClick={() => setIsConsultationOpen(true)}
                   >
-                    Schedule a Consultation
+                    Request an Appointment
                   </button>
                   <a href="#sessions" className={styles['kbc-link-quiet']}>
                     See How Therapy Works
                   </a>
                 </div>
               </div>
-              <nav
-                className={styles['kbc-approach-mini-nav']}
-                aria-label="What this page covers"
-              >
-                <div className={styles['kbc-mini-nav-label']}>
-                  What this page covers
-                </div>
-                {PAGE_NAV.map((item) => (
-                  <a key={item.href} href={item.href}>
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
+              <div className={styles['kbc-approach-side']}>
+                <TopicArch path="/approach" />
+                <nav
+                  className={styles['kbc-approach-mini-nav']}
+                  aria-label="What this page covers"
+                >
+                  <div className={styles['kbc-mini-nav-label']}>
+                    What this page covers
+                  </div>
+                  {PAGE_NAV.map((item) => (
+                    <a key={item.href} href={item.href}>
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
             </div>
           </div>
         </section>
@@ -348,7 +383,7 @@ export default function ApproachPage() {
             <div className={styles['kbc-fit-check-grid']}>
               {FIT_ITEMS.map((item) => (
                 <div key={item} className={styles['kbc-fit-check-card']}>
-                  <span aria-hidden="true">✓</span>
+                  <SoftIcon name="leaf" />
                   <p>{item}</p>
                 </div>
               ))}
@@ -363,7 +398,7 @@ export default function ApproachPage() {
                 className={styles['kbc-pill']}
                 onClick={() => setIsConsultationOpen(true)}
               >
-                Schedule a Consultation
+                Request an Appointment
               </button>
             </div>
           </div>
@@ -392,7 +427,10 @@ export default function ApproachPage() {
                 <h3>A typical rhythm of the work</h3>
                 <div className={styles['kbc-timeline-grid']}>
                   {SESSION_RHYTHM.map((step, index) => (
-                    <div key={step.title} className={styles['kbc-timeline-card']}>
+                    <div
+                      key={step.title}
+                      className={styles['kbc-timeline-card']}
+                    >
                       <div className={styles['kbc-timeline-number']}>
                         {String(index + 1).padStart(2, '0')}
                       </div>
@@ -485,7 +523,10 @@ export default function ApproachPage() {
                         <span key={tag}>{tag}</span>
                       ))}
                     </div>
-                    <a href={audience.href} className={styles['kbc-link-quiet']}>
+                    <a
+                      href={audience.href}
+                      className={styles['kbc-link-quiet']}
+                    >
                       {audience.cta}
                     </a>
                   </div>
@@ -527,6 +568,9 @@ export default function ApproachPage() {
                       <span>What this can look like in session</span>
                       <p>{tool.inSession}</p>
                     </div>
+                    <a href={tool.href} className={styles['kbc-link-quiet']}>
+                      Learn more about this approach
+                    </a>
                   </div>
                 </details>
               ))}
@@ -541,9 +585,7 @@ export default function ApproachPage() {
             <div className={styles['kbc-guide-card-grid']}>
               {GUIDES.map((guide, index) => (
                 <div key={guide.title} className={styles['kbc-guide-card']}>
-                  <div className={styles['kbc-card-number']} aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </div>
+                  <SoftIcon name={GUIDE_ICONS[index % GUIDE_ICONS.length]} />
                   <h3>{guide.title}</h3>
                   <p>{guide.body}</p>
                 </div>
@@ -561,6 +603,10 @@ export default function ApproachPage() {
             <div className={styles['kbc-begin-journey']}>
               {BEGIN_STEPS.map((step, index) => (
                 <div key={step.title} className={styles['kbc-begin-step']}>
+                  <GrowthArt
+                    stage={GROWTH[index % 4]}
+                    className={styles['kbc-process-art']}
+                  />
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <h3>{step.title}</h3>
                   <p>{step.body}</p>
@@ -621,7 +667,7 @@ export default function ApproachPage() {
                   National Institute of Mental Health
                 </a>
                 <a
-                  href="https://www.clevelandclinic.org/health/treatments/9300-cognitive-behavioral-therapy-cbt"
+                  href="https://my.clevelandclinic.org/health/treatments/21208-cognitive-behavioral-therapy-cbt"
                   target="_blank"
                   rel="noreferrer"
                   className={styles['kbc-link-quiet']}
@@ -636,15 +682,12 @@ export default function ApproachPage() {
         <section className={styles['kbc-page-section-wrap-linen']}>
           <div className={styles['kbc-page-section']}>
             <SectionEyebrow>Decision Support</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>
-              Not sure where to start?
-            </h2>
+            <h2 className={styles['kbc-page-h2']}>Not sure where to start?</h2>
             <p className={styles['kbc-body']}>
-              You do not need to know whether you need CBT, ACT, EFT,
-              individual therapy, couples therapy, or family therapy before
-              reaching out. Many people begin with a general sense that
-              something feels heavy, stuck, disconnected, or hard to keep
-              carrying alone.
+              You do not need to know whether you need CBT, ACT, EFT, individual
+              therapy, couples therapy, or family therapy before reaching out.
+              Many people begin with a general sense that something feels heavy,
+              stuck, disconnected, or hard to keep carrying alone.
             </p>
             <div className={styles['kbc-start-option-grid']}>
               {START_OPTIONS.map((option) => (
@@ -653,6 +696,7 @@ export default function ApproachPage() {
                   href={option.href}
                   className={styles['kbc-start-option-card']}
                 >
+                  <TopicArch path={option.href} />
                   {option.title}
                 </a>
               ))}
@@ -675,30 +719,21 @@ export default function ApproachPage() {
           </div>
         </section>
 
-        <div className={styles['kbc-page-cta-section']}>
-          <SectionEyebrow>Get Started</SectionEyebrow>
-          <h2 className={styles['kbc-h2']}>Ready to take the first step?</h2>
-          <p className={styles['kbc-body']}>
-            You do not have to have everything figured out before reaching out.
-            Kelly will follow up about fit, availability, and next steps.
-          </p>
-          <div className={styles['kbc-page-cta-actions']}>
-            <button
-              type="button"
-              className={styles['kbc-pill']}
-              onClick={() => setIsConsultationOpen(true)}
-            >
-              Schedule a Consultation
-            </button>
-            <a
-              href="/contact"
-              className={styles['kbc-link-quiet']}
-              style={{ color: 'rgba(245,240,232,0.78)' }}
-            >
-              Contact Kelly
-            </a>
-          </div>
-        </div>
+        <CtaBand
+          title="Ready to take the first step?"
+          body="You do not have to have everything figured out before reaching out. Kelly will follow up about fit, availability, and next steps."
+        >
+          <button
+            type="button"
+            className={styles['kbc-pill']}
+            onClick={() => setIsConsultationOpen(true)}
+          >
+            Request an Appointment
+          </button>
+          <a href="/contact" className={styles['kbc-link-quiet']}>
+            Contact Kelly
+          </a>
+        </CtaBand>
       </main>
       <Footer />
       <ConsultationModal

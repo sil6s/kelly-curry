@@ -1,20 +1,14 @@
-import type { Metadata } from 'next';
-import AboutPage from '@/src/pages/AboutPage';
+import AboutPage from '@/src/views/AboutPage';
+import { pageMetadata } from '@/src/data/metadata';
 
-export const metadata: Metadata = {
-  title: 'About Kelly Baker Curry, MSW, MEd, LCSW | Fort Thomas Therapist',
+export const metadata = pageMetadata({
+  path: '/about',
+  title: 'About Kelly Baker Curry, LCSW | Fort Thomas KY Therapist',
   description:
-    'Learn about Kelly Baker Curry, MSW, MEd, LCSW, a licensed clinical social worker providing therapy for individuals, couples, families, and co-parents in Kentucky and Ohio.',
-  alternates: {
-    canonical: '/about',
-  },
-  openGraph: {
-    title: 'About Kelly Baker Curry, MSW, MEd, LCSW | Fort Thomas Therapist',
-    description:
-      'Meet Kelly Baker Curry, a licensed clinical social worker serving clients in Kentucky and Ohio.',
-    url: '/about',
-  },
-};
+    'Meet Kelly Baker Curry, MSW, MEd, LCSW, a Fort Thomas, KY therapist for individuals, couples, families, and co-parents in Kentucky and Ohio.',
+  ogDescription:
+    'Meet Kelly Baker Curry, a licensed clinical social worker serving clients in Kentucky and Ohio.',
+});
 
 export default function Page() {
   return <AboutPage />;

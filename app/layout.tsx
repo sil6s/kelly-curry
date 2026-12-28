@@ -1,51 +1,68 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import { DM_Sans, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
+import JsonLd from '@/src/components/JsonLd';
+import { pageMetadata } from '@/src/data/metadata';
 import { SITE_URL, siteSchema } from '@/src/data/seo';
 import './globals.css';
 
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
+// Self-hosted: next/font/google fails the build when its fetch from Google
+// Fonts returns a URL it cannot parse.
+const playfairDisplay = localFont({
   display: 'swap',
   variable: '--font-playfair',
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
+  src: [
+    {
+      path: '../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2',
+      weight: '400',
+      style: 'italic',
+    },
+    {
+      path: '../node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2',
+      weight: '500',
+      style: 'normal',
+    },
+    {
+      path: '../node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-italic.woff2',
+      weight: '500',
+      style: 'italic',
+    },
+  ],
 });
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
+const dmSans = localFont({
   display: 'swap',
   variable: '--font-dm-sans',
-  weight: ['400', '500'],
+  src: [
+    {
+      path: '../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../node_modules/@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2',
+      weight: '500',
+      style: 'normal',
+    },
+  ],
 });
 
+// Deliberately no `alternates` here: a canonical set in the root layout is
+// inherited by every page without its own, marking it a homepage duplicate.
 export const metadata: Metadata = {
+  ...pageMetadata({
+    path: '/',
+    title: 'Therapist in Fort Thomas KY | Kelly Baker Curry, LCSW',
+    description:
+      'Kelly Baker Curry, MSW, MEd, LCSW, offers individual, couples, family, and coparenting therapy in Fort Thomas, KY, serving clients in Kentucky and Ohio.',
+  }),
+  alternates: undefined,
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: 'Therapist in Fort Thomas KY | Kelly Baker Curry, LCSW',
-    template: '%s',
-  },
-  description:
-    'Kelly Baker Curry, MSW, MEd, LCSW, offers individual, couples, family, and coparenting therapy in Fort Thomas, KY, serving clients in Kentucky and Ohio.',
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    title: 'Therapist in Fort Thomas KY | Kelly Baker Curry, LCSW',
-    description:
-      'Individual, couples, family, and coparenting therapy in Fort Thomas, Kentucky, for clients in Kentucky and Ohio.',
-    url: '/',
-    siteName: 'Kelly Baker Curry, LCSW',
-    images: ['/icon.svg'],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary',
-    title: 'Therapist in Fort Thomas KY | Kelly Baker Curry, LCSW',
-    description:
-      'Warm, relationship-centered therapy in Fort Thomas, Kentucky, for clients in Kentucky and Ohio.',
-    images: ['/icon.svg'],
-  },
 };
 
 export default function RootLayout({
@@ -57,12 +74,7 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${dmSans.variable}`}
     >
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(siteSchema).replace(/</g, '\\u003c'),
-          }}
-        />
+        <JsonLd data={siteSchema} />
         {children}
       </body>
     </html>

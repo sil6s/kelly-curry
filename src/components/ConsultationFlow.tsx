@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Turnstile from 'react-turnstile';
 import LogoMark from './LogoMark';
+import { INSURANCE_OPTIONS } from '../data/insurance';
 import styles from '../styles/Website.module.css';
 
 const SERVICE_OPTIONS = [
@@ -27,37 +28,26 @@ const SERVICE_OPTIONS = [
     value: 'couples',
     label: 'Couples therapy',
     price: '$175',
-    note: 'Private pay only',
+    note: 'Self-pay only',
     Icon: HeartHandshake,
   },
   {
     value: 'family',
     label: 'Family therapy',
     price: '$200',
-    note: 'Private pay only',
+    note: 'Self-pay only',
     Icon: UsersRound,
   },
   {
     value: 'coparenting',
     label: 'Coparenting therapy',
     price: '$225',
-    note: 'Private pay only',
+    note: 'Self-pay only',
     Icon: GitBranch,
   },
 ] as const;
 
-const INSURANCE_OPTIONS = [
-  'Aetna',
-  'Cigna',
-  'BCBS',
-  'UnitedHealthcare',
-  'MedBen',
-  'Custom Design Benefits',
-  'Lyra',
-  'Not sure',
-];
-
-const INDIVIDUAL_PAYMENT_OPTIONS = ['Use insurance', 'Self-pay / Cash pay'];
+const INDIVIDUAL_PAYMENT_OPTIONS = ['Use insurance', 'Self-pay'];
 
 const SUPPORT_AREAS = [
   'Anxiety or stress',
@@ -275,7 +265,7 @@ export default function ConsultationFlow({
     if (step === 3) {
       if (form.service === 'individual') {
         return (
-          form.individualPaymentType === 'Self-pay / Cash pay' ||
+          form.individualPaymentType === 'Self-pay' ||
           (form.individualPaymentType === 'Use insurance' &&
             form.insuranceSelection !== '')
         );
@@ -531,7 +521,7 @@ export default function ConsultationFlow({
                 <div className={styles['kbc-payment-summary']}>
                   <CreditCard aria-hidden="true" />
                   <span>
-                    Cash-pay price for individual therapy is{' '}
+                    Self-pay price for individual therapy is{' '}
                     <strong>{getServicePrice(form.service)}</strong>.
                   </span>
                 </div>
@@ -564,7 +554,7 @@ export default function ConsultationFlow({
                     />
                   </div>
                 ) : null}
-                {form.individualPaymentType === 'Self-pay / Cash pay' ? (
+                {form.individualPaymentType === 'Self-pay' ? (
                   <div className={styles['kbc-form-note']}>
                     <CreditCard aria-hidden="true" />
                   <div>
@@ -601,7 +591,7 @@ export default function ConsultationFlow({
                   />
                   <span>
                     I understand that couples, family, and coparenting sessions
-                    are private-pay services and are not billed through
+                    are self-pay services and are not billed through
                     insurance.
                   </span>
                 </label>
@@ -750,7 +740,7 @@ export default function ConsultationFlow({
                 value={
                   form.insuranceSelection ||
                   (isPrivatePayService(form.service)
-                    ? 'Private pay acknowledged'
+                    ? 'Self-pay acknowledged'
                     : '')
                 }
               />
@@ -798,7 +788,7 @@ export default function ConsultationFlow({
                     required
                   />
                   <span>
-                    I understand this selected service is private-pay and is not
+                    I understand this selected service is self-pay and is not
                     billed through insurance.
                   </span>
                 </label>

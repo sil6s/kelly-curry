@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { INSURANCE_OPTIONS as INSURANCE_PLAN_OPTIONS } from '@/src/data/insurance';
 
 type AdditionalPerson = {
   fullName?: unknown;
@@ -59,20 +60,11 @@ const SERVICES: Record<
   },
 };
 
-const INSURANCE_OPTIONS = new Set([
-  'Aetna',
-  'Cigna',
-  'BCBS',
-  'UnitedHealthcare',
-  'MedBen',
-  'Custom Design Benefits',
-  'Lyra',
-  'Not sure',
-]);
+const INSURANCE_OPTIONS = new Set(INSURANCE_PLAN_OPTIONS);
 
 const INDIVIDUAL_PAYMENT_OPTIONS = new Set([
   'Use insurance',
-  'Self-pay / Cash pay',
+  'Self-pay',
 ]);
 
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
@@ -232,7 +224,7 @@ function buildEmail(data: {
     row('Session price', data.servicePrice) +
     row('Payment / insurance selection', data.payment) +
     row(
-      'Private-pay acknowledgment',
+      'Self-pay acknowledgment',
       data.privatePayAcknowledgment ? 'Yes' : 'Not applicable',
     );
 
@@ -286,7 +278,7 @@ function buildEmail(data: {
     `Selected service: ${data.service}`,
     `Session price: ${data.servicePrice}`,
     `Payment / insurance selection: ${data.payment}`,
-    `Private-pay acknowledgment: ${
+    `Self-pay acknowledgment: ${
       data.privatePayAcknowledgment ? 'Yes' : 'Not applicable'
     }`,
     '',
@@ -413,7 +405,7 @@ export async function POST(req: NextRequest) {
     (individualPaymentType === 'Use insurance'
       ? insuranceSelection
       : individualPaymentType) ||
-    (service.privatePay ? 'Private pay' : 'Not provided');
+    (service.privatePay ? 'Self-pay' : 'Not provided');
 
   const emailContent = buildEmail({
     service: service.label,

@@ -1,3 +1,5 @@
+import InsuranceLogos from './InsuranceLogos';
+import { RELATIONSHIP_COVERAGE_HREF } from './RelationshipCoverage';
 import { SectionEyebrow } from './Atoms';
 import styles from '../styles/Website.module.css';
 
@@ -13,146 +15,23 @@ const FEES = [
     amount: '$175',
     label: 'Couples Therapy',
     sub: '50 minutes',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
     included: 'Emotionally focused sessions for connection and communication.',
   },
   {
     amount: '$200',
     label: 'Family Therapy',
     sub: '50 minutes',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
     included: 'Collaborative care for parents, teens, and family systems.',
   },
   {
     amount: '$225',
     label: 'Co-parenting Therapy',
     sub: '50 minutes',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
     included:
       'Structured support for communication, boundaries, and shared parenting decisions.',
-  },
-];
-
-const INSURANCE = [
-  {
-    name: 'Aetna',
-    icon: (
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" fill="#7B2D8B" opacity="0.15" />
-        <path
-          d="M16 6 L22 20 H10 Z"
-          fill="none"
-          stroke="#7B2D8B"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M12 16 H20" stroke="#7B2D8B" strokeWidth="1.5" />
-      </svg>
-    ),
-  },
-  {
-    name: 'United Healthcare',
-    icon: (
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" fill="#005587" opacity="0.12" />
-        <path
-          d="M11 10 C11 10, 11 19, 16 22 C21 19, 21 10, 21 10"
-          fill="none"
-          stroke="#005587"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="16" cy="16" r="2.5" fill="#005587" opacity="0.7" />
-      </svg>
-    ),
-  },
-  {
-    name: 'UMR',
-    icon: (
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" fill="#0066CC" opacity="0.12" />
-        <rect
-          x="9"
-          y="12"
-          width="14"
-          height="9"
-          rx="2"
-          fill="none"
-          stroke="#0066CC"
-          strokeWidth="2"
-        />
-        <path
-          d="M12 12 V10 C12 8, 20 8, 20 10 V12"
-          fill="none"
-          stroke="#0066CC"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    name: 'Custom Design Benefits',
-    icon: (
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" fill="#2D7D46" opacity="0.12" />
-        <path
-          d="M16 7 L19 13 L26 14 L21 19 L22.5 26 L16 23 L9.5 26 L11 19 L6 14 L13 13 Z"
-          fill="none"
-          stroke="#2D7D46"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    name: 'MedBen',
-    icon: (
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" fill="#C0392B" opacity="0.12" />
-        <rect
-          x="13"
-          y="9"
-          width="6"
-          height="14"
-          rx="1.5"
-          fill="#C0392B"
-          opacity="0.7"
-        />
-        <rect
-          x="9"
-          y="13"
-          width="14"
-          height="6"
-          rx="1.5"
-          fill="#C0392B"
-          opacity="0.7"
-        />
-      </svg>
-    ),
-  },
-  {
-    name: 'Anthem / BCBS',
-    icon: (
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" fill="#00539B" opacity="0.12" />
-        <path
-          d="M16 8 C16 8, 10 11, 10 16 C10 21, 16 24, 16 24 C16 24, 22 21, 22 16 C22 11, 16 8, 16 8 Z"
-          fill="none"
-          stroke="#00539B"
-          strokeWidth="2"
-        />
-        <path
-          d="M13 16 L15.5 18.5 L20 13.5"
-          stroke="#00539B"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
   },
 ];
 
@@ -310,8 +189,9 @@ export default function Fees() {
         </h2>
         <p className={`${styles['kbc-body']} ${styles['kbc-fees-intro']}`}>
           Most clients begin with weekly sessions. Sessions are billed at the
-          rates below. Kelly is in network with several major insurers, and is
-          happy to provide a superbill for out-of-network reimbursement.
+          rates below. Kelly is in network with several major insurers for
+          individual therapy, and can provide a superbill for any service if you
+          want to request out-of-network reimbursement.
         </p>
       </div>
       <div className={styles['kbc-fees-grid']}>
@@ -335,20 +215,9 @@ export default function Fees() {
         <div className={styles['kbc-payment-grid']}>
           <div>
             <div className={styles['kbc-insurance-label']}>
-              Accepted Insurance
+              Accepted Insurance for Individual Therapy
             </div>
-            <div className={styles['kbc-insurance-cards-row']}>
-              {INSURANCE.map((ins) => (
-                <div key={ins.name} className={styles['kbc-insurance-card']}>
-                  <div className={styles['kbc-insurance-card-icon']}>
-                    {ins.icon}
-                  </div>
-                  <span className={styles['kbc-insurance-card-name']}>
-                    {ins.name}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <InsuranceLogos />
           </div>
           <div>
             <div className={styles['kbc-insurance-label']}>Payment Methods</div>
@@ -367,9 +236,15 @@ export default function Fees() {
           </div>
         </div>
         <p className={styles['kbc-payment-note']}>
-          Out-of-pocket rates available. Final cost depends on your insurance
-          plan.
+          Choose your plan to see how it works here. Final cost depends on your
+          insurance plan. Self-pay rates are available.
         </p>
+        <a
+          href={RELATIONSHIP_COVERAGE_HREF}
+          className={`${styles['kbc-link-quiet']} ${styles['kbc-coverage-link']}`}
+        >
+          Why couples and family therapy is self-pay
+        </a>
       </div>
     </section>
   );

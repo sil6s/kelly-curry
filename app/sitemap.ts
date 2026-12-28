@@ -1,31 +1,29 @@
 import type { MetadataRoute } from 'next';
+import { contentPages } from '@/src/data/content';
 import { SITE_URL } from '@/src/data/seo';
 import { serviceDetails } from '@/src/data/serviceDetails';
 
+// `lastModified` is only sent where it is a real content date. Stamping every
+// URL with the build time teaches search engines to ignore the field.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const staticRoutes = [
+  const corePaths = [
     '',
     '/about',
     '/approach',
     '/services',
+    '/specialties',
+    '/resources',
     '/patient-resources',
     '/contact',
     '/fees-insurance',
+    ...serviceDetails.map((service) => `/services/${service.slug}`),
   ];
 
   return [
-    ...staticRoutes.map((route) => ({
-      url: `${SITE_URL}${route}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: route === '' ? 1 : 0.8,
-    })),
-    ...serviceDetails.map((service) => ({
-      url: `${SITE_URL}/services/${service.slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.85,
+    ...corePaths.map((path) => ({ url: `${SITE_URL}${path}` })),
+    ...contentPages.map((page) => ({
+      url: `${SITE_URL}${page.path}`,
+      lastModified: page.updated,
     })),
   ];
 }

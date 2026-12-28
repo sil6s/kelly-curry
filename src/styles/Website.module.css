@@ -3,6 +3,8 @@
    ========================================================= */
 
 .kbc-nav,
+.kbc-homeoffice,
+.kbc-cta-band,
 .kbc-page,
 .kbc-hero,
 .kbc-meet,
@@ -10,16 +12,10 @@
 .kbc-services,
 .kbc-helpwith,
 .kbc-process,
-.kbc-resources-preview,
 .kbc-contact,
 .kbc-fees,
-.kbc-office,
-.kbc-location,
 .kbc-footer,
-.kbc-modal-backdrop,
-.kbc-contact-page,
-.kbc-contact-options-section,
-.kbc-contact-form-section {
+.kbc-modal-backdrop {
   --white: #ffffff;
   --warm-white: #faf8f4;
   --cream: #f5f0e8;
@@ -82,14 +78,22 @@
   font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.kbc-nav-creds {
+  margin-left: 3px;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0.72;
 }
 .kbc-nav-descriptor {
   font-family: var(--font-ui);
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 500;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--dusty-rose);
 }
 .kbc-nav-links {
   display: flex;
@@ -157,7 +161,6 @@
 .kbc-mobile-menu-link:focus-visible,
 .kbc-mobile-menu-sublink:focus-visible,
 .kbc-details-toggle-btn:focus-visible,
-.kbc-contact-option-card:focus-visible,
 .kbc-support-card:focus-visible,
 .kbc-faq-item summary:focus-visible {
   outline: 2px solid rgba(115, 90, 67, 0.42);
@@ -268,36 +271,6 @@
   background: var(--white);
   padding-top: 8px;
 }
-.kbc-hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  align-items: center;
-  padding: 60px 56px 0;
-}
-.kbc-hero-text {
-  padding-right: 48px;
-}
-.kbc-hero-body {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.85;
-  color: var(--muted);
-  margin: 0 0 32px;
-  max-width: 44ch;
-}
-.kbc-hero-cta {
-  display: flex;
-  gap: 28px;
-  align-items: center;
-}
-.kbc-hero-photo {
-  position: relative;
-  margin-bottom: -90px;
-  z-index: 2;
-}
 .kbc-photo-svg {
   width: 100%;
   height: auto;
@@ -362,17 +335,6 @@
   line-height: 1.65;
   color: var(--muted);
 }
-.kbc-meet-tags {
-  display: inline-block;
-  margin-top: 28px;
-  font-family: var(--font-ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--charcoal);
-  border-top: 1px solid rgba(46, 43, 38, 0.16);
-  padding-top: 14px;
-}
 
 /* ---------- APPROACH ---------- */
 .kbc-approach {
@@ -402,10 +364,6 @@
   padding: 60px 84px;
   position: relative;
 }
-.kbc-approach-text .kbc-approach-cards {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
 .kbc-approach-diamond {
   position: absolute;
   bottom: 40px;
@@ -429,16 +387,6 @@
   background: var(--clay);
   max-width: var(--container-max);
   margin: 0 auto;
-}
-.kbc-service-card {
-  background: var(--linen);
-  padding: 46px 40px;
-  transition: background var(--dur) var(--ease);
-  cursor: pointer;
-  min-height: 220px;
-}
-.kbc-service-card:hover {
-  background: var(--cream);
 }
 .kbc-service-num {
   font-family: var(--font-display);
@@ -620,147 +568,8 @@
 }
 
 /* ---------- OFFICE ---------- */
-.kbc-office {
-  background: var(--white);
-  padding: 120px 56px 0;
-}
-.kbc-office-header {
-  max-width: var(--container-max);
-  margin: 0 auto 64px;
-}
-.kbc-office-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  background: #ddd1ba;
-  max-width: var(--container-max);
-  margin: 0 auto;
-}
-.kbc-office-card {
-  background: var(--white);
-}
-.kbc-office-img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 6 / 4.2;
-  display: block;
-}
-.kbc-office-card-meta {
-  padding: 28px 32px 36px;
-}
-.kbc-office-card-title {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--charcoal);
-}
-.kbc-office-card-body {
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  color: var(--muted);
-  line-height: 1.85;
-  margin-top: 8px;
-}
-
-.kbc-info-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3px;
-  background: #1d1b18;
-  max-width: var(--container-max);
-  margin: 3px auto 0;
-}
-.kbc-info-cell {
-  background: var(--charcoal);
-  padding: 40px 36px;
-  color: var(--cream);
-}
-.kbc-info-label {
-  font-family: var(--font-ui);
-  font-size: 0.7rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--clay);
-  font-weight: 500;
-}
-.kbc-info-value {
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  line-height: 1.75;
-  margin-top: 14px;
-}
 
 /* ---------- LOCATION & ARRIVAL ---------- */
-.kbc-location {
-  background: var(--warm-white);
-  padding: 120px 56px;
-}
-.kbc-location-grid {
-  display: grid;
-  grid-template-columns: 1fr 0.9fr;
-  gap: 72px;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  align-items: center;
-}
-.kbc-location-subtitle {
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 16px;
-  font-weight: 500;
-}
-.kbc-location-block {
-  margin-top: 34px;
-}
-.kbc-location-label {
-  font-family: var(--font-ui);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--clay);
-  font-weight: 500;
-}
-.kbc-location-address {
-  font-family: var(--font-body);
-  font-size: 0.94rem;
-  line-height: 1.85;
-  color: var(--charcoal);
-  margin: 12px 0 0;
-}
-.kbc-location-lists {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 34px;
-  margin-top: 34px;
-}
-.kbc-location-list {
-  margin: 14px 0 0;
-  padding-left: 18px;
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  line-height: 1.8;
-  color: var(--muted);
-}
-.kbc-location-actions {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-top: 34px;
-}
-.kbc-location-map {
-  background: var(--linen);
-  padding: 3px;
-}
-.kbc-location-map-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 0.93;
-}
 
 /* ---------- CONTACT ---------- */
 .kbc-contact {
@@ -904,8 +713,8 @@
 }
 .kbc-footer-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr 1fr 1.05fr 0.95fr;
-  gap: 44px;
+  grid-template-columns: 1.35fr 0.9fr 0.8fr 1fr 1.05fr;
+  gap: 40px;
   max-width: var(--container-max);
   margin: 0 auto;
 }
@@ -983,25 +792,14 @@
   .kbc-nav-link {
     display: none;
   }
-  .kbc-hero-grid,
   .kbc-meet-grid,
   .kbc-approach-grid,
   .kbc-contact-grid,
   .kbc-services-grid,
   .kbc-fees-grid,
   .kbc-payment-grid,
-  .kbc-office-grid,
-  .kbc-location-grid,
-  .kbc-location-lists,
-  .kbc-info-strip,
   .kbc-footer-grid {
     grid-template-columns: 1fr;
-  }
-  .kbc-hero-text {
-    padding-right: 0;
-  }
-  .kbc-hero-photo {
-    margin-bottom: 0;
   }
   .kbc-approach-image-wrap {
     grid-template-columns: 1fr;
@@ -1015,8 +813,6 @@
   .kbc-meet,
   .kbc-services,
   .kbc-fees,
-  .kbc-office,
-  .kbc-location,
   .kbc-contact {
     padding-left: 24px;
     padding-right: 24px;
@@ -1110,27 +906,6 @@
 }
 
 /* ---------- CONTACT PAGE ---------- */
-.kbc-contact-page {
-  background: var(--cream);
-}
-.kbc-contact-page-hero {
-  background: var(--warm-white);
-  padding: 110px 56px 72px;
-}
-.kbc-contact-page-inner,
-.kbc-contact-page-section {
-  max-width: var(--container-max);
-  margin: 0 auto;
-}
-.kbc-contact-page-section {
-  padding: 72px 56px 0;
-}
-.kbc-contact-page-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 44px;
-  align-items: start;
-}
 .kbc-contact-method-card a {
   display: inline-block;
   margin-top: 14px;
@@ -1140,42 +915,6 @@
   text-decoration: none;
   border-bottom: 1px solid rgba(46, 43, 38, 0.2);
   padding-bottom: 3px;
-}
-.kbc-contact-page-actions {
-  margin-top: 28px;
-}
-.kbc-map-embed-wrap {
-  background: var(--linen);
-  padding: 3px;
-}
-.kbc-map-embed {
-  display: block;
-  width: 100%;
-  min-height: 360px;
-  border: 0;
-}
-.kbc-contact-page-form {
-  background: var(--white);
-  padding: 52px 44px;
-  max-width: 720px;
-  margin-bottom: 110px;
-}
-.kbc-contact-page-form .kbc-h2 {
-  margin-bottom: 30px;
-}
-
-@media (max-width: 880px) {
-  .kbc-contact-page-hero,
-  .kbc-contact-page-section {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-  .kbc-contact-page-grid {
-    grid-template-columns: 1fr;
-  }
-  .kbc-contact-page-form {
-    padding: 40px 28px;
-  }
 }
 
 /* ---------- HERO TRUST LINE ---------- */
@@ -1189,32 +928,6 @@
 }
 
 /* ---------- MEET KELLY — CREDENTIAL CARDS ---------- */
-.kbc-meet-cards-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 32px;
-}
-.kbc-meet-cred-card {
-  background: var(--cream);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  padding: 22px 24px;
-}
-.kbc-meet-cred-card-label {
-  font-family: var(--font-ui);
-  font-size: 0.64rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--clay);
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-.kbc-meet-cred-card-body {
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  line-height: 1.75;
-  color: var(--charcoal);
-}
 .kbc-active-status {
   display: flex;
   align-items: center;
@@ -1257,12 +970,6 @@
 }
 
 /* ---------- APPROACH CARDS ---------- */
-.kbc-approach-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 40px;
-}
 .kbc-approach-card {
   background: var(--white);
   padding: 28px 26px;
@@ -1355,6 +1062,7 @@
   padding: 32px 28px;
 }
 .kbc-helpwith-cat-label {
+  margin-top: 0;
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 500;
@@ -1424,31 +1132,6 @@
 }
 
 /* ---------- PATIENT RESOURCES PREVIEW ---------- */
-.kbc-resources-preview {
-  background: var(--linen);
-  padding: 100px 56px;
-}
-.kbc-resources-preview-inner {
-  max-width: 640px;
-  margin: 0 auto;
-  text-align: center;
-}
-.kbc-resources-preview-inner .kbc-h2 {
-  max-width: none;
-}
-.kbc-resources-preview-body {
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  line-height: 1.88;
-  color: var(--muted);
-  margin: 22px 0 32px;
-}
-.kbc-resources-preview-cta {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  justify-content: center;
-}
 
 /* ---------- PAGES (shared for new standalone pages) ---------- */
 .kbc-page {
@@ -1513,17 +1196,6 @@
   line-height: 1.75;
   margin-bottom: 16px;
 }
-.kbc-service-section {
-  padding: 72px 56px;
-  border-bottom: 1px solid rgba(46, 43, 38, 0.08);
-}
-.kbc-service-section:last-of-type {
-  border-bottom: none;
-}
-.kbc-service-section-inner {
-  max-width: var(--container-max);
-  margin: 0 auto;
-}
 .kbc-approach-method-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1546,20 +1218,6 @@
   font-size: 0.84rem;
   color: var(--muted);
   line-height: 1.8;
-}
-.kbc-page-cta-section {
-  background: var(--charcoal);
-  padding: 100px 56px;
-  text-align: center;
-}
-.kbc-page-cta-section .kbc-h2 {
-  color: var(--cream);
-  max-width: none;
-  margin: 14px auto;
-}
-.kbc-page-cta-section .kbc-body {
-  color: rgba(245, 240, 232, 0.78);
-  margin: 0 auto 32px;
 }
 .kbc-page-cta-actions {
   display: flex;
@@ -2025,8 +1683,7 @@
 /* ---------- RESPONSIVE ADDITIONS ---------- */
 @media (max-width: 880px) {
   .kbc-helpwith,
-  .kbc-process,
-  .kbc-resources-preview {
+  .kbc-process {
     padding-left: 24px;
     padding-right: 24px;
   }
@@ -2037,9 +1694,6 @@
     grid-template-columns: 1fr 1fr;
   }
   .kbc-meet-cards-row {
-    grid-template-columns: 1fr;
-  }
-  .kbc-approach-cards {
     grid-template-columns: 1fr;
   }
   .kbc-resources-form-grid,
@@ -2059,9 +1713,7 @@
   .kbc-page-hero,
   .kbc-page-section,
   .kbc-page-section-wrap,
-  .kbc-page-section-wrap-linen,
-  .kbc-service-section,
-  .kbc-page-cta-section {
+  .kbc-page-section-wrap-linen {
     padding-left: 24px;
     padding-right: 24px;
   }
@@ -2162,37 +1814,10 @@
 }
 
 /* ---------- OFFICE MAP ---------- */
-.kbc-office-map-wrap {
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
-}
-.kbc-office-map {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 280px;
-  border: 0;
-}
 
 /* ---------- LOCATION MAP (real embed) ---------- */
-.kbc-location-map-real {
-  background: var(--linen);
-  padding: 3px;
-  min-height: 380px;
-}
-.kbc-location-map-iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 380px;
-  border: 0;
-}
 
 /* ---------- LOCATION DETAILS TOGGLE ---------- */
-.kbc-location-details-toggle {
-  margin-top: 28px;
-}
 .kbc-details-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -2215,46 +1840,8 @@
 }
 
 /* ---------- CONTACT PAGE ADDITIONS ---------- */
-.kbc-contact-page-avail-note {
-  margin-top: 14px;
-}
-.kbc-contact-directions-details {
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  padding: 20px 24px;
-  background: var(--white);
-}
-.kbc-contact-directions-summary {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--charcoal);
-  cursor: pointer;
-  list-style: none;
-  font-weight: 500;
-}
-.kbc-contact-directions-summary::-webkit-details-marker {
-  display: none;
-}
 
 /* ---------- SERVICES PAGE ADDITIONS ---------- */
-.kbc-service-section-price {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 10px;
-  font-weight: 500;
-}
-.kbc-service-section-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  margin-top: 32px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(46, 43, 38, 0.08);
-}
 .kbc-service-section-sub {
   font-family: var(--font-body);
   font-size: 0.88rem;
@@ -2295,31 +1882,8 @@
   .kbc-nav {
     padding: 16px 20px;
   }
-  .kbc-hero-grid {
-    padding: 40px 20px 0;
-  }
-  .kbc-hero-cta {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .kbc-hero-cta .kbc-pill,
-  .kbc-hero-cta a {
-    text-align: center;
-    width: 100%;
-    box-sizing: border-box;
-  }
   .kbc-helpwith-categories {
     grid-template-columns: 1fr 1fr;
-  }
-  .kbc-location-map-real {
-    min-height: 260px;
-  }
-  .kbc-location-map-iframe {
-    min-height: 260px;
-  }
-  .kbc-service-section-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
   }
   .kbc-step-nav .kbc-pill {
     width: 100%;
@@ -2332,130 +1896,14 @@
   .kbc-process-cta .kbc-pill {
     text-align: center;
   }
-  .kbc-location-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .kbc-location-actions .kbc-pill {
-    text-align: center;
-  }
-  .kbc-office-map-wrap,
-  .kbc-office-map {
-    min-height: 220px;
-  }
-  .kbc-contact-page-form {
-    padding: 40px 20px;
-  }
   .kbc-about-cred-grid {
     grid-template-columns: 1fr;
   }
 }
 
 /* ---------- ABOUT PAGE ---------- */
-.kbc-about-cred-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 48px;
-}
-.kbc-about-cred-card {
-  background: var(--white);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  padding: 36px 32px;
-}
-.kbc-about-cred-card-icon {
-  width: 32px;
-  height: 32px;
-  color: var(--clay);
-  margin-bottom: 20px;
-}
-.kbc-about-cred-card-icon svg {
-  width: 32px;
-  height: 32px;
-}
-.kbc-about-cred-card-label {
-  font-family: var(--font-ui);
-  font-size: 0.64rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--clay);
-  font-weight: 500;
-  margin-bottom: 10px;
-}
-.kbc-about-cred-card-title {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 500;
-  color: var(--charcoal);
-  margin-bottom: 24px;
-  line-height: 1.3;
-}
-.kbc-about-license-row {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 0;
-}
-.kbc-about-license-state {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--charcoal);
-  font-weight: 500;
-}
-.kbc-about-license-detail {
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-top: 2px;
-}
-.kbc-about-license-divider {
-  height: 1px;
-  background: rgba(46, 43, 38, 0.08);
-}
-.kbc-about-edu-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-top: 4px;
-}
-.kbc-about-edu-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(46, 43, 38, 0.08);
-}
-.kbc-about-edu-row:last-child {
-  border-bottom: none;
-}
-.kbc-about-edu-degree {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--charcoal);
-  line-height: 1.5;
-}
-.kbc-about-edu-abbr {
-  font-family: var(--font-ui);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--clay);
-  font-weight: 500;
-  flex-shrink: 0;
-  margin-left: 16px;
-}
 
 /* ---------- HERO PHOTO (real image) ---------- */
-.kbc-photo-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 6 / 7;
-  object-fit: cover;
-}
 
 /* ---------- MEET KELLY PHOTO (circular) ---------- */
 .kbc-meet-photo {
@@ -2463,34 +1911,6 @@
 }
 
 /* ---------- ABOUT PAGE HERO ---------- */
-.kbc-about-hero-inner {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-.kbc-about-hero-photo {
-  border-radius: 4px;
-  overflow: hidden;
-}
-.kbc-about-hero-photo-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center top;
-}
-@media (max-width: 880px) {
-  .kbc-about-hero-inner {
-    grid-template-columns: 1fr;
-  }
-  .kbc-about-hero-photo {
-    max-width: 320px;
-  }
-}
 
 /* ---------- PAGE PHOTO BAND ---------- */
 .kbc-page-photo-band {
@@ -2565,9 +1985,6 @@
 }
 
 /* ---------- SERVICES PAGE — ALT BACKGROUND ---------- */
-.kbc-service-section-alt {
-  background: var(--warm-white);
-}
 
 /* ---------- SERVICE ICONS ---------- */
 .kbc-service-icon-wrap {
@@ -2672,97 +2089,8 @@
 }
 
 /* ---------- CONTACT OPTION CARDS ---------- */
-.kbc-contact-options-section {
-  padding: 80px 56px;
-  background: var(--white);
-  max-width: 100%;
-}
-.kbc-contact-options-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 3px;
-  background: rgba(46, 43, 38, 0.1);
-  max-width: var(--container-max);
-  margin: 0 auto;
-}
-.kbc-contact-option-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--warm-white);
-  padding: 40px 32px;
-  text-decoration: none;
-  color: inherit;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  transition: background var(--dur) var(--ease);
-}
-.kbc-contact-option-card:hover {
-  background: var(--linen);
-}
-.kbc-contact-option-icon {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(196, 168, 130, 0.2);
-  border-radius: 50%;
-  color: var(--clay-dark);
-  margin-bottom: 20px;
-  flex-shrink: 0;
-}
-.kbc-contact-option-icon svg {
-  width: 24px;
-  height: 24px;
-  display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.kbc-contact-option-label {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--charcoal);
-  margin-bottom: 6px;
-}
-.kbc-contact-option-value {
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
-  letter-spacing: 0.04em;
-  color: var(--clay-dark);
-  font-weight: 500;
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-.kbc-contact-option-desc {
-  font-family: var(--font-body);
-  font-size: 0.83rem;
-  line-height: 1.75;
-  color: var(--muted);
-  flex: 1;
-}
-.kbc-contact-option-cta {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  color: var(--clay-dark);
-  font-weight: 500;
-  margin-top: 20px;
-  text-transform: uppercase;
-}
 
 /* ---------- CONTACT FORM SECTION ---------- */
-.kbc-contact-form-section {
-  background: var(--cream);
-  padding: 80px 56px;
-}
-.kbc-contact-form-section-visible {
-  animation: kbc-fade-in 0.4s ease forwards;
-}
 @keyframes kbc-fade-in {
   from {
     opacity: 0;
@@ -2773,16 +2101,9 @@
     transform: translateY(0);
   }
 }
-.kbc-contact-form-inner {
-  max-width: 640px;
-  margin: 0 auto;
-}
 
 /* ---------- RESPONSIVE OVERRIDES (new) ---------- */
 @media (max-width: 900px) {
-  .kbc-contact-options-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .kbc-insurance-cards-row {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2796,20 +2117,11 @@
   }
 }
 @media (max-width: 640px) {
-  .kbc-contact-options-grid {
-    grid-template-columns: 1fr;
-  }
   .kbc-insurance-cards-row {
     grid-template-columns: repeat(2, 1fr);
   }
   .kbc-payment-cards-row {
     grid-template-columns: 1fr;
-  }
-  .kbc-contact-options-section {
-    padding: 60px 24px;
-  }
-  .kbc-contact-form-section {
-    padding: 60px 24px;
   }
 }
 
@@ -2832,20 +2144,6 @@
 }
 .kbc-services-hero-clean .kbc-body {
   max-width: 72ch;
-}
-.kbc-service-section {
-  padding-top: 104px;
-  padding-bottom: 104px;
-}
-.kbc-service-section-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.78fr);
-  gap: 72px;
-  align-items: start;
-}
-.kbc-service-section-aside {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
 }
 
 .kbc-contact {
@@ -2900,62 +2198,6 @@
   flex-direction: column;
   justify-content: flex-start;
 }
-.kbc-office {
-  padding-top: 112px;
-}
-.kbc-location {
-  padding-top: 112px;
-}
-
-.kbc-contact-page-hero {
-  padding-top: 118px;
-  padding-bottom: 92px;
-}
-.kbc-contact-page-inner {
-  max-width: min(780px, var(--container-max));
-}
-.kbc-contact-page-inner .kbc-body {
-  max-width: 72ch;
-}
-.kbc-contact-page-inner .kbc-crisis-note {
-  max-width: 680px;
-}
-.kbc-contact-options-section {
-  padding-top: 72px;
-  padding-bottom: 56px;
-}
-.kbc-contact-options-inner {
-  max-width: var(--container-max);
-  margin: 0 auto;
-}
-.kbc-contact-options-inner > .kbc-eyebrow {
-  margin-bottom: 24px;
-}
-.kbc-contact-options-grid {
-  max-width: none;
-}
-.kbc-contact-option-card {
-  padding: 30px 26px;
-  background: rgba(250, 248, 244, 0.78);
-}
-.kbc-contact-option-icon {
-  width: 42px;
-  height: 42px;
-  margin-bottom: 16px;
-}
-.kbc-contact-form-section {
-  padding-top: 96px;
-  padding-bottom: 112px;
-}
-.kbc-contact-form-inner {
-  background: var(--white);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  box-shadow: 0 18px 48px rgba(46, 43, 38, 0.06);
-  padding: 40px;
-}
-.kbc-contact-form-inner .kbc-body {
-  margin-bottom: 32px;
-}
 .kbc-modal-form {
   gap: 24px;
 }
@@ -2963,31 +2205,11 @@
   width: 100%;
   text-align: center;
 }
-.kbc-contact-page-section {
-  padding-top: 112px;
-  padding-bottom: 112px;
-}
-.kbc-contact-page-grid {
-  gap: 72px;
-  align-items: center;
-}
-.kbc-map-embed,
-.kbc-map-embed-wrap {
-  min-height: 420px;
-}
 
 @media (max-width: 880px) {
   .kbc-services-hero-clean {
     padding-top: 96px;
     padding-bottom: 96px;
-  }
-  .kbc-service-section {
-    padding-top: 80px;
-    padding-bottom: 80px;
-  }
-  .kbc-service-section-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
   }
   .kbc-contact-stacked .kbc-contact-text {
     text-align: left;
@@ -2997,24 +2219,13 @@
     margin-left: 0;
     margin-right: 0;
   }
-  .kbc-contact-page-grid {
-    gap: 40px;
-  }
 }
 @media (max-width: 640px) {
-  .kbc-contact-stacked .kbc-contact-form,
-  .kbc-contact-form-inner {
+  .kbc-contact-stacked .kbc-contact-form {
     padding: 32px 24px;
   }
   .kbc-contact-alt {
     flex-direction: column;
-  }
-  .kbc-contact-page-hero,
-  .kbc-contact-form-section,
-  .kbc-contact-page-section,
-  .kbc-contact-options-section {
-    padding-top: 72px;
-    padding-bottom: 72px;
   }
 }
 
@@ -3049,22 +2260,6 @@
   );
 }
 
-.kbc-resources-preview-inner {
-  max-width: var(--container-max);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 56px;
-  align-items: center;
-  text-align: left;
-}
-.kbc-resources-preview-copy {
-  max-width: 680px;
-}
-.kbc-resources-preview-cta {
-  justify-content: flex-start;
-  flex-wrap: wrap;
-}
-
 .kbc-contact-stacked {
   max-width: var(--container-max);
 }
@@ -3091,13 +2286,6 @@
   align-items: center;
   margin-top: 32px;
 }
-.kbc-general-contact-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-  margin-bottom: 28px;
-}
 .kbc-general-contact-form,
 .kbc-general-contact-fields {
   display: flex;
@@ -3120,13 +2308,6 @@
 }
 .kbc-new-client-route-card .kbc-body + .kbc-body {
   margin-top: 14px;
-}
-
-.kbc-service-section-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 56px;
-  align-items: start;
 }
 .kbc-service-pricing-card {
   background: var(--white);
@@ -3164,13 +2345,6 @@
   color: var(--clay-dark);
   font-weight: 500;
 }
-.kbc-service-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 48px;
-}
-.kbc-service-content-card,
 .kbc-resource-info-card {
   background: var(--white);
   border: 1px solid rgba(46, 43, 38, 0.1);
@@ -3193,13 +2367,6 @@
 }
 .kbc-service-card-list li + li {
   margin-top: 6px;
-}
-.kbc-service-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 24px;
-  align-items: center;
-  margin-top: 40px;
 }
 
 .kbc-resource-card-icon {
@@ -3244,9 +2411,6 @@
 }
 
 @media (max-width: 880px) {
-  .kbc-resources-preview-inner,
-  .kbc-service-section-head,
-  .kbc-service-card-grid,
   .kbc-resources-two-column,
   .kbc-resource-payment-grid,
   .kbc-resource-pricing-grid {
@@ -3306,26 +2470,18 @@
     justify-content: center;
     min-height: 44px;
   }
-  .kbc-contact-page-cta-row,
-  .kbc-service-actions,
-  .kbc-resources-preview-cta {
+  .kbc-contact-page-cta-row {
     flex-direction: column;
     align-items: stretch;
   }
-  .kbc-contact-page-cta-row .kbc-pill,
-  .kbc-service-actions .kbc-pill,
-  .kbc-resources-preview-cta .kbc-pill {
+  .kbc-contact-page-cta-row .kbc-pill {
     text-align: center;
-  }
-  .kbc-general-contact-head {
-    grid-template-columns: 1fr;
   }
   .kbc-new-client-route-card {
     padding: 26px 22px;
   }
 }
 /* ---------- ABOUT + APPROACH PAGE REFINEMENTS ---------- */
-.kbc-about-hero-clean,
 .kbc-approach-hero-clean {
   position: relative;
   overflow: hidden;
@@ -3346,49 +2502,12 @@
   height: auto;
   display: block;
 }
-.kbc-about-hero-clean .kbc-about-hero-inner {
-  position: relative;
-  z-index: 1;
-  grid-template-columns: minmax(0, 760px) 220px;
-  gap: 56px;
-  align-items: center;
-}
 .kbc-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 18px 24px;
   margin-top: 30px;
-}
-.kbc-about-hero-portrait {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-.kbc-about-hero-avatar {
-  width: 176px;
-  height: 176px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--linen);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-}
-.kbc-about-hero-quote {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--charcoal);
-  text-align: center;
-  margin: 0;
-  max-width: 20ch;
-}
-.kbc-about-hero-avatar-img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center top;
 }
 .kbc-page-split-section {
   max-width: var(--container-max);
@@ -3411,35 +2530,13 @@
 .kbc-page-copy-stack .kbc-service-card-list {
   margin-top: 2px;
 }
-.kbc-about-cred-grid {
-  align-items: stretch;
-}
-.kbc-about-cred-card {
-  min-height: 100%;
-}
-.kbc-about-license-detail span {
-  display: block;
-  margin-top: 3px;
-}
-.kbc-about-license-detail span:last-child {
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-.kbc-about-approach-grid,
 .kbc-approach-three-grid {
   display: grid;
   gap: 16px;
   margin-top: 40px;
 }
-.kbc-about-approach-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 .kbc-approach-three-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.kbc-approach-cards {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
 }
 .kbc-approach-card {
   min-height: 100%;
@@ -3957,8 +3054,6 @@
 }
 
 @media (max-width: 980px) {
-  .kbc-approach-cards,
-  .kbc-about-approach-grid,
   .kbc-approach-three-grid,
   .kbc-support-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3988,15 +3083,10 @@
   }
 }
 @media (max-width: 880px) {
-  .kbc-about-hero-clean .kbc-about-hero-inner,
   .kbc-page-split-section,
   .kbc-approach-method-grid {
     grid-template-columns: 1fr;
     gap: 36px;
-  }
-  .kbc-about-hero-avatar {
-    width: 144px;
-    height: 144px;
   }
   .kbc-soft-check-grid,
   .kbc-research-card-grid {
@@ -4019,13 +3109,8 @@
   }
 }
 @media (max-width: 640px) {
-  .kbc-approach-cards,
-  .kbc-about-approach-grid,
   .kbc-approach-three-grid,
   .kbc-support-card-grid {
-    grid-template-columns: 1fr;
-  }
-  .kbc-approach-text .kbc-approach-cards {
     grid-template-columns: 1fr;
   }
   .kbc-hero-actions,
@@ -4076,7 +3161,6 @@
   .kbc-start-option-card {
     min-height: 104px;
   }
-  .kbc-about-hero-clean,
   .kbc-approach-hero-clean {
     padding-top: 88px;
     padding-bottom: 88px;
@@ -4084,52 +3168,11 @@
 }
 
 /* ---------- CONTACT PAGE WIDTH + MOBILE STABILITY ---------- */
-.kbc-contact-page {
-  overflow-x: hidden;
-}
-.kbc-contact-page-hero,
-.kbc-contact-options-section,
-.kbc-contact-form-section,
-.kbc-contact-page-section {
-  padding-left: clamp(20px, 5vw, 56px);
-  padding-right: clamp(20px, 5vw, 56px);
-}
-.kbc-contact-page-inner,
-.kbc-contact-options-inner,
-.kbc-contact-form-inner,
-.kbc-contact-page-grid {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-left: auto;
-  margin-right: auto;
-  box-sizing: border-box;
-}
-.kbc-contact-page-inner {
-  max-width: var(--container-max);
-}
-.kbc-contact-form-inner {
-  max-width: var(--container-max);
-}
-.kbc-general-contact-head,
 .kbc-general-contact-form,
-.kbc-contact-form-inner > .kbc-crisis-note,
-.kbc-contact-form-inner > .kbc-form-availability,
 .kbc-contact-confirm {
   max-width: 820px;
 }
-.kbc-contact-form-inner > .kbc-crisis-note,
-.kbc-contact-form-inner > .kbc-form-availability {
-  margin-left: 0;
-  margin-right: 0;
-}
-.kbc-contact-options-grid {
-  width: 100%;
-  max-width: none;
-}
-.kbc-contact-option-card,
-.kbc-contact-form-inner,
-.kbc-new-client-route-card,
-.kbc-map-embed-wrap {
+.kbc-new-client-route-card {
   box-sizing: border-box;
 }
 .kbc-general-contact-form .kbc-choice,
@@ -4138,47 +3181,7 @@
   min-width: 0;
 }
 
-@media (max-width: 900px) {
-  .kbc-contact-options-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .kbc-contact-page-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 640px) {
-  .kbc-contact-page-hero,
-  .kbc-contact-options-section,
-  .kbc-contact-form-section,
-  .kbc-contact-page-section {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-  .kbc-contact-page-hero {
-    padding-top: 72px;
-    padding-bottom: 64px;
-  }
-  .kbc-contact-options-section,
-  .kbc-contact-form-section,
-  .kbc-contact-page-section {
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-  .kbc-contact-options-grid {
-    grid-template-columns: 1fr;
-    gap: 1px;
-  }
-  .kbc-contact-option-card {
-    padding: 26px 22px;
-  }
-  .kbc-contact-form-inner {
-    padding: 26px 20px;
-  }
-  .kbc-general-contact-head {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
   .kbc-general-contact-form,
   .kbc-general-contact-fields {
     gap: 18px;
@@ -4199,268 +3202,15 @@
     justify-content: center;
     text-align: center;
   }
-  .kbc-map-embed,
-  .kbc-map-embed-wrap {
-    min-height: 320px;
-  }
 }
 
 /* ---------- SUBSERVICE DETAIL PAGES ---------- */
-.kbc-subservice-hero {
-  background: var(--warm-white);
-  padding: 88px clamp(20px, 5vw, 56px) 76px;
-}
-.kbc-subservice-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
-  gap: 72px;
-  align-items: center;
-  max-width: var(--container-max);
-  margin: 0 auto;
-}
-.kbc-subservice-hero .kbc-h1 {
-  max-width: 16ch;
-}
-.kbc-subservice-image-wrap {
-  min-height: 460px;
-  overflow: hidden;
-  background: var(--linen);
-}
-.kbc-subservice-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 460px;
-  object-fit: cover;
-}
-.kbc-subservice-rate-card {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
-  max-width: 620px;
-  margin: 30px 0 32px;
-  padding: 20px 24px;
-  background: var(--white);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-}
-.kbc-subservice-rate-card span {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 2.35rem;
-  line-height: 1;
-  color: var(--charcoal);
-}
-.kbc-subservice-rate-card small {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--font-ui);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.kbc-subservice-rate-card p {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  line-height: 1.72;
-  color: var(--muted);
-}
-.kbc-subservice-intro-grid,
-.kbc-subservice-two-column,
-.kbc-subservice-rate-band {
-  display: grid;
-  grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: start;
-}
-.kbc-subservice-two-column .kbc-soft-check-grid {
-  margin-top: 0;
-}
-.kbc-subservice-pill-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 34px;
-}
-.kbc-subservice-pill-grid span {
-  border: 1px solid rgba(46, 43, 38, 0.13);
-  background: rgba(250, 248, 244, 0.72);
-  color: var(--charcoal);
-  font-family: var(--font-ui);
-  font-size: 0.74rem;
-  line-height: 1.3;
-  padding: 10px 13px;
-}
-.kbc-subservice-comparison {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 36px;
-}
-.kbc-subservice-comparison > div {
-  background: var(--white);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  padding: 30px 28px;
-}
-.kbc-subservice-comparison h3,
-.kbc-subservice-selected-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 500;
-  color: var(--charcoal);
-  margin: 0 0 16px;
-}
-.kbc-subservice-comparison ul {
-  margin: 0;
-  padding-left: 18px;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  line-height: 1.82;
-  color: var(--muted);
-}
-.kbc-subservice-interactive {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.65fr) minmax(0, 0.85fr) minmax(
-      280px,
-      0.85fr
-    );
-  gap: 28px;
-  align-items: start;
-}
-.kbc-subservice-selectors {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.kbc-subservice-selectors button {
-  min-height: 46px;
-  border: 1px solid rgba(46, 43, 38, 0.12);
-  background: var(--white);
-  color: var(--charcoal);
-  cursor: pointer;
-  text-align: left;
-  padding: 13px 15px;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  line-height: 1.4;
-  transition:
-    background var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
-}
-.kbc-subservice-selectors button:hover,
-.kbc-subservice-selectors button:focus-visible,
-.kbc-subservice-selectors .kbc-subservice-selector-active {
-  background: var(--warm-white);
-  border-color: rgba(115, 90, 67, 0.34);
-  outline: none;
-}
-.kbc-subservice-selected-card {
-  min-height: 220px;
-  background: var(--white);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  padding: 30px 28px;
-}
-.kbc-subservice-selected-card p,
-.kbc-subservice-resource-list a,
-.kbc-subservice-disclaimer {
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  line-height: 1.8;
-  color: var(--muted);
-}
-.kbc-subservice-resource-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.kbc-subservice-resource-list a {
-  display: block;
-  background: var(--white);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  color: var(--charcoal);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  padding: 18px 20px;
-}
-.kbc-subservice-resource-list a:hover,
-.kbc-subservice-resource-list a:focus-visible {
-  background: var(--warm-white);
-  outline: 2px solid rgba(115, 90, 67, 0.28);
-  outline-offset: 3px;
-}
-.kbc-subservice-rate-band {
-  background: var(--white);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  padding: 36px;
-  align-items: center;
-}
-.kbc-subservice-rate-band .kbc-service-pricing-card {
-  margin-left: auto;
-  min-width: 260px;
-}
-.kbc-subservice-disclaimer {
-  background: var(--white);
-  border-left: 3px solid var(--clay);
-  padding: 22px 26px;
-}
-
-@media (max-width: 980px) {
-  .kbc-subservice-hero-grid,
-  .kbc-subservice-intro-grid,
-  .kbc-subservice-two-column,
-  .kbc-subservice-rate-band,
-  .kbc-subservice-interactive {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-  .kbc-subservice-image-wrap,
-  .kbc-subservice-image {
-    min-height: 360px;
-  }
-  .kbc-subservice-rate-band .kbc-service-pricing-card {
-    margin-left: 0;
-  }
-}
-
-@media (max-width: 640px) {
-  .kbc-subservice-hero {
-    padding-top: 72px;
-    padding-bottom: 58px;
-  }
-  .kbc-subservice-image-wrap,
-  .kbc-subservice-image {
-    min-height: 280px;
-  }
-  .kbc-subservice-rate-card,
-  .kbc-subservice-comparison {
-    grid-template-columns: 1fr;
-  }
-  .kbc-subservice-rate-card,
-  .kbc-subservice-rate-band,
-  .kbc-subservice-selected-card {
-    padding: 24px 22px;
-  }
-  .kbc-subservice-rate-card span {
-    font-size: 2rem;
-  }
-  .kbc-subservice-pill-grid span {
-    width: 100%;
-  }
-}
 
 /* ---------- WIDTH CONSISTENCY PASS ---------- */
 .kbc-page-inner,
 .kbc-page-section,
 .kbc-page-section-wrap > .kbc-page-inner,
-.kbc-page-section-wrap-linen > .kbc-page-inner,
-.kbc-service-section-inner,
-.kbc-contact-page-inner,
-.kbc-contact-options-inner,
-.kbc-contact-form-inner,
-.kbc-contact-page-grid,
-.kbc-subservice-hero-grid {
+.kbc-page-section-wrap-linen > .kbc-page-inner {
   width: 100%;
   max-width: var(--container-max);
   margin-left: auto;
@@ -4474,32 +3224,18 @@
 }
 
 .kbc-page-section-wrap,
-.kbc-page-section-wrap-linen,
-.kbc-service-section,
-.kbc-contact-options-section,
-.kbc-contact-form-section,
-.kbc-contact-page-section {
+.kbc-page-section-wrap-linen {
   padding-left: clamp(20px, 5vw, 56px);
   padding-right: clamp(20px, 5vw, 56px);
 }
 
-.kbc-general-contact-head,
 .kbc-general-contact-form,
-.kbc-contact-form-inner > .kbc-crisis-note,
-.kbc-contact-form-inner > .kbc-form-availability,
 .kbc-contact-confirm {
   width: 100%;
   max-width: none;
 }
 
-.kbc-contact-form-inner,
 .kbc-new-client-route-card,
-.kbc-subservice-rate-card,
-.kbc-subservice-rate-band,
-.kbc-subservice-disclaimer,
-.kbc-subservice-intro-grid,
-.kbc-subservice-two-column,
-.kbc-subservice-interactive,
 .kbc-faq-list,
 .kbc-fit-check-grid,
 .kbc-section-link-row {
@@ -4507,118 +3243,2453 @@
   box-sizing: border-box;
 }
 
-.kbc-subservice-rate-card {
-  max-width: none;
-}
-
 @media (max-width: 640px) {
   .kbc-page-hero,
   .kbc-page-section,
   .kbc-page-section-wrap,
-  .kbc-page-section-wrap-linen,
-  .kbc-service-section,
-  .kbc-contact-options-section,
-  .kbc-contact-form-section,
-  .kbc-contact-page-section,
-  .kbc-subservice-hero {
+  .kbc-page-section-wrap-linen {
     padding-left: 18px;
     padding-right: 18px;
   }
 }
 
 /* ---------- SUBSERVICE ALIGNMENT + SEO SECTIONS ---------- */
-.kbc-subservice-page .kbc-page-section {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  box-sizing: border-box;
-}
 
-.kbc-subservice-page .kbc-page-section > .kbc-subservice-intro-grid,
-.kbc-subservice-page .kbc-page-section > .kbc-subservice-two-column,
-.kbc-subservice-page .kbc-page-section > .kbc-subservice-interactive,
-.kbc-subservice-page .kbc-page-section > .kbc-subservice-rate-band,
-.kbc-subservice-page .kbc-page-section > .kbc-subservice-disclaimer {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-left: auto;
-  margin-right: auto;
-  box-sizing: border-box;
+/* Content pages: specialties, approaches, areas served, guides */
+.kbc-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
 }
-
-.kbc-subservice-page .kbc-page-section > .kbc-quiet-cta-card {
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 38px auto 0;
-  box-sizing: border-box;
+.kbc-breadcrumbs li + li::before {
+  content: '/';
+  margin-right: 10px;
 }
-
-.kbc-subservice-page .kbc-page-section-wrap > .kbc-page-inner,
-.kbc-subservice-page .kbc-page-section-wrap-linen > .kbc-page-inner {
-  width: 100%;
-  max-width: var(--container-max);
+.kbc-breadcrumbs a {
+  color: var(--clay-dark);
 }
-
-.kbc-subservice-local-grid {
-  display: grid;
-  grid-template-columns: minmax(260px, 0.42fr) minmax(0, 0.58fr);
-  gap: 58px;
-  align-items: start;
+.kbc-content-h1 {
+  max-width: 20ch;
 }
-
-.kbc-subservice-local-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
+.kbc-content-lead {
+  max-width: 62ch;
+  font-size: 1.06rem;
 }
-
-.kbc-subservice-seo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+.kbc-content-body {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
 }
-
-.kbc-subservice-local-card,
-.kbc-subservice-seo-grid > div {
-  min-height: 100%;
-  background: var(--white);
-  border: 1px solid rgba(46, 43, 38, 0.1);
-  padding: 28px 26px;
-}
-
-.kbc-subservice-local-card h3,
-.kbc-subservice-seo-grid h3 {
+.kbc-content-body h2 {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.3;
   color: var(--charcoal);
-  margin: 0 0 12px;
+  margin: 0 0 16px;
+}
+.kbc-content-body p,
+.kbc-content-body li {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #5f5a54;
+}
+.kbc-content-body p {
+  margin: 0 0 16px;
+}
+.kbc-content-body ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.kbc-content-body li {
+  margin-bottom: 8px;
+}
+.kbc-content-note {
+  max-width: 720px;
+  margin-top: 56px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: #5f5a54;
+}
+.kbc-content-note h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin: 0 0 10px;
+}
+.kbc-content-note ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+.kbc-content-note a {
+  color: var(--clay-dark);
+}
+.kbc-helpwith-cat-label a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
-.kbc-subservice-local-card p,
-.kbc-subservice-seo-grid p {
+.kbc-footer-contact {
+  margin-top: 24px;
+}
+
+/* Six menu items need more room than the original 880px breakpoint allows. */
+@media (max-width: 1360px) {
+  .kbc-nav-links {
+    gap: 22px;
+  }
+  .kbc-nav-link {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+  }
+}
+@media (max-width: 1140px) {
+  .kbc-nav-links {
+    display: none;
+  }
+  .kbc-hamburger {
+    display: flex;
+  }
+}
+
+/* Insurance logos */
+ul.kbc-insurance-cards-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+ul.kbc-insurance-cards-row .kbc-insurance-card {
+  background: var(--white);
+}
+.kbc-insurance-logo {
+  position: relative;
+  width: 100%;
+  height: 44px;
+}
+.kbc-insurance-logo img {
+  object-fit: contain;
+}
+.kbc-insurance-logo-dark {
+  background: var(--charcoal);
+}
+.kbc-insurance-logo-dark img {
+  padding: 6px 8px;
+}
+.kbc-insurance-wide {
+  margin-top: 32px;
+}
+.kbc-insurance-wide ul.kbc-insurance-cards-row {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+/* Homepage hero: location headline with a softer line beneath */
+.kbc-hero-h1 {
+  max-width: none;
+  margin: 20px 0 24px;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.kbc-hero-sub {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.56em;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--clay-dark);
+}
+
+/* ---------- BRAND ILLUSTRATIONS + HOME OFFICE ---------- */
+.kbc-meet-grid {
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+.kbc-arch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+}
+.kbc-arch {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: var(--linen);
+}
+.kbc-arch-sprig {
+  position: absolute;
+  left: -34px;
+  bottom: -14px;
+  width: 78px;
+  height: auto;
+}
+
+.kbc-homeoffice {
+  background: var(--white);
+  padding: 112px 56px;
+}
+.kbc-homeoffice-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+.kbc-homeoffice-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center top;
+}
+.kbc-homeoffice-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: end;
+  margin-top: 56px;
+}
+.kbc-homeoffice-text .kbc-body {
+  margin: 0;
+}
+.kbc-homeoffice-text em {
+  white-space: nowrap;
+}
+.kbc-homeoffice-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 32px 0 0;
+  border-top: 1px solid rgba(46, 43, 38, 0.14);
+}
+.kbc-homeoffice-points h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin: 0 0 8px;
+}
+.kbc-homeoffice-points p {
   font-family: var(--font-body);
   font-size: 0.9rem;
-  line-height: 1.78;
+  line-height: 1.75;
   color: var(--muted);
   margin: 0;
 }
 
-.kbc-subservice-seo-grid {
-  margin-top: 38px;
+.kbc-approach {
+  padding: 112px 0;
 }
-
-.kbc-subservice-page .kbc-section-link-row {
-  flex-wrap: wrap;
-  justify-content: flex-start;
+.kbc-stones {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  margin: 0;
+  padding: 56px 48px 48px;
+  background: var(--warm-white);
+  text-align: center;
+}
+.kbc-stones-art {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 0 auto;
+}
+.kbc-stones figcaption {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--charcoal);
   margin-top: 36px;
 }
+.kbc-stones em {
+  color: var(--dusty-rose);
+}
+.kbc-approach-text {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.kbc-pace-text {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+.kbc-pace-text .kbc-h2,
+.kbc-pace-text .kbc-body {
+  max-width: none;
+  text-wrap: balance;
+}
 
-@media (max-width: 980px) {
-  .kbc-subservice-local-grid,
-  .kbc-subservice-local-cards,
-  .kbc-subservice-seo-grid {
+.kbc-process-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 880px) {
+  .kbc-meet-grid,
+  .kbc-homeoffice-text,
+  .kbc-homeoffice-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kbc-arch-wrap {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .kbc-homeoffice {
+    padding: 80px 24px;
+  }
+  .kbc-homeoffice-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .kbc-homeoffice-text {
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .kbc-homeoffice-points {
+    gap: 24px;
+    margin-top: 36px;
+  }
+  .kbc-approach {
+    padding: 80px 0;
+  }
+  .kbc-stones {
+    position: static;
+    margin: 0 24px;
+    padding: 40px 24px;
+  }
+  .kbc-stones-art {
+    max-width: 260px;
+  }
+  .kbc-approach-text {
+    padding: 48px 24px 0;
+  }
+}
+@media (max-width: 600px) {
+  .kbc-process-steps {
     grid-template-columns: 1fr;
+  }
+  .kbc-process-step {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 22px;
+    padding: 28px 24px;
+  }
+  .kbc-process-art {
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+  .kbc-process-num {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  .kbc-process-title {
+    margin-bottom: 6px;
+  }
+  .kbc-process-body {
+    margin: 0;
+  }
+}
+
+/* ---------- COUPLES + FAMILY COVERAGE ---------- */
+.kbc-coverage {
+  scroll-margin-top: 80px;
+}
+.kbc-coverage h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin: 12px 0 -8px;
+}
+.kbc-coverage-quote {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--charcoal);
+  max-width: 20ch;
+  margin: 32px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(46, 43, 38, 0.14);
+}
+.kbc-coverage-quote em {
+  color: var(--dusty-rose);
+}
+.kbc-coverage-list {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--charcoal);
+  margin: 0;
+  padding-left: 20px;
+}
+.kbc-coverage-list li + li {
+  margin-top: 6px;
+}
+.kbc-coverage-link {
+  display: inline-block;
+  margin-top: 18px;
+}
+
+/* ---------- HOMEPAGE SERVICES ---------- */
+.kbc-care-header {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+.kbc-care-header .kbc-h2,
+.kbc-care-header .kbc-body {
+  max-width: none;
+  text-wrap: balance;
+}
+.kbc-care-header em {
+  color: var(--dusty-rose);
+}
+.kbc-care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  max-width: var(--container-max);
+  margin: 64px auto 0;
+}
+.kbc-care-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.kbc-care-arch {
+  width: 100%;
+  aspect-ratio: 12 / 13;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+}
+.kbc-care-arch svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: bottom center;
+  transition: transform 500ms var(--ease);
+}
+.kbc-care-card:hover svg {
+  transform: scale(1.04);
+}
+.kbc-care-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin: 26px 0 0;
+}
+.kbc-care-card p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #625d57;
+  max-width: 26ch;
+  margin: 10px 0 18px;
+  text-wrap: balance;
+}
+.kbc-care-link {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--dusty-rose);
+  margin-top: auto;
+}
+.kbc-care-card:hover .kbc-care-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kbc-care-arch svg {
+    transition: none;
+  }
+}
+@media (max-width: 1000px) {
+  .kbc-care-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 40px;
+    max-width: 640px;
+  }
+}
+@media (max-width: 600px) {
+  .kbc-care-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-top: 44px;
+  }
+  .kbc-care-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: start;
+    text-align: left;
+  }
+  .kbc-care-arch {
+    grid-row: 1 / span 3;
+  }
+  .kbc-care-card h3 {
+    margin: 4px 0 0;
+    font-size: 1.2rem;
+  }
+  .kbc-care-card p {
+    margin: 6px 0 10px;
+  }
+}
+
+/* ---------- ILLUSTRATED SUBPAGES ---------- */
+.kbc-page-h2 em {
+  color: var(--dusty-rose);
+}
+.kbc-page-inner > .kbc-care-grid {
+  margin-top: 48px;
+}
+.kbc-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 72px;
+  align-items: center;
+}
+.kbc-hero-art {
+  width: 100%;
+}
+.kbc-soft-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 18px;
+  padding: 0;
+  border-radius: 50%;
+  background: #eef1eb;
+  color: #5d6b57;
+}
+.kbc-soft-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.kbc-fit-check-card .kbc-soft-icon {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+}
+.kbc-fit-check-card .kbc-soft-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.kbc-leaf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 48px;
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+}
+.kbc-leaf-grid li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--charcoal);
+}
+.kbc-leaf-grid .kbc-soft-icon {
+  margin: 0;
+}
+
+/* Closing invitation: light, with the winding path running into the footer. */
+.kbc-cta-band {
+  background: var(--warm-white);
+  padding-top: 88px;
+}
+.kbc-cta-band .kbc-body {
+  margin: 0 auto 32px;
+}
+.kbc-cta-band .kbc-h2 {
+  margin: 14px auto;
+}
+.kbc-cta-art {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 24vw, 360px);
+  margin-top: 32px;
+}
+
+.kbc-strip {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 88px;
+  align-items: center;
+}
+.kbc-strip .kbc-body {
+  margin: 20px 0 22px;
+}
+
+/* Long reads: heading beside its text, so the page has a rhythm. */
+.kbc-story {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.kbc-story-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+  gap: 64px;
+}
+.kbc-story-row h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--charcoal);
+  margin: 0;
+  text-wrap: balance;
+}
+.kbc-story-row p,
+.kbc-story-row li {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #5f5a54;
+}
+.kbc-story-row p {
+  margin: 0 0 16px;
+}
+.kbc-story-row ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.kbc-story-row li {
+  margin-bottom: 8px;
+}
+.kbc-approach-side {
+  display: grid;
+  gap: 32px;
+}
+.kbc-approach-side .kbc-care-arch {
+  max-width: 240px;
+  margin: 0 auto;
+}
+.kbc-start-option-grid {
+  gap: 32px;
+}
+.kbc-start-option-card {
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+.kbc-start-option-card:hover {
+  background: none;
+}
+
+/* ---------- HOMEPAGE: LIGHTER, CENTERED SECTIONS ---------- */
+.kbc-helpwith-header {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+.kbc-helpwith-header .kbc-h2,
+.kbc-helpwith-header .kbc-helpwith-intro {
+  max-width: none;
+  text-wrap: balance;
+}
+.kbc-helpwith-header em {
+  color: var(--dusty-rose);
+}
+.kbc-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 64px;
+  max-width: 1080px;
+  margin: 64px auto 0;
+}
+.kbc-focus-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.kbc-focus-row h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.kbc-focus-row:hover h3 {
+  color: var(--dusty-rose);
+}
+.kbc-focus-row p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #625d57;
+  margin: 0;
+}
+.kbc-focus-all {
+  display: block;
+  width: fit-content;
+  margin: 56px auto 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--dusty-rose);
+}
+.kbc-fees {
+  background: var(--white);
+}
+.kbc-fees-grid {
+  gap: 20px;
+  background: none;
+}
+.kbc-fee-block {
+  background: var(--warm-white);
+  border-radius: 20px;
+}
+
+@media (max-width: 1000px) {
+  .kbc-focus-grid {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+    gap: 36px;
+  }
+  .kbc-fees-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 880px) {
+  .kbc-hero-split,
+  .kbc-strip,
+  .kbc-story-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .kbc-story-row {
+    gap: 14px;
+  }
+  .kbc-hero-art {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  .kbc-leaf-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .kbc-fees-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kbc-focus-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .kbc-start-option-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    min-height: 0;
+    text-align: left;
+  }
+  .kbc-page-cta-actions {
+    flex-direction: column;
+  }
+}
+
+/* ---------- SHARED RHYTHM ---------- */
+/* These were padded twice, which pushed content off the page grid. */
+.kbc-page-section-wrap > .kbc-page-section,
+.kbc-page-section-wrap-linen > .kbc-page-section {
+  padding: 0;
+}
+.kbc-page-section-wrap-linen {
+  background: var(--warm-white);
+}
+.kbc-page-section-wrap + .kbc-page-section-wrap {
+  padding-top: 24px;
+}
+.kbc-care-grid {
+  row-gap: 56px;
+}
+.kbc-cta-art {
+  height: clamp(220px, 30vw, 460px);
+}
+.kbc-nowrap {
+  white-space: nowrap;
+}
+.kbc-process-header,
+.kbc-fees-header,
+.kbc-contact-stacked .kbc-contact-text,
+.kbc-home-faq-header {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.kbc-process-header > *,
+.kbc-fees-header > *,
+.kbc-contact-stacked .kbc-contact-text > *,
+.kbc-home-faq-header > * {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: balance;
+}
+.kbc-home-faq {
+  max-width: 860px;
+}
+.kbc-home-faq .kbc-page-h2 {
+  max-width: none;
+}
+.kbc-home-faq .kbc-section-link-row,
+.kbc-process-cta {
+  justify-content: center;
+}
+
+.kbc-text-link {
+  color: var(--dusty-rose);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.kbc-text-link:hover {
+  color: var(--dusty-rose-dark);
+}
+.kbc-photo-band {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  object-position: center 42%;
+}
+@media (max-width: 880px) {
+  .kbc-photo-band {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ---------- NAVIGATION ---------- */
+.kbc-nav-links {
+  gap: 34px;
+}
+.kbc-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: 0.98rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.kbc-nav-link svg,
+.kbc-mobile-menu-link svg {
+  width: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: transform var(--dur) var(--ease);
+}
+.kbc-nav-item:hover .kbc-nav-link svg {
+  transform: rotate(180deg);
+}
+.kbc-nav-link-current {
+  color: var(--dusty-rose);
+  font-weight: 500;
+}
+.kbc-nav-dropdown {
+  top: calc(100% + 8px);
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 16px;
+  visibility: hidden;
+  transition:
+    opacity 160ms var(--ease),
+    transform 160ms var(--ease),
+    visibility 160ms;
+}
+/* Covers the gap so the menu stays open while the pointer crosses it. */
+.kbc-nav-dropdown::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+.kbc-nav-item:hover .kbc-nav-dropdown,
+.kbc-nav-item:focus-within .kbc-nav-dropdown {
+  visibility: visible;
+}
+.kbc-nav-heading {
+  padding: 8px 14px 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--charcoal);
+  white-space: nowrap;
+}
+.kbc-nav-dropdown a {
+  display: block;
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+.kbc-nav-dropdown a[aria-current] {
+  color: var(--dusty-rose);
+}
+.kbc-nav-group {
+  display: flex;
+  flex-direction: column;
+}
+.kbc-nav-group + .kbc-nav-group {
+  margin-left: 20px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(46, 43, 38, 0.12);
+}
+.kbc-nav-dropdown .kbc-nav-more,
+.kbc-mobile-menu-sub .kbc-nav-more {
+  color: var(--dusty-rose);
+  font-weight: 500;
+}
+/* Lines the closing links up when one list is longer than the other. */
+.kbc-nav-dropdown .kbc-nav-more {
+  margin-top: auto;
+}
+.kbc-nav-dropdown .kbc-nav-footer {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--warm-white);
+}
+.kbc-nav-dropdown .kbc-nav-footer:hover,
+.kbc-nav-dropdown .kbc-nav-footer:focus-visible {
+  background: var(--cream);
+}
+.kbc-mobile-menu-group {
+  padding-bottom: 0;
+}
+.kbc-mobile-menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+.kbc-mobile-menu-link::-webkit-details-marker {
+  display: none;
+}
+.kbc-mobile-menu-link svg {
+  width: 14px;
+}
+details[open] > .kbc-mobile-menu-link svg {
+  transform: rotate(180deg);
+}
+.kbc-mobile-menu-sub {
+  padding-bottom: 14px;
+}
+.kbc-mobile-menu-sub .kbc-nav-heading {
+  padding-left: 0;
+  white-space: normal;
+}
+.kbc-mobile-menu-sub + .kbc-mobile-menu-sub {
+  padding-top: 14px;
+  border-top: 1px solid rgba(46, 43, 38, 0.12);
+}
+.kbc-mobile-menu-group .kbc-nav-footer {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--warm-white);
+}
+.kbc-mobile-menu-sublink {
+  padding: 11px 0;
+  font-size: 1.02rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--charcoal);
+}
+@media (max-width: 1240px) {
+  .kbc-nav-links {
+    gap: 24px;
+  }
+}
+/* The smallest phones have no room for the letters beside the menu button. */
+@media (max-width: 350px) {
+  .kbc-nav-brand .kbc-nav-creds {
+    display: none;
+  }
+}
+
+/* ---------- CREDENTIALS ---------- */
+.kbc-creds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.kbc-creds-panel {
+  padding: 22px 24px;
+  background: var(--white);
+  border: 1px solid rgba(46, 43, 38, 0.08);
+  border-radius: 16px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--charcoal);
+}
+.kbc-creds-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.kbc-creds-panel strong {
+  font-weight: 500;
+}
+.kbc-creds-label {
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: var(--clay-dark);
+}
+.kbc-creds-school {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.kbc-creds-school li + li {
+  margin-top: 6px;
+}
+.kbc-creds-logo {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 92px;
+  height: 92px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: #000;
+}
+.kbc-creds-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kbc-creds-licenses li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kbc-creds-licenses li + li {
+  margin-top: 12px;
+}
+.kbc-creds-licenses strong,
+.kbc-creds-licenses span {
+  display: block;
+}
+.kbc-creds-licenses span {
+  font-size: 0.84rem;
+  color: #625d57;
+}
+.kbc-creds-licenses i {
+  margin-right: 7px;
+}
+.kbc-creds-licenses a {
+  flex: none;
+  padding: 8px 16px;
+  border: 1px solid var(--dusty-rose);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--dusty-rose);
+  text-decoration: none;
+}
+.kbc-creds-licenses a:hover {
+  background: var(--dusty-rose);
+  color: var(--white);
+}
+@media (max-width: 700px) {
+  .kbc-creds {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- WAYS TO MEET, INSURANCE PAGES ---------- */
+.kbc-flexible .kbc-care-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 940px;
+}
+@media (max-width: 1000px) {
+  .kbc-flexible .kbc-care-grid {
+    max-width: 720px;
+    gap: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .kbc-flexible .kbc-care-grid {
+    grid-template-columns: 1fr;
+  }
+}
+a.kbc-insurance-card {
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease);
+}
+a.kbc-insurance-card:hover,
+a.kbc-insurance-card:focus-visible {
+  border-color: var(--dusty-rose);
+}
+.kbc-plan-tile {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 240 / 260;
+  padding: 0 52px;
+  background: var(--white);
+  border: 1px solid rgba(46, 43, 38, 0.1);
+  border-radius: 999px 999px 0 0;
+}
+.kbc-plan-tile .kbc-insurance-logo {
+  height: 96px;
+}
+
+/* ---------- SERVICE PAGES ---------- */
+.kbc-photo-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  min-height: 640px;
+  background: var(--warm-white);
+}
+.kbc-photo-hero-copy {
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  /* Lines the copy up with the 1180px column used below the hero. */
+  max-width: calc(614px - 1.92vw);
+  box-sizing: border-box;
+  padding: 72px 56px 72px 24px;
+}
+.kbc-photo-hero-copy .kbc-h1 {
+  font-size: clamp(2.4rem, 3.7vw, 3.4rem);
+  text-wrap: balance;
+}
+.kbc-photo-hero-copy .kbc-h1 em,
+.kbc-letter .kbc-h2 em,
+.kbc-beside .kbc-h2 em,
+.kbc-warm-section .kbc-h2 em,
+.kbc-service-row-copy .kbc-h2 em {
+  color: var(--dusty-rose);
+}
+.kbc-photo-hero-copy .kbc-body {
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: #5f5a54;
+}
+.kbc-photo-hero-image {
+  position: relative;
+  min-height: 320px;
+  border-bottom-left-radius: 280px;
+  overflow: hidden;
+  background: var(--linen);
+}
+.kbc-photo-hero-actions,
+.kbc-letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 34px;
+  font-family: var(--font-body);
+}
+
+.kbc-warm-section {
+  padding: 96px clamp(20px, 5vw, 56px);
+  background: var(--warm-white);
+}
+.kbc-warm-section .kbc-h2,
+.kbc-warm-section .kbc-page-h2,
+.kbc-page-h2:has(+ .kbc-faq-list) {
+  margin-top: 0;
+  max-width: none;
+  text-wrap: balance;
+}
+
+.kbc-letter {
+  max-width: 660px;
+  margin: 0 auto;
+}
+.kbc-letter .kbc-h2,
+.kbc-beside .kbc-h2,
+.kbc-service-row-copy .kbc-h2 {
+  margin-top: 0;
+  max-width: none;
+  text-wrap: balance;
+}
+.kbc-letter p {
+  margin: 24px 0 0;
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  line-height: 1.85;
+  color: #57524c;
+}
+
+.kbc-beside {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 88px;
+  align-items: start;
+}
+.kbc-beside-photo {
+  position: sticky;
+  top: 120px;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: var(--linen);
+}
+
+/* Ruled lists: a heading and its text, separated by a hairline. */
+.kbc-lines {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+.kbc-lines li {
+  padding: 24px 0;
+  border-top: 1px solid rgba(46, 43, 38, 0.13);
+}
+.kbc-lines h3,
+.kbc-first-steps h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--charcoal);
+}
+.kbc-lines h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.kbc-lines h3 a:hover {
+  color: var(--dusty-rose);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.kbc-lines p,
+.kbc-first-steps p {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #5f5a54;
+}
+.kbc-lines-wide li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 8px 48px;
+}
+.kbc-lines-wide p {
+  margin: 0;
+}
+
+.kbc-first-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+  list-style: none;
+  counter-reset: step;
+  margin: 48px 0 0;
+  padding: 0;
+}
+.kbc-first-steps li {
+  counter-increment: step;
+}
+.kbc-first-steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--dusty-rose);
+}
+.kbc-fine-print {
+  max-width: 78ch;
+  margin: 32px 0 0;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: #6b655f;
+}
+.kbc-fine-print a {
+  color: var(--dusty-rose);
+}
+
+.kbc-service-rows {
+  background: var(--white);
+  padding-bottom: 96px;
+}
+.kbc-service-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  scroll-margin-top: 90px;
+}
+.kbc-service-row + .kbc-service-row {
+  margin-top: 88px;
+}
+.kbc-service-row-photo {
+  position: relative;
+  height: 520px;
+  border-radius: 0 260px 260px 0;
+  overflow: hidden;
+  background: var(--linen);
+}
+.kbc-service-row:nth-child(even) .kbc-service-row-photo {
+  order: 1;
+  border-radius: 260px 0 0 260px;
+}
+.kbc-service-row-copy {
+  width: 100%;
+  max-width: 590px;
+  box-sizing: border-box;
+  padding: 0 24px 0 80px;
+}
+.kbc-service-row:nth-child(even) .kbc-service-row-copy {
+  justify-self: end;
+  padding: 0 80px 0 24px;
+}
+.kbc-service-row-copy p {
+  margin: 18px 0 0;
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  line-height: 1.85;
+  color: #5f5a54;
+}
+.kbc-service-row-copy .kbc-service-row-price {
+  margin: 22px 0 14px;
+  color: var(--charcoal);
+}
+
+@media (max-width: 880px) {
+  .kbc-photo-hero,
+  .kbc-beside,
+  .kbc-first-steps,
+  .kbc-lines-wide li,
+  .kbc-service-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kbc-photo-hero {
+    min-height: 0;
+  }
+  .kbc-photo-hero-image {
+    order: -1;
+    height: 300px;
+    min-height: 0;
+    border-bottom-left-radius: 140px;
+  }
+  .kbc-photo-hero-copy {
+    justify-self: stretch;
+    max-width: none;
+    padding: 36px 20px 56px;
+  }
+  .kbc-warm-section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .kbc-beside {
+    gap: 40px;
+  }
+  .kbc-beside-photo {
+    position: relative;
+    top: 0;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .kbc-first-steps {
+    gap: 36px;
+  }
+  .kbc-service-row + .kbc-service-row {
+    margin-top: 64px;
+  }
+  .kbc-service-row-photo {
+    height: 280px;
+    margin-right: 20px;
+    border-radius: 0 140px 140px 0;
+  }
+  .kbc-service-row:nth-child(even) .kbc-service-row-photo {
+    order: 0;
+    margin: 0 0 0 20px;
+    border-radius: 140px 0 0 140px;
+  }
+  .kbc-service-row-copy,
+  .kbc-service-row:nth-child(even) .kbc-service-row-copy {
+    justify-self: stretch;
+    max-width: none;
+    padding: 28px 20px 0;
+  }
+}
+
+/* ---------- HOMEPAGE ---------- */
+.kbc-home > section {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+.kbc-home > .kbc-photo-hero {
+  padding: 0;
+}
+.kbc-home .kbc-photo-hero-copy .kbc-hero-sub em {
+  color: inherit;
+}
+.kbc-home .kbc-services,
+.kbc-home .kbc-approach,
+.kbc-home .kbc-process {
+  background: var(--warm-white);
+}
+.kbc-home .kbc-meet,
+.kbc-home .kbc-contact {
+  background: var(--white);
+}
+.kbc-home .kbc-stones {
+  padding: 24px 48px;
+  background: none;
+}
+.kbc-home .kbc-process-steps {
+  gap: 40px;
+  background: none;
+}
+.kbc-home .kbc-process-step {
+  padding: 0;
+  background: none;
+}
+.kbc-home .kbc-process-num {
+  color: var(--dusty-rose);
+}
+.kbc-home .kbc-process-body {
+  color: #5f5a54;
+}
+.kbc-care-arch {
+  position: relative;
+}
+.kbc-homeoffice-points h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.kbc-homeoffice-points h3 a:hover {
+  color: var(--dusty-rose);
+}
+.kbc-rates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 52px 0 0;
+}
+.kbc-rates > div {
+  padding: 4px 16px;
+  text-align: center;
+}
+.kbc-rates > div + div {
+  border-left: 1px solid rgba(46, 43, 38, 0.13);
+}
+.kbc-rates dt {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--charcoal);
+}
+.kbc-rates dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: #5f5a54;
+}
+.kbc-rates strong {
+  display: block;
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--dusty-rose);
+}
+.kbc-home-logos {
+  margin-top: 48px;
+}
+.kbc-home-logos ul.kbc-insurance-cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.kbc-home-logos li {
+  flex: 0 1 150px;
+}
+.kbc-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+  margin: 32px 0 0;
+  font-family: var(--font-body);
+}
+.kbc-home > .kbc-home-reading {
+  padding-bottom: 0;
+  background: var(--warm-white);
+}
+.kbc-home-reading .kbc-page-inner {
+  width: auto;
+  max-width: calc(var(--container-max) + 2 * clamp(20px, 5vw, 56px));
+  padding: 0 clamp(20px, 5vw, 56px);
+}
+.kbc-home-reading .kbc-care-link,
+.kbc-home .kbc-approach-text > .kbc-care-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+.kbc-home-reading .kbc-h2 {
+  margin-top: 0;
+  max-width: none;
+}
+.kbc-home-reading em {
+  color: var(--dusty-rose);
+}
+
+@media (max-width: 880px) {
+  .kbc-home > section {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+  .kbc-rates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 0;
+  }
+  .kbc-rates > div:nth-child(3) {
+    border-left: 0;
+  }
+  .kbc-home .kbc-process-steps {
+    gap: 32px;
+  }
+  .kbc-home .kbc-stones {
+    padding: 0 24px;
+  }
+  .kbc-home-logos li {
+    flex-basis: 30%;
+  }
+}
+
+.kbc-hero-quote {
+  margin: 24px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--dusty-rose);
+}
+.kbc-strip {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+.kbc-strip .kbc-arch-wrap {
+  max-width: 340px;
+}
+/* Kelly's photo fills its side of the section, edge to edge. */
+.kbc-home > .kbc-meet {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  padding: 0;
+}
+.kbc-home .kbc-meet .kbc-meet-photo {
+  position: relative;
+  width: auto;
+  height: auto;
+  min-height: 760px;
+  margin: 0;
+  border-radius: 0 0 280px 0;
+  overflow: hidden;
+}
+.kbc-home .kbc-meet-text {
+  align-self: center;
+  box-sizing: border-box;
+  max-width: 690px;
+  padding: 80px 40px 80px 72px;
+}
+@media (max-width: 880px) {
+  .kbc-strip,
+  .kbc-home > .kbc-meet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kbc-home .kbc-meet .kbc-meet-photo {
+    min-height: 0;
+    aspect-ratio: 1;
+    border-radius: 0 0 140px 0;
+  }
+  .kbc-home .kbc-meet-text {
+    padding: 44px 24px 68px;
+  }
+}
+
+.kbc-home .kbc-stones-art {
+  max-width: 440px;
+}
+.kbc-home .kbc-stones figcaption {
+  margin-top: 28px;
+}
+@media (max-width: 880px) {
+  .kbc-home .kbc-stones-art {
+    max-width: 320px;
+  }
+}
+
+.kbc-home .kbc-creds {
+  grid-template-columns: minmax(0, 1fr);
+}
+.kbc-homeoffice-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+  padding: 64px 0 56px;
+}
+.kbc-homeoffice-map .kbc-h2 em {
+  color: var(--dusty-rose);
+}
+.kbc-homeoffice-map address {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0 16px;
+  font-family: var(--font-body);
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--charcoal);
+}
+.kbc-homeoffice-map address > span:first-child {
+  flex: none;
+  margin: 0;
+}
+.kbc-homeoffice-map .kbc-text-link {
+  font-family: var(--font-body);
+}
+@media (max-width: 880px) {
+  .kbc-homeoffice-map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 40px 0;
+  }
+  .kbc-homeoffice-map > svg {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+/* ---------- KELLY'S STORY (ABOUT PAGE) ---------- */
+/* A portrait needs height that grows with its width, or it crops her face. */
+.kbc-about > .kbc-photo-hero {
+  min-height: max(640px, 38vw);
+}
+@media (max-width: 880px) {
+  .kbc-about > .kbc-photo-hero {
+    min-height: 0;
+  }
+  .kbc-about .kbc-photo-hero-image {
+    height: 86vw;
+  }
+}
+.kbc-story {
+  padding: 88px clamp(20px, 5vw, 56px);
+  background: var(--white);
+  scroll-margin-top: 80px;
+}
+.kbc-story-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  max-width: var(--container-max);
+  margin: -24px auto 88px;
+  padding: 0 0 44px;
+  border-bottom: 1px solid rgba(46, 43, 38, 0.13);
+  list-style: none;
+}
+.kbc-story-facts li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.kbc-story-facts svg {
+  flex: none;
+  width: 68px;
+  height: 68px;
+}
+.kbc-story-facts strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--charcoal);
+}
+.kbc-story-facts span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #5f5a54;
+}
+.kbc-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: center;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+.kbc-chapter + .kbc-chapter {
+  margin-top: 104px;
+}
+.kbc-chapter-flip {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.kbc-chapter-flip .kbc-chapter-art {
+  order: 2;
+}
+.kbc-chapter-copy .kbc-h2 {
+  max-width: none;
+  margin-top: 0;
+  text-wrap: balance;
+}
+.kbc-chapter-copy .kbc-h2 em,
+.kbc-career-intro .kbc-h2 em,
+.kbc-about .kbc-homeoffice .kbc-h2 em {
+  color: var(--dusty-rose);
+}
+.kbc-chapter-copy > p {
+  margin: 20px 0 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #5f5a54;
+}
+.kbc-chapter-copy strong,
+.kbc-about .kbc-homeoffice-text strong {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.kbc-chapter-copy > .kbc-pill,
+.kbc-chapter-copy > .kbc-text-link {
+  display: inline-block;
+  margin-top: 28px;
+}
+.kbc-chapter-copy > .kbc-text-link {
+  font-family: var(--font-body);
+}
+.kbc-chapter-copy > :not(.kbc-h2):has(+ .kbc-h2) {
+  margin-bottom: 14px;
+}
+.kbc-story-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kbc-story-art-tall {
+  max-width: 440px;
+  margin: 0 auto;
+}
+.kbc-kids-art {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 28px 0 8px;
+}
+.kbc-story-portrait {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.kbc-story-portrait > div {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: var(--linen);
+}
+.kbc-story-portrait > svg {
+  position: absolute;
+  right: -44px;
+  bottom: -6px;
+  width: 92px;
+}
+.kbc-career-intro {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+.kbc-career-intro .kbc-body {
+  margin: 20px 0 0;
+  max-width: none;
+}
+/* A dotted trail joins the stops, like the path in the hills drawing. */
+.kbc-career {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.kbc-career li {
+  position: relative;
+}
+.kbc-career li + li::before {
+  content: '';
+  position: absolute;
+  top: 54px;
+  left: calc(-50% + 40px);
+  width: calc(100% - 108px);
+  border-top: 3px dotted #c79c91;
+}
+.kbc-career-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: var(--white);
+}
+.kbc-career-icon svg {
+  width: 66px;
+  height: 66px;
+}
+.kbc-career h3 {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--charcoal);
+}
+.kbc-career p {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #5f5a54;
+}
+.kbc-story-quote {
+  padding: 80px clamp(24px, 6vw, 64px);
+  background: #f6ece7;
+  text-align: center;
+}
+.kbc-story-quote blockquote {
+  max-width: 21em;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  line-height: 1.4;
+  color: var(--charcoal);
+  text-wrap: balance;
+}
+.kbc-story-quote em {
+  color: var(--dusty-rose);
+}
+.kbc-story-quote p {
+  margin: 22px 0 0;
+  font-family: var(--font-body);
+  color: #5f5a54;
+}
+.kbc-lines-icons li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.kbc-lines-icons li > span {
+  flex: none;
+  margin: 0;
+}
+.kbc-about .kbc-services {
+  background: var(--warm-white);
+}
+.kbc-lines-short li {
+  align-items: center;
+  padding: 16px 0;
+}
+.kbc-lines-short p {
+  margin: 0;
+}
+.kbc-about .kbc-cta-band .kbc-h2 {
+  text-wrap: balance;
+}
+@media (max-width: 1080px) {
+  .kbc-story-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 880px) {
+  .kbc-story {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .kbc-story-facts {
+    margin: -12px auto 56px;
+  }
+  .kbc-chapter,
+  .kbc-chapter-flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .kbc-chapter + .kbc-chapter {
+    margin-top: 72px;
+  }
+  .kbc-chapter-flip .kbc-chapter-art {
+    order: 0;
+  }
+  .kbc-story-art-tall,
+  .kbc-story-portrait {
+    max-width: 280px;
+  }
+  .kbc-story-portrait > svg {
+    right: -34px;
+    width: 72px;
+  }
+  .kbc-career {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 40px;
+    text-align: left;
+  }
+  .kbc-career li {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 20px;
+    align-content: center;
+  }
+  .kbc-career li + li::before {
+    top: -29px;
+    left: 40px;
+    width: 0;
+    height: 26px;
+    border-top: 0;
+    border-left: 3px dotted #c79c91;
+  }
+  .kbc-career-icon {
+    grid-row: span 2;
+    width: 84px;
+    height: 84px;
+  }
+  .kbc-career-icon svg {
+    width: 52px;
+    height: 52px;
+  }
+  .kbc-career h3 {
+    align-self: end;
+    margin: 0;
+  }
+  .kbc-career p {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 560px) {
+  .kbc-story-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ---------- SERVICE PAGES ---------- */
+.kbc-garden-arch {
+  max-width: 420px;
+  aspect-ratio: 5 / 6;
+  margin: 0 auto;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: #f6ece7;
+}
+.kbc-garden-arch svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kbc-growth {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kbc-growth svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kbc-growth h3,
+.kbc-fit h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--charcoal);
+}
+.kbc-growth h3 {
+  padding: 24px 20px 0;
+}
+.kbc-growth p {
+  margin: 8px 0 0;
+  padding: 0 20px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #5f5a54;
+}
+.kbc-fit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 72px;
+  margin-top: 48px;
+}
+.kbc-fit ul {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kbc-fit li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(46, 43, 38, 0.13);
+}
+.kbc-fit li > span {
+  flex: none;
+  margin: 0;
+}
+.kbc-fit p {
+  margin: 4px 0 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #5f5a54;
+}
+.kbc-career-intro .kbc-h2 {
+  max-width: none;
+  margin-top: 0;
+  text-wrap: balance;
+}
+.kbc-cost-logos {
+  margin-top: 40px;
+}
+.kbc-cost p {
+  margin: 18px 0 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #5f5a54;
+}
+.kbc-service .kbc-letter-actions {
+  margin-top: 28px;
+}
+@media (max-width: 880px) {
+  .kbc-garden-arch {
+    max-width: 280px;
+  }
+  .kbc-growth {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .kbc-growth li {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 20px;
+    align-content: start;
+  }
+  .kbc-growth svg {
+    grid-row: span 2;
+  }
+  .kbc-growth h3,
+  .kbc-growth p {
+    padding: 0;
+  }
+  .kbc-fit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+/* ---------- CONTACT PAGE ---------- */
+.kbc-ways {
+  padding: 56px clamp(20px, 5vw, 56px);
+  background: var(--white);
+}
+.kbc-ways ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.kbc-ways h2,
+.kbc-directions-steps h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--charcoal);
+}
+.kbc-ways a {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--dusty-rose);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.kbc-ways p {
+  margin: 6px 0 0;
+  font-family: var(--font-body);
+  line-height: 1.7;
+  color: #5f5a54;
+}
+.kbc-directions {
+  padding: 96px clamp(20px, 5vw, 56px);
+  background: var(--warm-white);
+  scroll-margin-top: 80px;
+}
+.kbc-directions .kbc-h2,
+.kbc-message .kbc-h2 {
+  max-width: none;
+  text-wrap: balance;
+}
+.kbc-directions .kbc-h2 em,
+.kbc-message .kbc-h2 em {
+  color: var(--dusty-rose);
+}
+.kbc-directions-head,
+.kbc-message {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 72px;
+  align-items: end;
+}
+.kbc-directions-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+  margin-top: 56px;
+}
+.kbc-directions-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: direction;
+}
+.kbc-directions-steps li {
+  position: relative;
+  padding: 4px 0 40px 68px;
+  counter-increment: direction;
+}
+.kbc-directions-steps li:last-child {
+  padding-bottom: 0;
+}
+.kbc-directions-steps li::before {
+  content: counter(direction);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--dusty-rose);
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--white);
+}
+.kbc-directions-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 52px;
+  bottom: 10px;
+  left: 19px;
+  border-left: 3px dotted #c79c91;
+}
+.kbc-directions-steps p,
+.kbc-directions-steps address {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-style: normal;
+  line-height: 1.75;
+  color: #5f5a54;
+}
+.kbc-directions-steps address {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--charcoal);
+}
+.kbc-directions-steps li > a {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-body);
+}
+.kbc-directions figure {
+  margin: 20px 0 0;
+}
+.kbc-directions figure img,
+.kbc-directions-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+.kbc-directions figcaption {
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: #5f5a54;
+}
+.kbc-directions .kbc-directions-map {
+  position: sticky;
+  top: 112px;
+  margin: 0;
+}
+.kbc-message {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  align-items: start;
+}
+.kbc-message .kbc-body {
+  margin: 20px 0 0;
+}
+.kbc-message .kbc-pill {
+  margin-top: 28px;
+}
+@media (max-width: 880px) {
+  .kbc-ways ul,
+  .kbc-directions-head,
+  .kbc-directions-grid,
+  .kbc-message {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kbc-ways ul {
+    gap: 36px;
+  }
+  .kbc-directions {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .kbc-directions-grid {
+    gap: 40px;
+    margin-top: 36px;
+  }
+  .kbc-directions .kbc-directions-map {
+    position: static;
+    order: -1;
+  }
+  .kbc-directions-steps li {
+    padding-left: 58px;
+  }
+  .kbc-message {
+    gap: 40px;
+  }
+}
+
+/*
+ * Motion. CSS only, and only opacity and transform, so it adds no script and
+ * never shifts the layout. Browsers without scroll timelines, and anyone who
+ * asks for less motion, simply see the finished page.
+ */
+@keyframes kbc-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+@keyframes kbc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes kbc-sunrise {
+  from {
+    transform: translateY(190px);
+  }
+}
+@keyframes kbc-set-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-84px) rotate(-5deg);
+  }
+  45% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(0) rotate(1.6deg);
+  }
+}
+@keyframes kbc-sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kbc-stones-art [data-stone],
+  .kbc-stones-art [data-sway],
+  .kbc-story-art [data-pin],
+  .kbc-story-art [data-sway],
+  .kbc-kids-art [data-sway] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .kbc-stones-art [data-sway],
+  .kbc-story-art [data-sway],
+  .kbc-kids-art [data-sway] {
+    animation: kbc-sway 4.5s ease-in-out infinite alternate;
+  }
+  .kbc-stones-art [data-sway='late'],
+  .kbc-story-art [data-sway='late'],
+  .kbc-kids-art [data-sway='late'] {
+    animation-duration: 5.5s;
+    animation-delay: -2s;
+  }
+  .kbc-home .kbc-photo-hero-image img {
+    animation: kbc-settle 1.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .kbc-care-arch img {
+    transition: transform 700ms var(--ease);
+  }
+  .kbc-care-card:hover .kbc-care-arch img {
+    transform: scale(1.05);
+  }
+  @supports (animation-timeline: view()) {
+    .kbc-home .kbc-care-header,
+    .kbc-home .kbc-helpwith-header,
+    .kbc-home .kbc-focus-row,
+    .kbc-home .kbc-care-card,
+    .kbc-home .kbc-meet-text > *,
+    .kbc-home .kbc-approach-text > *,
+    .kbc-home .kbc-homeoffice-photo,
+    .kbc-home .kbc-homeoffice-map > div,
+    .kbc-home .kbc-homeoffice-points > li,
+    .kbc-home .kbc-process-header,
+    .kbc-home .kbc-process-step,
+    .kbc-home .kbc-rates > div,
+    .kbc-home .kbc-home-faq-header,
+    .kbc-home .kbc-contact-text,
+    .kbc-about .kbc-story-facts li,
+    .kbc-about .kbc-chapter-copy > *,
+    .kbc-about .kbc-story-portrait,
+    .kbc-about .kbc-career-intro,
+    .kbc-about .kbc-career li,
+    .kbc-about .kbc-story-quote blockquote,
+    .kbc-about .kbc-homeoffice-photo,
+    .kbc-about .kbc-care-card,
+    .kbc-service .kbc-story-facts li,
+    .kbc-service .kbc-chapter-copy > *,
+    .kbc-service .kbc-garden-arch,
+    .kbc-service .kbc-story-portrait,
+    .kbc-service .kbc-growth li,
+    .kbc-service .kbc-story-quote blockquote,
+    .kbc-service .kbc-fit li {
+      animation: kbc-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+    /* The heart drops onto Fort Thomas. */
+    .kbc-story-art [data-pin] {
+      animation: kbc-set-down linear both;
+      animation-timeline: view();
+      animation-range: entry 260px entry 440px;
+    }
+    /* Neighbors in a row follow one another. */
+    .kbc-home .kbc-care-card:nth-child(2),
+    .kbc-home .kbc-process-step:nth-child(2),
+    .kbc-home .kbc-homeoffice-points > li:nth-child(2),
+    .kbc-home .kbc-rates > div:nth-child(2) {
+      animation-range: entry 30px entry 260px;
+    }
+    .kbc-home .kbc-care-card:nth-child(3),
+    .kbc-home .kbc-process-step:nth-child(3),
+    .kbc-home .kbc-homeoffice-points > li:nth-child(3),
+    .kbc-home .kbc-rates > div:nth-child(3) {
+      animation-range: entry 60px entry 300px;
+    }
+    .kbc-home .kbc-care-card:nth-child(4),
+    .kbc-home .kbc-process-step:nth-child(4),
+    .kbc-home .kbc-rates > div:nth-child(4) {
+      animation-range: entry 90px entry 340px;
+    }
+    /* The stones are set down one at a time as the section scrolls in. */
+    .kbc-home .kbc-approach {
+      view-timeline: --stones block;
+    }
+    .kbc-stones-art [data-stone] {
+      animation: kbc-set-down linear both;
+      animation-timeline: --stones;
+      animation-range: cover 500px cover 610px;
+    }
+    .kbc-stones-art [data-stone='1'] {
+      animation-range: cover 555px cover 665px;
+    }
+    .kbc-stones-art [data-stone='2'] {
+      animation-range: cover 610px cover 720px;
+    }
+    .kbc-stones-art [data-stone='3'] {
+      animation-range: cover 665px cover 775px;
+    }
+    .kbc-stones-art [data-stone='4'] {
+      animation-range: cover 720px cover 830px;
+    }
+    .kbc-home-reading {
+      view-timeline: --hills block;
+    }
+    .kbc-home-reading .kbc-cta-art [data-sun] {
+      animation: kbc-sunrise linear both;
+      animation-timeline: --hills;
+      animation-range: entry 45% entry 100%;
+    }
   }
 }
