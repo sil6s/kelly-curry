@@ -94,6 +94,11 @@ export const contactFaq = [
       'Kelly sees clients at her home office at Watch Point in Fort Thomas, Kentucky. It is a house at the top of a long driveway, and in-person sessions are by appointment.',
   },
   {
+    question: 'How do existing clients sign in to the Client Portal?',
+    answer:
+      'Open the Client Portal from the menu, or go to kbc-therapy.com/portal, and choose “I’m an existing client.” New clients do not need the portal to begin. They can send an appointment request instead.',
+  },
+  {
     question: 'Where do I park for my therapy session?',
     answer:
       'Follow the long driveway to Kelly’s house at the very top and park in the bottom driveway. Then text the office to say you have arrived.',

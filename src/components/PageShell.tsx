@@ -34,10 +34,21 @@ export default function PageShell({
   );
 }
 
-export function RequestButton({ children }: { children: ReactNode }) {
+export function RequestButton({
+  children,
+  quiet,
+}: {
+  children: ReactNode;
+  /** An underlined link style, for when another button leads. */
+  quiet?: boolean;
+}) {
   const open = useContext(RequestContext);
   return (
-    <button type="button" className={styles['kbc-pill']} onClick={open}>
+    <button
+      type="button"
+      className={styles[quiet ? 'kbc-link-quiet' : 'kbc-pill']}
+      onClick={open}
+    >
       {children}
     </button>
   );

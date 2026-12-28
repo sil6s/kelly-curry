@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import ConsultationModal from '../components/ConsultationModal';
 import { SectionEyebrow } from '../components/Atoms';
 import CtaBand from '../components/CtaBand';
+import ExistingClients from '../components/ExistingClients';
 import PageHero from '../components/PageHero';
 import styles from '../styles/Website.module.css';
 
@@ -95,9 +96,21 @@ export default function PatientResourcesPage() {
           </p>
         </PageHero>
 
+        <ExistingClients
+          newClientAction={
+            <button
+              type="button"
+              className={styles['kbc-link-quiet']}
+              onClick={() => setIsConsultationOpen(true)}
+            >
+              Request an Appointment
+            </button>
+          }
+        />
+
         <section className={styles['kbc-page-section-wrap']}>
           <div className={styles['kbc-page-section']}>
-            <SectionEyebrow>Forms</SectionEyebrow>
+            <SectionEyebrow>New Client Forms</SectionEyebrow>
             <h2 className={styles['kbc-page-h2']}>
               Intake forms and documents.
             </h2>

@@ -3,6 +3,7 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 import Turnstile from 'react-turnstile';
+import PortalLink from './PortalLink';
 import styles from '../styles/Website.module.css';
 
 const CONTACT_REASONS = [
@@ -13,6 +14,7 @@ const CONTACT_REASONS = [
   'Other',
 ];
 
+const CURRENT_CLIENT_REASON = 'I am a current client with an office question';
 const NEW_CLIENT_REASON = 'I am a new client and want to start services';
 const GENERAL_REASON = 'I have a general question';
 const CONTACT_METHODS = ['Email', 'Phone', 'Text'];
@@ -162,6 +164,14 @@ export default function MessageForm() {
           ))}
         </div>
       </fieldset>
+
+      {generalForm.reason === CURRENT_CLIENT_REASON ? (
+        <p className={styles['kbc-step-note']}>
+          The <PortalLink className={styles['kbc-text-link']} /> may be quicker
+          for appointments, paperwork, and payments, and it is the right place
+          for anything private.
+        </p>
+      ) : null}
 
       {showNewClientRoute ? (
         <div className={styles['kbc-new-client-route-card']}>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { EMAIL, PHONE, PHONE_HREF } from '../data/practice';
 import LogoMark from './LogoMark';
+import PortalLink from './PortalLink';
 import styles from '../styles/Website.module.css';
 
 export default function Footer() {
@@ -32,6 +33,7 @@ export default function Footer() {
           <Link href="/patient-resources">Patient Resources</Link>
           <Link href="/resources">Therapy Blog</Link>
           <Link href="/contact">Contact</Link>
+          <PortalLink />
         </div>
         <div className={styles['kbc-footer-col']}>
           <div className={styles['kbc-footer-col-head']}>Specialties</div>
