@@ -3,7 +3,7 @@ import { pageMetadata } from '@/src/data/metadata';
 
 export const metadata = pageMetadata({
   path: '/about',
-  title: 'About Kelly Baker Curry, MSW, MEd, LCSW | Fort Thomas Therapist',
+  title: 'About Kelly Baker Curry, LCSW | Fort Thomas KY Therapist',
   description:
     'Meet Kelly Baker Curry, MSW, MEd, LCSW, a Fort Thomas, KY therapist for individuals, couples, families, and co-parents in Kentucky and Ohio.',
   ogDescription:

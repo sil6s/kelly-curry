@@ -3,9 +3,9 @@ import { pageMetadata } from '@/src/data/metadata';
 
 export const metadata = pageMetadata({
   path: '/services',
-  title: 'Individual, Couples & Family Therapy in Fort Thomas KY',
+  title: 'Therapy Services in Fort Thomas KY | Kelly Baker Curry',
   description:
-    'Explore individual therapy, couples therapy, family therapy, and coparenting therapy with Kelly Baker Curry, LCSW, serving clients in Kentucky and Ohio.',
+    'Therapy services in Fort Thomas, KY and online: individual, couples, family, and coparenting therapy with Kelly Baker Curry, LCSW. See which fits you.',
   ogDescription:
     'Explore therapy services with Kelly Baker Curry, LCSW, for clients in Kentucky and Ohio.',
 });

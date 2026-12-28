@@ -18,7 +18,7 @@ export const articles: ContentPage[] = [
       {
         heading: 'What the letters after a name mean',
         paragraphs: [
-          'Several licenses qualify someone to provide therapy in Kentucky. None is automatically better than the others.',
+          '[Several licenses](/resources/lcsw-psychologist-or-psychiatrist) qualify someone to provide therapy in Kentucky. None is automatically better than the others.',
         ],
         bullets: [
           'LCSW: licensed clinical social worker, with a master’s degree in social work and supervised clinical experience. In Ohio, the comparable independent license is LISW.',
@@ -29,7 +29,7 @@ export const articles: ContentPage[] = [
         ],
       },
       {
-        heading: 'Questions to ask before you book',
+        heading: 'Questions to ask a therapist before you book',
         paragraphs: [
           'Most therapists expect these questions. You are not being difficult by asking them.',
         ],
@@ -52,7 +52,7 @@ export const articles: ContentPage[] = [
       {
         heading: 'How to check a license',
         paragraphs: [
-          'Each state licensing board lets you look up a provider online. Search for the Kentucky Board of Social Work, or the Ohio Counselor, Social Worker and Marriage and Family Therapist Board, and enter the name or license number. Kelly’s license numbers are listed on her About page.',
+          'Each state licensing board lets you look up a provider online. Search for the [Kentucky Board of Social Work](https://bsw.ky.gov/), or the Ohio Counselor, Social Worker and Marriage and Family Therapist Board, and enter the name or license number. Kelly’s license numbers are listed on her [About page](/about).',
         ],
       },
     ],
@@ -72,7 +72,7 @@ export const articles: ContentPage[] = [
       '/about',
       '/approach',
       '/resources/first-therapy-session',
-      '/resources/therapy-cost-and-insurance',
+      '/resources/lcsw-psychologist-or-psychiatrist',
     ],
     sources: [
       {
@@ -100,12 +100,12 @@ export const articles: ContentPage[] = [
       {
         heading: 'Before you arrive',
         paragraphs: [
-          'You will usually fill out intake and consent forms ahead of time. At Kelly’s practice, these are on the patient resources page. Completing them early leaves more of the hour for talking.',
+          'You will usually fill out intake and consent forms ahead of time. At Kelly’s practice, these are on the [patient resources page](/patient-resources). Completing them early leaves more of the hour for talking.',
           'If it helps, write down two or three things: why now, what you have already tried, and what you hope will be different.',
         ],
       },
       {
-        heading: 'What you may be asked',
+        heading: 'What you may be asked in a first session',
         paragraphs: ['Expect open questions such as:'],
         bullets: [
           'What made you decide to reach out now?',
@@ -148,7 +148,7 @@ export const articles: ContentPage[] = [
       '/patient-resources',
       '/approach',
       '/resources/how-to-choose-a-therapist',
-      '/contact',
+      '/resources/how-often-should-you-go-to-therapy',
     ],
     sources: [
       {
@@ -175,7 +175,7 @@ export const articles: ContentPage[] = [
         paragraphs: ['Most therapy is paid for in one of these ways:'],
         bullets: [
           'In network: the therapist has a contract with your insurer, and you pay your copay, coinsurance, or deductible.',
-          'Out of network: you pay the therapist, then send your insurer an itemized receipt called a superbill. Some plans reimburse part of it.',
+          'Out of network: you pay the therapist, then send your insurer an itemized receipt called a [superbill](/resources/what-is-a-superbill). Some plans reimburse part of it.',
           'Self-pay: you pay directly and insurance is not involved.',
         ],
       },
@@ -196,13 +196,13 @@ export const articles: ContentPage[] = [
       {
         heading: 'Why couples therapy is often self-pay',
         paragraphs: [
-          'Health insurance generally covers treatment of a diagnosed condition in one person. Couples, family, and coparenting work usually centers on a relationship, so many plans do not cover it.',
+          'Health insurance generally covers treatment of a diagnosed condition in one person. Couples, family, and coparenting work usually centers on a relationship, [so many plans do not cover it](/resources/does-insurance-cover-couples-therapy).',
         ],
       },
       {
         heading: 'Your right to an estimate',
         paragraphs: [
-          'Under the federal No Surprises Act, people who are uninsured or not using insurance can ask health care providers for a good faith estimate of expected costs before care begins.',
+          'Under the federal [No Surprises Act](https://www.cms.gov/nosurprises), people who are uninsured or not using insurance can ask health care providers for a good faith estimate of expected costs before care begins.',
         ],
       },
     ],
@@ -215,7 +215,7 @@ export const articles: ContentPage[] = [
       {
         question: 'Does Kelly provide superbills?',
         answer:
-          'Yes. Kelly can provide a superbill for out-of-network reimbursement. Your plan decides whether and how much it pays.',
+          'Yes, for any service, including couples and family therapy. Your plan decides whether and how much it pays, and many plans do not reimburse couples or family sessions.',
       },
     ],
     related: [
@@ -250,7 +250,7 @@ export const articles: ContentPage[] = [
         bullets: [
           'You have the same argument on repeat',
           'You feel more like roommates than partners',
-          'Trust has been broken and you both want to try to repair it',
+          '[Trust has been broken](/specialties/rebuilding-trust) and you both want to try to repair it',
           'You are facing a big decision together',
         ],
       },
@@ -274,7 +274,7 @@ export const articles: ContentPage[] = [
       {
         heading: 'When couples therapy is not the right start',
         paragraphs: [
-          'If your partner hurts, threatens, or controls you, joint sessions can make things less safe. Seek individual support first. The National Domestic Violence Hotline is available at any hour at 1-800-799-7233.',
+          'If your partner hurts, threatens, or controls you, joint sessions can make things less safe. Seek [individual support](/services/individual-therapy) first. The [National Domestic Violence Hotline](https://www.thehotline.org/) is available at any hour at 1-800-799-7233.',
         ],
       },
     ],
@@ -342,7 +342,7 @@ export const articles: ContentPage[] = [
       {
         heading: 'Keep children out of the middle',
         paragraphs: [
-          'Children do better when they are not carrying adult conflict.',
+          '[Children do better](/resources/talking-to-children-about-separation) when they are not carrying adult conflict.',
         ],
         bullets: [
           'Do not send messages through them',
@@ -352,9 +352,9 @@ export const articles: ContentPage[] = [
         ],
       },
       {
-        heading: 'When tips are not enough',
+        heading: 'When coparenting tips are not enough',
         paragraphs: [
-          'If every exchange turns into a fight, a structured setting can help. Coparenting therapy focuses on communication, boundaries, and shared decisions. It is not legal advice, mediation, or a custody evaluation.',
+          'If every exchange turns into a fight, a structured setting can help. [Coparenting therapy](/services/coparenting-therapy) focuses on communication, boundaries, and shared decisions. It is not legal advice, mediation, or a custody evaluation.',
           'If there has been abuse, your safety comes first. Speak with an attorney or advocate about what contact should look like before trying joint sessions.',
         ],
       },
@@ -402,7 +402,7 @@ export const articles: ContentPage[] = [
     lead: 'Show up, say the person’s name, and offer something specific. You do not need the right words. Most grieving people remember who stayed, not what was said.',
     sections: [
       {
-        heading: 'What to say',
+        heading: 'What to say to someone who is grieving',
         paragraphs: ['Simple and honest is enough:'],
         bullets: [
           '"I am so sorry. I do not know what to say, but I am here."',
@@ -437,7 +437,7 @@ export const articles: ContentPage[] = [
       {
         heading: 'When to encourage more help',
         paragraphs: [
-          'Suggest counseling if they seem stuck, isolated, or unable to manage daily life, or if they ask for help. If they talk about wanting to die, take it seriously and stay with them. Call or text 988, or call 911 if they are in immediate danger.',
+          'Suggest [grief counseling](/specialties/grief-counseling) if they seem stuck, isolated, or unable to manage daily life, or if they ask for help. If they talk about wanting to die, take it seriously and stay with them. Call or text 988, or call 911 if they are in immediate danger.',
         ],
       },
     ],
@@ -467,6 +467,261 @@ export const articles: ContentPage[] = [
       {
         label: '988 Suicide and Crisis Lifeline',
         href: 'https://988lifeline.org/',
+      },
+    ],
+    updated: UPDATED,
+  },
+
+  {
+    path: '/resources/does-insurance-cover-couples-therapy',
+    kind: 'article',
+    name: 'Does insurance cover couples therapy?',
+    h1: 'Does insurance cover couples therapy?',
+    seoTitle: 'Does Insurance Cover Couples Therapy? What to Know',
+    metaDescription:
+      'Most health plans do not cover couples therapy for relationship problems alone. Here is why, what billing would require, and what to ask your insurer.',
+    summary:
+      'Why most plans do not pay for couples work, and what to ask yours.',
+    lead: 'Usually not. Health insurance pays to treat a diagnosed condition in one person, and relationship distress on its own is not a mental health diagnosis. Some plans make exceptions, so it is worth asking yours.',
+    sections: [
+      {
+        heading: 'Why plans treat couples therapy differently',
+        paragraphs: [
+          'Marketplace plans must cover [mental health services](https://www.healthcare.gov/coverage/mental-health-substance-abuse-coverage/), but insurers still require care to be medically necessary for the person being treated. In couples therapy, the relationship is the focus, so there may be no single patient to treat.',
+        ],
+      },
+      {
+        heading: 'What billing insurance would involve',
+        paragraphs: ['For a claim to be paid, a therapist generally has to:'],
+        bullets: [
+          'Name one partner as the “identified patient”',
+          'Give that partner a mental health diagnosis, which becomes part of their medical record',
+          'Show that the joint session is medically necessary to treat that diagnosis',
+        ],
+      },
+      {
+        heading: 'What to ask your plan',
+        paragraphs: ['Call the member number on your card and ask:'],
+        bullets: [
+          'Do you cover couples or family therapy, sometimes billed as CPT code 90847?',
+          'Does one of us need a diagnosis, and which kinds qualify?',
+          'Do you reimburse out-of-network sessions, and is there a separate deductible?',
+          'What needs to appear on a superbill?',
+        ],
+      },
+      {
+        heading: 'Other ways to pay',
+        paragraphs: [
+          'Some employers offer a few free sessions through an employee assistance program (EAP). Ask your HR department whether couples can use it. You can also ask a therapist for a superbill, an itemized receipt you submit yourself.',
+        ],
+      },
+      {
+        heading: 'How it works at this practice',
+        paragraphs: [
+          'Kelly accepts [several insurance plans for individual therapy](/fees-insurance). [Couples](/services/couples-therapy), [family](/services/family-therapy), and [coparenting](/services/coparenting-therapy) sessions are self-pay, and she can provide a superbill. Here is [the reasoning behind that choice](/fees-insurance#couples-family-insurance).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Is marriage counseling covered by insurance?',
+        answer:
+          'Marriage counseling and couples therapy are usually treated the same way. Most plans do not cover either one for relationship concerns alone.',
+      },
+      {
+        question: 'How much is couples therapy without insurance?',
+        answer:
+          'Prices vary by area and provider. At this Fort Thomas, KY practice, a 50-minute couples session is $175.',
+      },
+      {
+        question: 'Will a superbill guarantee reimbursement?',
+        answer:
+          'No. Your plan decides whether to pay anything back, and most require a diagnosis for one person. Check before you count on it.',
+      },
+    ],
+    related: [
+      '/services/couples-therapy',
+      '/fees-insurance',
+      '/resources/therapy-cost-and-insurance',
+      '/resources/individual-or-couples-therapy',
+    ],
+    sources: [
+      {
+        label: 'HealthCare.gov: Mental health and substance abuse coverage',
+        href: 'https://www.healthcare.gov/coverage/mental-health-substance-abuse-coverage/',
+      },
+      {
+        label: 'GoodRx Health: Is marriage counseling covered by insurance?',
+        href: 'https://www.goodrx.com/health-topic/mental-health/is-marriage-counseling-covered-by-insurance',
+      },
+    ],
+    updated: UPDATED,
+  },
+  {
+    path: '/resources/lcsw-psychologist-or-psychiatrist',
+    kind: 'article',
+    name: 'LCSW, psychologist, or psychiatrist?',
+    h1: 'LCSW, psychologist, or psychiatrist: what is the difference?',
+    seoTitle: 'LCSW vs Psychologist vs Psychiatrist: The Difference',
+    metaDescription:
+      'What an LCSW, psychologist, and psychiatrist each do, who can prescribe medication, who does testing, and how to decide which one to see first.',
+    summary: 'Who offers therapy, who prescribes, and who to call first.',
+    lead: 'An LCSW and a psychologist both provide talk therapy. A psychiatrist is a medical doctor who can prescribe medication. If you mainly want someone to talk with, start with a therapist, whichever license they hold.',
+    sections: [
+      {
+        heading: 'Licensed clinical social worker (LCSW)',
+        paragraphs: [
+          'An LCSW has a master’s degree in social work and supervised clinical experience. [Kentucky’s licensing board](https://bsw.ky.gov/Pages/Licensure.aspx) asks for at least two years of supervised practice before someone can hold the license. Social work training pays attention to the person and to what surrounds them: family, work, money, and community.',
+          'Ohio’s comparable independent license is called LISW. [Kelly holds both](/about).',
+        ],
+      },
+      {
+        heading: 'Psychologist (PhD or PsyD)',
+        paragraphs: [
+          'A psychologist has a doctorate. Many provide therapy, and many also do formal testing, for example for ADHD, learning differences, or autism. In most states they do not prescribe medication.',
+        ],
+      },
+      {
+        heading: 'Psychiatrist (MD or DO)',
+        paragraphs: [
+          'A psychiatrist is a physician who specializes in mental health. They diagnose conditions and prescribe and monitor medication. Some also offer therapy. Psychiatric nurse practitioners can prescribe too.',
+        ],
+      },
+      {
+        heading: 'Other therapists you may see',
+        paragraphs: [
+          'Licensed professional clinical counselors (LPCC) and licensed marriage and family therapists (LMFT) also provide therapy. The fit between you and the person often matters more than the letters. This guide on [how to choose a therapist](/resources/how-to-choose-a-therapist) has questions you can ask.',
+        ],
+      },
+      {
+        heading: 'Which one to see first',
+        paragraphs: ['A simple way to decide:'],
+        bullets: [
+          'To talk through [anxiety](/specialties/anxiety-therapy), [grief](/specialties/grief-counseling), stress, or a relationship: a therapist, such as an LCSW',
+          'For testing or a formal evaluation: a psychologist',
+          'For medication: your primary care provider or a psychiatrist',
+          'For both therapy and medication: many people see two providers who can share information with your permission',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Can an LCSW prescribe medication?',
+        answer:
+          'No. LCSWs provide therapy. For medication, speak with your primary care provider, a psychiatrist, or a psychiatric nurse practitioner.',
+      },
+      {
+        question: 'Is an LCSW a therapist?',
+        answer:
+          'Yes. A licensed clinical social worker can provide individual, couples, and family therapy.',
+      },
+      {
+        question: 'Do I need a referral to see an LCSW?',
+        answer:
+          'Usually not, although some insurance plans require one. Call the member number on your card to check.',
+      },
+    ],
+    related: [
+      '/about',
+      '/resources/how-to-choose-a-therapist',
+      '/services/individual-therapy',
+      '/resources/first-therapy-session',
+    ],
+    sources: [
+      {
+        label:
+          'National Alliance on Mental Illness: Types of Mental Health Professionals',
+        href: 'https://www.nami.org/treatments-and-approaches/types-of-mental-health-professionals/',
+      },
+      {
+        label: 'Kentucky Board of Social Work: Licensure',
+        href: 'https://bsw.ky.gov/Pages/Licensure.aspx',
+      },
+    ],
+    updated: UPDATED,
+  },
+  {
+    path: '/resources/talking-to-children-about-separation',
+    kind: 'article',
+    name: 'Talking to children about separation',
+    h1: 'How to talk to your children about separation or divorce',
+    seoTitle: 'How to Tell Your Children About Separation or Divorce',
+    metaDescription:
+      'How to tell children about a separation or divorce: what to say, what to leave out, how to answer hard questions, and when to look for support.',
+    summary:
+      'What to say, what to leave out, and how to answer hard questions.',
+    lead: 'Tell your children about a separation or divorce together if you safely can, keep it short and true, and say clearly that it is not their fault. Then expect to have the conversation again, because children take in big news a little at a time.',
+    sections: [
+      {
+        heading: 'Before you talk',
+        paragraphs: [
+          'Agree on the main points with the other parent first, even if you agree on little else. Children will ask what changes for them, so try to know the basics: where they will sleep, where they will go to school, and when they will see each of you.',
+          'Pick a time without a deadline after it. Right before school or bed is hard on everyone.',
+        ],
+      },
+      {
+        heading: 'What to say about separation or divorce',
+        paragraphs: ['Simple words are best. For example:'],
+        bullets: [
+          '"We have decided to live in two homes."',
+          '"This is a grown-up decision. Nothing you did caused it, and nothing you do can change it."',
+          '"We both love you, and we will both keep taking care of you."',
+          '"You can ask us anything, today or later."',
+        ],
+      },
+      {
+        heading: 'What to leave out',
+        paragraphs: [
+          'Children do not need the reasons in detail, and they should not have to hold your anger at the other parent. If they ask why, try "We could not fix some grown-up problems between us." Both the [American Academy of Pediatrics](https://www.healthychildren.org/English/healthy-living/emotional-wellness/Building-Resilience/Pages/How-to-Talk-to-Your-Children-About-Divorce.aspx) and the [American Academy of Child and Adolescent Psychiatry](https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-and-Divorce-001.aspx) have more guidance for parents.',
+        ],
+      },
+      {
+        heading: 'How children may react',
+        paragraphs: [
+          'Some cry, some ask what is for dinner. Younger children may become clingy or go back to old habits. Older ones may get angry, go quiet, or try to look after you. Keep routines steady and leave the door open.',
+        ],
+      },
+      {
+        heading: 'When to get support',
+        paragraphs: [
+          'Talk with your child’s pediatrician or a therapist if changes in sleep, school, mood, or friendships do not ease. [Family therapy](/services/family-therapy) can give everyone a calmer place to talk, and [coparenting therapy](/services/coparenting-therapy) can help the two of you [communicate with less conflict](/resources/coparenting-communication-tips).',
+          'If there has been abuse, do not plan a joint conversation until you have talked with an advocate or attorney about safety.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Should both parents tell the children together?',
+        answer:
+          'If it is safe and you can stay calm, yes. Hearing the same message from both of you helps. If you cannot do it together, agree on the wording and tell them separately.',
+      },
+      {
+        question: 'When should we tell the children?',
+        answer:
+          'Once the decision is firm and you can answer basic questions about what will change, and before someone moves out.',
+      },
+      {
+        question: 'What if my child blames me?',
+        answer:
+          'Listen without arguing the case. You might say, "I hear how angry you are, and it makes sense." Avoid correcting them by blaming the other parent.',
+      },
+    ],
+    related: [
+      '/services/coparenting-therapy',
+      '/resources/coparenting-communication-tips',
+      '/services/family-therapy',
+      '/specialties/blended-families',
+    ],
+    sources: [
+      {
+        label:
+          'HealthyChildren.org (American Academy of Pediatrics): How to Talk to Your Children About Divorce',
+        href: 'https://www.healthychildren.org/English/healthy-living/emotional-wellness/Building-Resilience/Pages/How-to-Talk-to-Your-Children-About-Divorce.aspx',
+      },
+      {
+        label:
+          'American Academy of Child and Adolescent Psychiatry: Children and Divorce',
+        href: 'https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-and-Divorce-001.aspx',
       },
     ],
     updated: UPDATED,

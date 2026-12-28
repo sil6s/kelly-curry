@@ -17,6 +17,7 @@ import {
   OFFICE_ADDRESS_LINE_2,
 } from '../utils/contact';
 import { breadcrumbSchema, contactFaq, faqSchema, SITE_URL } from '../data/seo';
+import PageHero from '../components/PageHero';
 import styles from '../styles/Website.module.css';
 
 const CONTACT_REASONS = [
@@ -160,19 +161,17 @@ export default function ContactPage() {
           }}
         />
         {/* Hero */}
-        <section className={styles['kbc-contact-page-hero']}>
-          <div className={styles['kbc-contact-page-inner']}>
-            <div className={styles['kbc-eyebrow']}>Contact</div>
-            <h1 className={styles['kbc-h1']} style={{ maxWidth: '20ch' }}>
-              Reach out — <em>we&rsquo;ll take it from here.</em>
-            </h1>
-            <p className={styles['kbc-body']}>
-              Choose the option that feels most comfortable. Kelly personally
-              responds to all inquiries and will follow up about fit,
-              availability, and next steps.
-            </p>
-          </div>
-        </section>
+        <PageHero path="/contact">
+          <div className={styles['kbc-eyebrow']}>Contact</div>
+          <h1 className={styles['kbc-h1']} style={{ maxWidth: '20ch' }}>
+            Contact Kelly <em>to start therapy.</em>
+          </h1>
+          <p className={styles['kbc-body']}>
+            Choose the option that feels most comfortable. Kelly personally
+            responds to all inquiries and will follow up about fit,
+            availability, and next steps.
+          </p>
+        </PageHero>
 
         {/* Contact option cards */}
         <section className={styles['kbc-contact-options-section']}>
@@ -220,36 +219,36 @@ export default function ContactPage() {
               </a>
 
               {CONTACT_PHONE && CONTACT_PHONE_HREF ? (
-              <a
-                href={CONTACT_PHONE_HREF}
-                className={styles['kbc-contact-option-card']}
-              >
-                <div className={styles['kbc-contact-option-icon']}>
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <path
-                      d="M13 6 L17 6 L19.5 13 L16.5 16.5 C18.2 20, 20.5 22.5, 24 24 L27.5 21 L34 23.5 L34 28 C34 29.8, 32.5 31, 30.5 31 C18.5 31, 9 21.5, 9 9.5 C9 7.5, 11 6, 13 6 Z"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-                <div className={styles['kbc-contact-option-label']}>
-                  Call or Text
-                </div>
-                <div className={styles['kbc-contact-option-value']}>
-                  {CONTACT_PHONE}
-                </div>
-                <div className={styles['kbc-contact-option-desc']}>
-                  Prefer to talk it through? Call or send a text during business
-                  hours.
-                </div>
-                <span className={styles['kbc-contact-option-cta']}>
-                  Call now →
-                </span>
-              </a>
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className={styles['kbc-contact-option-card']}
+                >
+                  <div className={styles['kbc-contact-option-icon']}>
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                      <path
+                        d="M13 6 L17 6 L19.5 13 L16.5 16.5 C18.2 20, 20.5 22.5, 24 24 L27.5 21 L34 23.5 L34 28 C34 29.8, 32.5 31, 30.5 31 C18.5 31, 9 21.5, 9 9.5 C9 7.5, 11 6, 13 6 Z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <div className={styles['kbc-contact-option-label']}>
+                    Call or Text
+                  </div>
+                  <div className={styles['kbc-contact-option-value']}>
+                    {CONTACT_PHONE}
+                  </div>
+                  <div className={styles['kbc-contact-option-desc']}>
+                    Prefer to talk it through? Call or send a text during
+                    business hours.
+                  </div>
+                  <span className={styles['kbc-contact-option-cta']}>
+                    Call now →
+                  </span>
+                </a>
               ) : null}
 
               <button
@@ -284,8 +283,8 @@ export default function ContactPage() {
                   Fill out a short form
                 </div>
                 <div className={styles['kbc-contact-option-desc']}>
-                  Share the service, payment details, and scheduling
-                  preferences Kelly needs to follow up.
+                  Share the service, payment details, and scheduling preferences
+                  Kelly needs to follow up.
                 </div>
                 <span className={styles['kbc-contact-option-cta']}>
                   Get started →
@@ -367,8 +366,7 @@ export default function ContactPage() {
                   Thank you. Your message has been received.
                 </h3>
                 <p className={styles['kbc-body']}>
-                  The office will follow up using your preferred contact
-                  method.
+                  The office will follow up using your preferred contact method.
                 </p>
               </div>
             ) : (
@@ -433,10 +431,7 @@ export default function ContactPage() {
                       right scheduling, service, and payment information.
                     </p>
                     <div className={styles['kbc-contact-page-cta-row']}>
-                      <a
-                        href="/#contact"
-                        className={styles['kbc-pill']}
-                      >
+                      <a href="/#contact" className={styles['kbc-pill']}>
                         Continue to Appointment Request
                       </a>
                       <button
@@ -477,18 +472,14 @@ export default function ContactPage() {
                           autoComplete="family-name"
                           value={generalForm.lastName}
                           maxLength={80}
-                          onChange={(e) =>
-                            setField('lastName', e.target.value)
-                          }
+                          onChange={(e) => setField('lastName', e.target.value)}
                           required
                         />
                       </label>
                     </div>
                     <div className={styles['kbc-field-grid']}>
                       <label className={styles['kbc-field']}>
-                        <span className={styles['kbc-field-label']}>
-                          Email
-                        </span>
+                        <span className={styles['kbc-field-label']}>Email</span>
                         <input
                           type="email"
                           autoComplete="email"
@@ -650,10 +641,11 @@ export default function ContactPage() {
               </h2>
               <p className={styles['kbc-body']} style={{ marginTop: '20px' }}>
                 Kelly&rsquo;s Fort Thomas therapy office serves clients through
-                in-person and virtual options depending on service type,
-                availability, and location. These quick answers can help you
-                decide whether to send a general question or complete the
-                appointment request form.
+                <a href="/areas-served/northern-kentucky">in-person sessions</a>
+                , <a href="/online-therapy">online therapy</a>, or a{' '}
+                <a href="/resources/in-person-or-online-therapy">mix of both</a>
+                . These quick answers can help you decide whether to send a
+                general question or complete the appointment request form.
               </p>
             </div>
             <div className={styles['kbc-faq-list']}>

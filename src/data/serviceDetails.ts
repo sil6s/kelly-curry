@@ -54,7 +54,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: 'individual-therapy',
     serviceKey: 'individual',
     title: 'Individual Therapy',
-    seoTitle: 'Individual Therapy in Fort Thomas KY | Kelly Baker Curry, LCSW',
+    seoTitle: 'Individual Therapy in Fort Thomas KY | Kelly Baker Curry',
     metaDescription:
       'Individual therapy in Fort Thomas, KY, with Kelly Baker Curry, MSW, MEd, LCSW. Support for anxiety, grief, trauma, stress, and life transitions.',
     ogDescription:
@@ -105,8 +105,7 @@ export const serviceDetails: ServiceDetail[] = [
       { title: 'I want tools for coping and communication' },
       { title: 'I want to better understand patterns in my life' },
       {
-        title:
-          'I am ready for support, even if I am not sure where to begin',
+        title: 'I am ready for support, even if I am not sure where to begin',
       },
     ],
     expectSteps: [
@@ -143,7 +142,8 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     resources: [
       {
-        label: 'American Psychological Association, Understanding psychotherapy',
+        label:
+          'American Psychological Association, Understanding psychotherapy',
         href: 'https://www.apa.org/topics/psychotherapy',
       },
       {
@@ -155,8 +155,7 @@ export const serviceDetails: ServiceDetail[] = [
     extraSection: {
       type: 'insurance',
       title: 'Insurance options for individual therapy',
-      copy:
-        'Insurance options apply to individual therapy only. If you are unsure about your coverage, select “Not sure” on the appointment request form and the office can follow up about next steps.',
+      copy: 'Insurance options apply to individual therapy only. If you are unsure about your coverage, select “Not sure” on the appointment request form and the office can follow up about next steps.',
     },
   },
   {
@@ -210,33 +209,27 @@ export const serviceDetails: ServiceDetail[] = [
     interactiveItems: [
       {
         title: 'Pursue and withdraw',
-        body:
-          'One partner reaches for connection while the other pulls back. Therapy can help by slowing the cycle and naming what each person is protecting.',
+        body: 'One partner reaches for connection while the other pulls back. Therapy can help by slowing the cycle and naming what each person is protecting.',
       },
       {
         title: 'Repeat arguments',
-        body:
-          'The topic changes, but the conversation feels familiar. Therapy can help identify the repeated pattern underneath the argument.',
+        body: 'The topic changes, but the conversation feels familiar. Therapy can help identify the repeated pattern underneath the argument.',
       },
       {
         title: 'Avoid hard conversations',
-        body:
-          'Avoidance can lower conflict temporarily while leaving distance unresolved. Therapy can help create a more supported way to talk.',
+        body: 'Avoidance can lower conflict temporarily while leaving distance unresolved. Therapy can help create a more supported way to talk.',
       },
       {
         title: 'Misread tone or intent',
-        body:
-          'Partners can react to what they hear rather than what was meant. Therapy can help clarify meaning and reduce defensiveness.',
+        body: 'Partners can react to what they hear rather than what was meant. Therapy can help clarify meaning and reduce defensiveness.',
       },
       {
         title: 'Feel more like roommates',
-        body:
-          'Disconnection can build slowly. Therapy can help partners understand what changed and what repair might require.',
+        body: 'Disconnection can build slowly. Therapy can help partners understand what changed and what repair might require.',
       },
       {
         title: 'Struggle to repair after conflict',
-        body:
-          'Repair is a skill. Therapy can help partners practice returning to the conversation with more care and clarity.',
+        body: 'Repair is a skill. Therapy can help partners practice returning to the conversation with more care and clarity.',
       },
     ],
     expectSteps: [
@@ -298,8 +291,7 @@ export const serviceDetails: ServiceDetail[] = [
       'Support for families working through communication challenges, transitions, conflict, parenting stress, and changing family dynamics.',
     heroCopy:
       'Support for families working through communication challenges, transitions, conflict, parenting stress, and changing family dynamics.',
-    imageAlt:
-      'Warm counseling office for family therapy and communication support',
+    imageAlt: 'A child pointing toward the sunset beside two family members',
     rate: '$200',
     rateNote: 'per 50-minute session',
     paymentNote:
@@ -338,33 +330,27 @@ export const serviceDetails: ServiceDetail[] = [
     interactiveItems: [
       {
         title: 'Communication reset',
-        body:
-          'A calmer structure for conversations that often become tense or circular.',
+        body: 'A calmer structure for conversations that often become tense or circular.',
       },
       {
         title: 'Parenting support',
-        body:
-          'Space to clarify expectations, consistency, and practical next steps.',
+        body: 'Space to clarify expectations, consistency, and practical next steps.',
       },
       {
         title: 'Transition support',
-        body:
-          'Support through changes such as moves, divorce, remarriage, loss, or developmental shifts.',
+        body: 'Support through changes such as moves, divorce, remarriage, loss, or developmental shifts.',
       },
       {
         title: 'Conflict reduction',
-        body:
-          'Tools for lowering defensiveness and making hard conversations more workable.',
+        body: 'Tools for lowering defensiveness and making hard conversations more workable.',
       },
       {
         title: 'Boundary setting',
-        body:
-          'Help clarifying roles, limits, and expectations across relationships.',
+        body: 'Help clarifying roles, limits, and expectations across relationships.',
       },
       {
         title: 'Reconnection',
-        body:
-          'Support for rebuilding trust, care, and communication after distance or strain.',
+        body: 'Support for rebuilding trust, care, and communication after distance or strain.',
       },
     ],
     expectSteps: [
@@ -424,15 +410,14 @@ export const serviceDetails: ServiceDetail[] = [
     slug: 'coparenting-therapy',
     serviceKey: 'coparenting',
     title: 'Coparenting Therapy',
-    seoTitle: 'Coparenting Therapy in Fort Thomas KY | Kelly Baker Curry, LCSW',
+    seoTitle: 'Coparenting Therapy in Fort Thomas KY | Kelly Baker Curry',
     metaDescription:
       'Coparenting therapy in Fort Thomas, KY, with Kelly Baker Curry, MSW, MEd, LCSW. Structured support for parent communication and conflict reduction.',
     ogDescription:
       'Structured support for parents who want to communicate more effectively, reduce conflict, and stay focused on their child’s well-being.',
     heroCopy:
       'Structured support for parents who want to communicate more effectively, reduce conflict, and stay focused on their child’s well-being.',
-    imageAlt:
-      'Structured coparenting therapy support for parent communication',
+    imageAlt: 'Structured coparenting therapy support for parent communication',
     rate: '$225',
     rateNote: 'per 50-minute session',
     paymentNote:
@@ -473,33 +458,27 @@ export const serviceDetails: ServiceDetail[] = [
     interactiveItems: [
       {
         title: 'Keep it brief',
-        body:
-          'Shorter messages can reduce escalation and make the next step clearer.',
+        body: 'Shorter messages can reduce escalation and make the next step clearer.',
       },
       {
         title: 'Keep it factual',
-        body:
-          'Facts are easier to respond to than criticism, assumptions, or old arguments.',
+        body: 'Facts are easier to respond to than criticism, assumptions, or old arguments.',
       },
       {
         title: 'Keep it child-focused',
-        body:
-          'Bring the conversation back to the child’s schedule, needs, and stability.',
+        body: 'Bring the conversation back to the child’s schedule, needs, and stability.',
       },
       {
         title: 'Choose the right channel',
-        body:
-          'Some topics need a planned conversation; others are better handled in writing.',
+        body: 'Some topics need a planned conversation; others are better handled in writing.',
       },
       {
         title: 'Pause before responding',
-        body:
-          'A pause can make room for a steadier response rather than an immediate reaction.',
+        body: 'A pause can make room for a steadier response rather than an immediate reaction.',
       },
       {
         title: 'Confirm next steps in writing',
-        body:
-          'Clear written next steps can reduce confusion about plans and expectations.',
+        body: 'Clear written next steps can reduce confusion about plans and expectations.',
       },
     ],
     expectSteps: [

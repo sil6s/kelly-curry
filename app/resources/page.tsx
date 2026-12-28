@@ -4,24 +4,72 @@ import { pageMetadata } from '@/src/data/metadata';
 
 export const metadata = pageMetadata({
   path: '/resources',
-  title: 'Therapy Guides & Resources | Kelly Baker Curry, LCSW',
+  title: 'Therapy Blog & Guides | Kelly Baker Curry, LCSW',
   description:
-    'Plain-language guides on choosing a therapist, first sessions, therapy costs, couples work, coparenting, and grief from a Fort Thomas, KY practice.',
+    'Therapy blog with plain-language guides on anxiety, couples work, grief, coparenting, costs, and insurance, from a private practice in Fort Thomas, KY.',
 });
+
+const TOPICS = [
+  {
+    heading: 'Starting therapy',
+    intro: 'What to expect, how to choose, and how to make it fit your week.',
+    slugs: [
+      'in-person-or-online-therapy',
+      'how-often-should-you-go-to-therapy',
+      'first-therapy-session',
+      'how-to-choose-a-therapist',
+      'lcsw-psychologist-or-psychiatrist',
+      'individual-or-couples-therapy',
+    ],
+  },
+  {
+    heading: 'Anxiety, grief, and hard seasons',
+    intro: 'Gentle, practical help for you or someone you love.',
+    slugs: [
+      'panic-attack-or-anxiety',
+      'grief-during-the-holidays',
+      'supporting-someone-who-is-grieving',
+    ],
+  },
+  {
+    heading: 'Couples, families, and coparenting',
+    intro: 'Ways to start conversations that are easy to put off.',
+    slugs: [
+      'ask-your-partner-to-try-couples-therapy',
+      'coparenting-communication-tips',
+      'talking-to-children-about-separation',
+    ],
+  },
+  {
+    heading: 'Cost and insurance',
+    intro: 'What therapy costs, what plans may pay, and what to ask.',
+    slugs: [
+      'therapy-cost-and-insurance',
+      'what-is-a-superbill',
+      'does-insurance-cover-couples-therapy',
+    ],
+  },
+];
+
+// A guide left out of every topic would be invisible, so fail the build.
+for (const { path } of articles) {
+  if (!TOPICS.some((t) => t.slugs.some((s) => path === `/resources/${s}`))) {
+    throw new Error(`${path} is missing from the blog page topics`);
+  }
+}
 
 export default function Page() {
   return (
     <HubPage
       path="/resources"
-      name="Therapy Guides"
-      h1="Plain-language therapy guides"
+      name="Therapy Blog"
+      h1="Therapy blog and guides"
       lead="Straight answers to questions people often have before starting therapy, and practical help for hard moments."
       groups={[
-        {
-          heading: 'Guides',
-          intro: 'Short reads you can use whether or not you work with Kelly.',
-          cards: articles.map((page) => linkCard(page.path)),
-        },
+        ...TOPICS.map(({ slugs, ...group }) => ({
+          ...group,
+          cards: slugs.map((slug) => linkCard(`/resources/${slug}`)),
+        })),
         {
           heading: 'For clients',
           intro: 'Forms, fees, and the details you need before a first visit.',

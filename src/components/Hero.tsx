@@ -12,15 +12,19 @@ export default function Hero({
     <section className={styles['kbc-hero']} id="top">
       <div className={styles['kbc-hero-grid']}>
         <div className={styles['kbc-hero-text']}>
-          <SectionEyebrow>Individuals, Couples, Families &amp; Co-parents</SectionEyebrow>
-          <h1 className={styles['kbc-h1']}>
-            Therapy in Fort Thomas, Kentucky: a calm space to <em>heal</em> and
-            grow.
+          <SectionEyebrow>
+            Individuals, Couples, Families &amp; Co-parents
+          </SectionEyebrow>
+          <h1 className={`${styles['kbc-h1']} ${styles['kbc-hero-h1']}`}>
+            Therapy in Fort&nbsp;Thomas, Kentucky
+            <span className={styles['kbc-hero-sub']}>
+              A calm space to <em>heal</em> and grow.
+            </span>
           </h1>
           <p className={styles['kbc-hero-body']}>
-            Kelly Baker Curry, MSW, MEd, LCSW provides therapy in Fort Thomas,
-            Kentucky, for individuals, couples, families, and co-parents, with
-            services available for clients in Kentucky and Ohio.
+            Kelly Baker Curry, LCSW is a therapist in Fort Thomas who meets with
+            clients in person, online across Kentucky and Ohio, or a mix of
+            both.
           </p>
           <div className={styles['kbc-hero-cta']}>
             <button
@@ -41,7 +45,7 @@ export default function Hero({
         <div className={styles['kbc-hero-photo']}>
           <Image
             src={healingHero}
-            alt="A welcoming therapy office in Fort Thomas, Kentucky"
+            alt="Woman with open arms in a sunlit field"
             className={styles['kbc-photo-img']}
             placeholder="blur"
             sizes="(max-width: 880px) 100vw, 50vw"

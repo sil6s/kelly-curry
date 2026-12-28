@@ -8,7 +8,9 @@ export type ContentSection = {
 
 export type ContentPage = {
   path: string;
-  kind: 'specialty' | 'approach' | 'area' | 'online' | 'article';
+  kind: 'specialty' | 'approach' | 'area' | 'online' | 'article' | 'insurance';
+  /** For insurance pages: the plan's `value` in data/insurance.ts. */
+  plan?: string;
   /** Short label for cards, breadcrumbs, and menus. */
   name: string;
   h1: string;

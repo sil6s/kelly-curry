@@ -27,7 +27,7 @@ export default function Footer() {
           <Link href="/approach">Approach</Link>
           <Link href="/fees-insurance">Fees &amp; Insurance</Link>
           <Link href="/patient-resources">Patient Resources</Link>
-          <Link href="/resources">Therapy Guides</Link>
+          <Link href="/resources">Therapy Blog</Link>
           <Link href="/contact">Contact</Link>
         </div>
         <div className={styles['kbc-footer-col']}>

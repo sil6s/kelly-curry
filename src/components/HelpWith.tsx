@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SectionEyebrow } from './Atoms';
+import TopicArch from './TopicArt';
 import styles from '../styles/Website.module.css';
 
 const CATEGORIES = [
@@ -55,7 +56,7 @@ const CATEGORIES = [
   },
   {
     label: 'Depression & Trauma',
-    href: '/specialties',
+    href: '/specialties/depression-therapy',
     items: [
       'Persistent low mood',
       'Trauma-informed support',
@@ -65,6 +66,11 @@ const CATEGORIES = [
   },
 ];
 
+const sentence = (items: string[]) =>
+  `${items
+    .map((item, i) => (i ? item[0].toLowerCase() + item.slice(1) : item))
+    .join(', ')}.`;
+
 export default function HelpWith() {
   return (
     <section className={styles['kbc-helpwith']} id="help-with">
@@ -72,29 +78,33 @@ export default function HelpWith() {
         <div className={styles['kbc-helpwith-header']}>
           <SectionEyebrow>Areas of Focus</SectionEyebrow>
           <h2 className={styles['kbc-h2']}>
-            What therapy can <em>help with</em>.
+            What therapy in Fort Thomas can <em>help with</em>.
           </h2>
           <p className={styles['kbc-helpwith-intro']}>
             Therapy can support a wide range of experiences. Below are some
-            common areas Kelly works with — though this is not an exhaustive
-            list. If you are wondering whether something is a fit, the best
-            step is to reach out.
+            common areas Kelly works with, though this is not a full list. If
+            you are wondering whether something is a fit, the best step is to
+            reach out.
           </p>
         </div>
-        <div className={styles['kbc-helpwith-categories']}>
+        <div className={styles['kbc-focus-grid']}>
           {CATEGORIES.map((cat) => (
-            <div key={cat.label} className={styles['kbc-helpwith-cat']}>
-              <h3 className={styles['kbc-helpwith-cat-label']}>
-                <Link href={cat.href}>{cat.label}</Link>
-              </h3>
-              <ul className={styles['kbc-helpwith-cat-list']}>
-                {cat.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            <Link
+              key={cat.label}
+              href={cat.href}
+              className={styles['kbc-focus-row']}
+            >
+              <TopicArch path={cat.href} />
+              <div>
+                <h3>{cat.label}</h3>
+                <p>{sentence(cat.items)}</p>
+              </div>
+            </Link>
           ))}
         </div>
+        <Link href="/specialties" className={styles['kbc-focus-all']}>
+          See all specialties →
+        </Link>
       </div>
     </section>
   );

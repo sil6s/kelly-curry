@@ -5,6 +5,8 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import ConsultationModal from '../components/ConsultationModal';
 import { SectionEyebrow } from '../components/Atoms';
+import CtaBand from '../components/CtaBand';
+import PageHero from '../components/PageHero';
 import styles from '../styles/Website.module.css';
 
 const FORMS = [
@@ -80,20 +82,18 @@ export default function PatientResourcesPage() {
     <>
       <Header onRequestConsultation={() => setIsConsultationOpen(true)} />
       <main className={styles['kbc-page']}>
-        <section className={styles['kbc-page-hero']}>
-          <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>Patient Resources</SectionEyebrow>
-            <h1 className={styles['kbc-h1']} style={{ maxWidth: '18ch' }}>
-              Patient Resources
-            </h1>
-            <p className={styles['kbc-body']}>
-              Find intake forms, fees, payment information, and simple guidance
-              for preparing for your first session. Forms can be completed
-              before your appointment so the first meeting can feel more settled
-              and focused.
-            </p>
-          </div>
-        </section>
+        <PageHero path="/patient-resources">
+          <SectionEyebrow>Patient Resources</SectionEyebrow>
+          <h1 className={styles['kbc-h1']} style={{ maxWidth: '18ch' }}>
+            Patient Resources
+          </h1>
+          <p className={styles['kbc-body']}>
+            Find intake forms, fees, payment information, and simple guidance
+            for preparing for your first session. Forms can be completed before
+            your appointment so the first meeting can feel more settled and
+            focused.
+          </p>
+        </PageHero>
 
         <section className={styles['kbc-page-section-wrap']}>
           <div className={styles['kbc-page-section']}>
@@ -245,30 +245,21 @@ export default function PatientResourcesPage() {
           </div>
         </section>
 
-        <div className={styles['kbc-page-cta-section']}>
-          <SectionEyebrow>Ready to get started?</SectionEyebrow>
-          <h2 className={styles['kbc-h2']}>Ready to get started?</h2>
-          <p className={styles['kbc-body']}>
-            Use the appointment request form to share what you are looking for,
-            or contact Kelly directly with questions about forms, fees, or fit.
-          </p>
-          <div className={styles['kbc-page-cta-actions']}>
-            <button
-              type="button"
-              className={styles['kbc-pill']}
-              onClick={() => setIsConsultationOpen(true)}
-            >
-              Start Appointment Request
-            </button>
-            <a
-              href="/contact"
-              className={styles['kbc-link-quiet']}
-              style={{ color: 'rgba(245,240,232,0.78)' }}
-            >
-              Contact Kelly
-            </a>
-          </div>
-        </div>
+        <CtaBand
+          title="Ready to get started?"
+          body="Use the appointment request form to share what you are looking for, or contact Kelly directly with questions about forms, fees, or fit."
+        >
+          <button
+            type="button"
+            className={styles['kbc-pill']}
+            onClick={() => setIsConsultationOpen(true)}
+          >
+            Start Appointment Request
+          </button>
+          <a href="/contact" className={styles['kbc-link-quiet']}>
+            Contact Kelly
+          </a>
+        </CtaBand>
       </main>
       <Footer />
       <ConsultationModal

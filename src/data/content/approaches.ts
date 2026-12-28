@@ -31,7 +31,7 @@ export const approaches: ContentPage[] = [
       {
         heading: 'What CBT is used for',
         paragraphs: [
-          'CBT has been studied extensively, especially for anxiety and depression. Kelly also draws on it for self-criticism, stress, and recurring patterns.',
+          'CBT has been [studied extensively](https://www.ncbi.nlm.nih.gov/books/NBK279297/), especially for [anxiety](/specialties/anxiety-therapy) and [depression](/specialties/depression-therapy). Kelly also draws on it for self-criticism, stress, and recurring patterns.',
         ],
       },
       {
@@ -107,7 +107,7 @@ export const approaches: ContentPage[] = [
       {
         heading: 'When ACT may fit well',
         paragraphs: [
-          'ACT can be a good match when a problem cannot simply be solved, such as a loss, a chronic stressor, or an uncertain future. Kelly often draws on it for anxiety, grief, feeling stuck, and life transitions.',
+          'ACT can be a good match when a problem cannot simply be solved, such as a loss, a chronic stressor, or an uncertain future. Kelly often draws on it for [anxiety](/specialties/anxiety-therapy), [grief](/specialties/grief-counseling), feeling stuck, and [life transitions](/specialties/life-transitions).',
         ],
       },
     ],
@@ -157,7 +157,7 @@ export const approaches: ContentPage[] = [
         heading: 'The cycle beneath the argument',
         paragraphs: [
           'One partner raises something, a little sharply. The other goes quiet to avoid making it worse. The first reads silence as not caring and pushes harder. Soon you are fighting about the dishes, and no one is talking about the dishes.',
-          'EFT is based on attachment: the idea that adults, like children, need to know the people they love will be there. Criticism and silence are often two ways of protesting distance.',
+          '[EFT is based on attachment](https://iceeft.com/what-is-eft/): the idea that adults, like children, need to know the people they love will be there. Criticism and silence are often two ways of protesting distance.',
         ],
       },
       {
@@ -168,13 +168,13 @@ export const approaches: ContentPage[] = [
           'Slow a heated moment enough to notice what you feel',
           'Say the softer thing underneath anger or withdrawal',
           'Respond in a way your partner can take in',
-          'Repair more quickly after conflict',
+          '[Repair more quickly](/specialties/rebuilding-trust) after conflict',
         ],
       },
       {
         heading: 'When couples work may not be the right start',
         paragraphs: [
-          'Couples therapy depends on both people being able to speak freely and safely. If there is violence, threats, or control in your relationship, reach out for individual support first. The National Domestic Violence Hotline is available at any hour at 1-800-799-7233.',
+          'Couples therapy depends on both people being able to speak freely and safely. If there is violence, threats, or control in your relationship, reach out for [individual support](/services/individual-therapy) first. The [National Domestic Violence Hotline](https://www.thehotline.org/) is available at any hour at 1-800-799-7233.',
         ],
       },
     ],

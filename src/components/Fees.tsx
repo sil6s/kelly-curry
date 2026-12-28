@@ -1,4 +1,5 @@
 import InsuranceLogos from './InsuranceLogos';
+import { RELATIONSHIP_COVERAGE_HREF } from './RelationshipCoverage';
 import { SectionEyebrow } from './Atoms';
 import styles from '../styles/Website.module.css';
 
@@ -188,8 +189,9 @@ export default function Fees() {
         </h2>
         <p className={`${styles['kbc-body']} ${styles['kbc-fees-intro']}`}>
           Most clients begin with weekly sessions. Sessions are billed at the
-          rates below. Kelly is in network with several major insurers, and is
-          happy to provide a superbill for out-of-network reimbursement.
+          rates below. Kelly is in network with several major insurers for
+          individual therapy, and can provide a superbill for any service if you
+          want to request out-of-network reimbursement.
         </p>
       </div>
       <div className={styles['kbc-fees-grid']}>
@@ -234,9 +236,15 @@ export default function Fees() {
           </div>
         </div>
         <p className={styles['kbc-payment-note']}>
-          Self-pay rates are available. Final cost depends on your insurance
-          plan.
+          Choose your plan to see how it works here. Final cost depends on your
+          insurance plan. Self-pay rates are available.
         </p>
+        <a
+          href={RELATIONSHIP_COVERAGE_HREF}
+          className={`${styles['kbc-link-quiet']} ${styles['kbc-coverage-link']}`}
+        >
+          Why couples and family therapy is self-pay
+        </a>
       </div>
     </section>
   );

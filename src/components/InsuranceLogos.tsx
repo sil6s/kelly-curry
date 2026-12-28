@@ -1,21 +1,34 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { INSURANCE_PLANS } from '../data/insurance';
 import styles from '../styles/Website.module.css';
+
+type Plan = (typeof INSURANCE_PLANS)[number];
+
+export function InsuranceLogo({ plan }: { plan: Plan }) {
+  return (
+    <div
+      className={`${styles['kbc-insurance-logo']} ${
+        plan.onDark ? styles['kbc-insurance-logo-dark'] : ''
+      }`}
+    >
+      {/* Decorative: the plan name is always printed nearby. */}
+      <Image src={plan.logo} alt="" fill sizes="200px" unoptimized />
+    </div>
+  );
+}
 
 export default function InsuranceLogos() {
   return (
     <ul className={styles['kbc-insurance-cards-row']}>
       {INSURANCE_PLANS.map((plan) => (
-        <li key={plan.value} className={styles['kbc-insurance-card']}>
-          <div
-            className={`${styles['kbc-insurance-logo']} ${
-              plan.onDark ? styles['kbc-insurance-logo-dark'] : ''
-            }`}
-          >
-            {/* Decorative: the plan name is printed underneath. */}
-            <Image src={plan.logo} alt="" fill sizes="160px" unoptimized />
-          </div>
-          <span className={styles['kbc-insurance-card-name']}>{plan.name}</span>
+        <li key={plan.value}>
+          <Link href={plan.page} className={styles['kbc-insurance-card']}>
+            <InsuranceLogo plan={plan} />
+            <span className={styles['kbc-insurance-card-name']}>
+              {plan.name}
+            </span>
+          </Link>
         </li>
       ))}
     </ul>

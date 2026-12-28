@@ -14,15 +14,15 @@ export const areas: ContentPage[] = [
     h1: 'Therapist in Northern Kentucky',
     seoTitle: 'Northern Kentucky Therapist | Kelly Baker Curry, LCSW',
     metaDescription:
-      'In-person therapy in Fort Thomas for Campbell, Kenton, and Boone County clients, plus online sessions across Kentucky, with Kelly Baker Curry, LCSW.',
+      'Therapist in Northern Kentucky: in-person sessions in Fort Thomas, online therapy across Kentucky, or a mix of both, with Kelly Baker Curry, LCSW.',
     summary:
       'In-person sessions in Fort Thomas for Campbell, Kenton, and Boone County clients.',
     lead: 'Kelly Baker Curry, LCSW sees Northern Kentucky clients in person at her Fort Thomas office and online anywhere in Kentucky. She works with adults, couples, families, and co-parents.',
     sections: [
       {
-        heading: 'One office, in Campbell County',
+        heading: 'A Northern Kentucky office in Campbell County',
         paragraphs: [
-          'The office is at 337 Tower Hill Road in Fort Thomas, at Watch Point. It is a house at the top of a long driveway, so it feels quieter than a typical clinic.',
+          'The office is at 337 Tower Hill Road in Fort Thomas, at Watch Point. It is a [home office](/about), in a house at the top of a long driveway, so it feels quieter than a typical clinic.',
           'It is convenient to nearby Campbell County communities such as Newport, Bellevue, Dayton, Southgate, Highland Heights, Cold Spring, and Alexandria, and within reach of Covington, Fort Mitchell, Erlanger, and Florence.',
         ],
       },
@@ -36,7 +36,7 @@ export const areas: ContentPage[] = [
       {
         heading: 'In person or online',
         paragraphs: [
-          'In-person appointments are held Monday to Thursday, 9am to 6pm. Virtual sessions are held on Fridays. Online sessions can make regular therapy more realistic if you live farther out or have a full schedule.',
+          'In-person appointments are held Monday to Thursday, 9am to 6pm. Virtual sessions are held on Fridays. [Online sessions](/online-therapy) can make regular therapy more realistic if you live farther out or have a full schedule. You can also [combine the two](/resources/in-person-or-online-therapy).',
         ],
       },
     ],
@@ -71,25 +71,25 @@ export const areas: ContentPage[] = [
       'Licensed in Ohio and Kentucky, Kelly Baker Curry offers online therapy for Ohio residents and in-person sessions in Fort Thomas, near Cincinnati.',
     summary:
       'Ohio-licensed online sessions, or in-person sessions across the river in Fort Thomas.',
-    lead: 'Kelly Baker Curry is licensed in Ohio as well as Kentucky. Ohio clients can meet online from home or come to the Fort Thomas office, across the river from Cincinnati.',
+    lead: 'Kelly Baker Curry is licensed in Ohio as well as Kentucky. Ohio clients can meet online from home, come to the Fort Thomas office across the river from Cincinnati, or do some of each.',
     sections: [
       {
         heading: 'Why the Ohio license matters',
         paragraphs: [
-          'For online therapy, what counts is where you are during the session, not where the therapist’s office is. Because Kelly holds a license in each state, you can meet from home in Ohio one week and in Fort Thomas the next.',
+          'For [online therapy](/online-therapy), what counts is where you are during the session, not where the therapist’s office is. Because Kelly holds a license in each state, you can meet from home in Ohio one week and in Fort Thomas the next.',
           'In Ohio, her license is Licensed Independent Social Worker (LISW), number I.2304547. In Kentucky, it is Licensed Clinical Social Worker (LCSW), number 254927. The titles differ by state.',
         ],
       },
       {
         heading: 'If you prefer to meet in person',
         paragraphs: [
-          'There is one office, in Fort Thomas, Kentucky. There is no Cincinnati office. Fort Thomas is just across the Ohio River and close to I-471, and some people like having therapy a little apart from work and home.',
+          'There is one office, [in Fort Thomas, Kentucky](/areas-served/northern-kentucky). There is no Cincinnati office. Fort Thomas is just across the Ohio River and close to I-471, and some people like having therapy a little apart from work and home.',
         ],
       },
       {
         heading: 'Insurance for Ohio residents',
         paragraphs: [
-          'Insurance may be available for individual therapy. Plans can treat out-of-state offices and telehealth differently, so ask your insurer about both before your first appointment. Couples, family, and coparenting therapy are self-pay.',
+          'Insurance may be available for individual therapy. Plans can treat out-of-state offices and telehealth differently, so [ask your insurer](/resources/therapy-cost-and-insurance) about both before your first appointment. Couples, family, and coparenting therapy are [self-pay](/fees-insurance#couples-family-insurance).',
         ],
       },
     ],
@@ -131,7 +131,7 @@ export const onlineTherapy: ContentPage = {
   metaDescription:
     'Online therapy for adults, couples, and co-parents in Kentucky and Ohio with a licensed LCSW. How virtual sessions work, privacy, and fees.',
   summary: 'Meet by video from home, anywhere in Kentucky or Ohio.',
-  lead: 'Kelly offers online therapy to clients who are in Kentucky or Ohio at the time of the session. It is the same kind of conversation you would have in the office, by video.',
+  lead: 'Kelly offers online therapy to clients who are in Kentucky or Ohio at the time of the session. It is the same kind of conversation you would have in the office, by video. You can meet online every time, or mix online and in-person sessions.',
   checklist: {
     title: 'Online sessions may suit you if',
     items: [
@@ -145,20 +145,26 @@ export const onlineTherapy: ContentPage = {
   },
   sections: [
     {
-      heading: 'What you need',
+      heading: 'What you need for online therapy',
       paragraphs: ['Setup is simple. Before your first session, plan for:'],
       bullets: [
         'A phone, tablet, or computer with a camera and microphone',
         'A steady internet connection',
         'A private spot where you will not be overheard',
         'Headphones, if other people are nearby',
-        'A signed telehealth consent form, available on the patient resources page',
+        'A signed telehealth consent form, available on the [patient resources page](/patient-resources)',
       ],
     },
     {
       heading: 'Where you are matters',
       paragraphs: [
-        'Therapists are licensed state by state. Kelly is licensed in Kentucky and Ohio, so you need to be in one of those states during the session, even if you live there and are only traveling elsewhere for the week.',
+        'Therapists are licensed state by state. Kelly is licensed in [Kentucky](/areas-served/northern-kentucky) and [Ohio](/areas-served/cincinnati-ohio), so you need to be in one of those states during the session, even if you live there and are only traveling elsewhere for the week.',
+      ],
+    },
+    {
+      heading: 'Mix online therapy with office visits',
+      paragraphs: [
+        'You do not have to choose one for good. Some people come to the [Fort Thomas home office](/areas-served/northern-kentucky) Monday to Thursday when they can and meet online on a Friday when they cannot. This guide compares [in-person and online therapy](/resources/in-person-or-online-therapy).',
       ],
     },
     {

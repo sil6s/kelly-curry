@@ -2,9 +2,12 @@
 
 import { useState } from 'react';
 import Approach from './Approach';
+import BlogPreview from './BlogPreview';
 import ConsultationModal from './ConsultationModal';
 import Contact from './Contact';
-import CouchBand from './CouchBand';
+import HomeOffice from './HomeOffice';
+import PaceBand from './PaceBand';
+import FlexibleSessions from './FlexibleSessions';
 import Fees from './Fees';
 import Footer from './Footer';
 import Header from './Header';
@@ -37,20 +40,26 @@ export default function SiteShell() {
         />
         <Hero onRequestConsultation={() => setIsConsultationOpen(true)} />
         <MeetKelly />
+        <HomeOffice />
         <Approach />
         <Services />
+        <FlexibleSessions linen />
         <HelpWith />
-        <CouchBand />
+        <PaceBand />
         <ProcessSteps
           onRequestConsultation={() => setIsConsultationOpen(true)}
         />
         <PatientResourcesPreview />
         <section className={styles['kbc-page-section-wrap']}>
-          <div className={styles['kbc-page-inner']}>
-            <div className={styles['kbc-eyebrow']}>Questions</div>
-            <h2 className={styles['kbc-page-h2']}>
-              Questions about beginning therapy.
-            </h2>
+          <div
+            className={`${styles['kbc-page-inner']} ${styles['kbc-home-faq']}`}
+          >
+            <div className={styles['kbc-home-faq-header']}>
+              <div className={styles['kbc-eyebrow']}>Questions</div>
+              <h2 className={styles['kbc-page-h2']}>
+                Questions about <em>beginning therapy.</em>
+              </h2>
+            </div>
             <div className={styles['kbc-faq-list']}>
               {homeFaq.map((faq) => (
                 <details key={faq.question} className={styles['kbc-faq-item']}>
@@ -69,6 +78,7 @@ export default function SiteShell() {
             </div>
           </div>
         </section>
+        <BlogPreview />
         <Contact />
         <Fees />
         <Office />

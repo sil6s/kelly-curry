@@ -1,10 +1,12 @@
 import { SectionEyebrow } from './Atoms';
+import TopicArch from './TopicArt';
 import styles from '../styles/Website.module.css';
 
 export default function PatientResourcesPreview() {
   return (
     <section className={styles['kbc-resources-preview']}>
       <div className={styles['kbc-resources-preview-inner']}>
+        <TopicArch path="/patient-resources" />
         <div className={styles['kbc-resources-preview-copy']}>
           <SectionEyebrow>New Clients</SectionEyebrow>
           <h2 className={styles['kbc-h2']}>

@@ -1,45 +1,82 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import LogoMark from './LogoMark';
 import styles from '../styles/Website.module.css';
 
-const serviceLinks = [
-  { label: 'Individual Therapy', href: '/services/individual-therapy' },
-  { label: 'Couples Therapy', href: '/services/couples-therapy' },
-  { label: 'Family Therapy', href: '/services/family-therapy' },
-  { label: 'Coparenting Therapy', href: '/services/coparenting-therapy' },
-];
+type NavLink = { label: string; href: string };
+type NavItem = NavLink & {
+  groups?: Array<{ heading?: string; links: NavLink[] }>;
+};
 
-const specialtyLinks = [
-  { label: 'Anxiety', href: '/specialties/anxiety-therapy' },
-  { label: 'Depression', href: '/specialties/depression-therapy' },
-  { label: 'Grief', href: '/specialties/grief-counseling' },
-  { label: 'Trauma', href: '/specialties/trauma-therapy' },
-  { label: 'Life Transitions', href: '/specialties/life-transitions' },
-  { label: 'Stress & Burnout', href: '/specialties/stress-and-burnout' },
-  { label: 'Self-Esteem', href: '/specialties/self-esteem-therapy' },
-  { label: 'Premarital', href: '/specialties/premarital-counseling' },
-];
-
-const resourceLinks = [
-  { label: 'Forms & First Visit', href: '/patient-resources' },
-  { label: 'Fees & Insurance', href: '/fees-insurance' },
-  { label: 'Online Therapy', href: '/online-therapy' },
-  { label: 'Therapy Guides', href: '/resources' },
-];
-
-const links: Array<{
-  label: string;
-  href: string;
-  children?: Array<{ label: string; href: string }>;
-}> = [
-  { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services', children: serviceLinks },
-  { label: 'Specialties', href: '/specialties', children: specialtyLinks },
-  { label: 'Approach', href: '/approach' },
-  { label: 'Resources', href: '/resources', children: resourceLinks },
+const NAV: NavItem[] = [
+  {
+    label: 'About',
+    href: '/about',
+    groups: [
+      {
+        links: [
+          { label: 'Meet Kelly', href: '/about' },
+          { label: 'How she works', href: '/approach' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Therapy',
+    href: '/services',
+    groups: [
+      {
+        heading: 'Who is coming',
+        links: [
+          { label: 'Individuals', href: '/services/individual-therapy' },
+          { label: 'Couples', href: '/services/couples-therapy' },
+          { label: 'Families', href: '/services/family-therapy' },
+          { label: 'Co-parents', href: '/services/coparenting-therapy' },
+          { label: 'Online therapy', href: '/online-therapy' },
+          { label: 'Compare services', href: '/services' },
+        ],
+      },
+      {
+        heading: 'What you need help with',
+        links: [
+          { label: 'Anxiety', href: '/specialties/anxiety-therapy' },
+          { label: 'Depression', href: '/specialties/depression-therapy' },
+          { label: 'Grief', href: '/specialties/grief-counseling' },
+          { label: 'Trauma', href: '/specialties/trauma-therapy' },
+          {
+            label: 'Stress and burnout',
+            href: '/specialties/stress-and-burnout',
+          },
+          { label: 'See all specialties', href: '/specialties' },
+        ],
+      },
+    ],
+  },
+  { label: 'Fees', href: '/fees-insurance' },
+  {
+    label: 'Resources',
+    href: '/resources',
+    groups: [
+      {
+        links: [
+          { label: 'New client forms', href: '/patient-resources' },
+          { label: 'Blog and guides', href: '/resources' },
+        ],
+      },
+    ],
+  },
   { label: 'Contact', href: '/contact' },
+];
+
+/** Which menu item a page belongs to, so visitors can see where they are. */
+const SECTION: Array<[RegExp, string]> = [
+  [/^\/(about|approach)/, 'About'],
+  [/^\/(services|specialties|online-therapy|areas-served)/, 'Therapy'],
+  [/^\/(fees-insurance|insurance)/, 'Fees'],
+  [/^\/(resources|patient-resources)/, 'Resources'],
+  [/^\/contact/, 'Contact'],
 ];
 
 export default function Header({
@@ -47,6 +84,8 @@ export default function Header({
 }: {
   onRequestConsultation?: () => void;
 }) {
+  const pathname = usePathname() ?? '/';
+  const section = SECTION.find(([pattern]) => pattern.test(pathname))?.[1];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -58,12 +97,17 @@ export default function Header({
 
   useEffect(() => {
     if (menuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
   }, [menuOpen]);
 
@@ -84,17 +128,40 @@ export default function Header({
           </span>
         </a>
         <div className={styles['kbc-nav-links']}>
-          {links.map((l) => (
-            <div key={l.href} className={styles['kbc-nav-item']}>
-              <a href={l.href} className={styles['kbc-nav-link']}>
-                {l.label}
+          {NAV.map((item) => (
+            <div key={item.label} className={styles['kbc-nav-item']}>
+              <a
+                href={item.href}
+                className={`${styles['kbc-nav-link']} ${section === item.label ? styles['kbc-nav-link-current'] : ''}`}
+              >
+                {item.label}
+                {item.groups ? (
+                  <svg viewBox="0 0 10 6" aria-hidden="true">
+                    <path d="M1 1l4 4 4-4" />
+                  </svg>
+                ) : null}
               </a>
-              {l.children ? (
+              {item.groups ? (
                 <div className={styles['kbc-nav-dropdown']}>
-                  {l.children.map((child) => (
-                    <a key={child.href} href={child.href}>
-                      {child.label}
-                    </a>
+                  {item.groups.map((group) => (
+                    <div key={group.heading ?? item.label}>
+                      {group.heading ? (
+                        <div className={styles['kbc-nav-heading']}>
+                          {group.heading}
+                        </div>
+                      ) : null}
+                      {group.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          aria-current={
+                            pathname === link.href ? 'page' : undefined
+                          }
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
                   ))}
                 </div>
               ) : null}
@@ -108,7 +175,14 @@ export default function Header({
             >
               Schedule a Consultation
             </button>
-          ) : null}
+          ) : (
+            <a
+              className={`${styles['kbc-pill']} ${styles['kbc-pill-charcoal']}`}
+              href="/#contact"
+            >
+              Schedule a Consultation
+            </a>
+          )}
         </div>
         <button
           className={styles['kbc-hamburger']}
@@ -133,29 +207,57 @@ export default function Header({
           aria-label="Navigation menu"
         >
           <nav className={styles['kbc-mobile-menu-links']}>
-            {links.map((l) => (
-              <div key={l.href} className={styles['kbc-mobile-menu-group']}>
-                <a
-                  href={l.href}
-                  className={styles['kbc-mobile-menu-link']}
-                  onClick={() => setMenuOpen(false)}
+            {NAV.map((item) =>
+              item.groups ? (
+                <details
+                  key={item.label}
+                  className={styles['kbc-mobile-menu-group']}
+                  open={section === item.label}
                 >
-                  {l.label}
-                </a>
-                {l.children
-                  ? l.children.map((child) => (
-                      <a
-                        key={child.href}
-                        href={child.href}
-                        className={styles['kbc-mobile-menu-sublink']}
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        {child.label}
-                      </a>
-                    ))
-                  : null}
-              </div>
-            ))}
+                  <summary className={styles['kbc-mobile-menu-link']}>
+                    {item.label}
+                    <svg viewBox="0 0 10 6" aria-hidden="true">
+                      <path d="M1 1l4 4 4-4" />
+                    </svg>
+                  </summary>
+                  {item.groups.map((group) => (
+                    <div
+                      key={group.heading ?? item.label}
+                      className={styles['kbc-mobile-menu-sub']}
+                    >
+                      {group.heading ? (
+                        <div className={styles['kbc-nav-heading']}>
+                          {group.heading}
+                        </div>
+                      ) : null}
+                      {group.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          className={styles['kbc-mobile-menu-sublink']}
+                          onClick={() => setMenuOpen(false)}
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </details>
+              ) : (
+                <div
+                  key={item.label}
+                  className={styles['kbc-mobile-menu-group']}
+                >
+                  <a
+                    href={item.href}
+                    className={styles['kbc-mobile-menu-link']}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                </div>
+              ),
+            )}
             {onRequestConsultation ? (
               <button
                 className={`${styles['kbc-pill']} ${styles['kbc-mobile-menu-cta']}`}
@@ -167,7 +269,15 @@ export default function Header({
               >
                 Schedule a Consultation
               </button>
-            ) : null}
+            ) : (
+              <a
+                className={`${styles['kbc-pill']} ${styles['kbc-mobile-menu-cta']}`}
+                href="/#contact"
+                onClick={() => setMenuOpen(false)}
+              >
+                Schedule a Consultation
+              </a>
+            )}
           </nav>
         </div>
       )}

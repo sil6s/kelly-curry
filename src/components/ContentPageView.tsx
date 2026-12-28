@@ -1,10 +1,21 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { linkCard, type LinkCard } from '../data/content';
+import holdingHands from '../assets/images/holding-hands.jpg';
+import { linkCard } from '../data/content';
 import type { ContentPage } from '../data/content/types';
+import { INSURANCE_PLANS } from '../data/insurance';
 import { contentSchema } from '../data/seo';
 import styles from '../styles/Website.module.css';
 import { SectionEyebrow } from './Atoms';
+import CardGrid from './CardGrid';
+import CtaBand from './CtaBand';
+import FlexibleSessions from './FlexibleSessions';
+import { InsuranceLogo } from './InsuranceLogos';
 import JsonLd from './JsonLd';
+import MeetStrip from './MeetStrip';
+import PageHero from './PageHero';
+import HomeOffice from './HomeOffice';
+import RichText from './RichText';
 import PageShell, { RequestButton } from './PageShell';
 
 const PARENTS: Record<
@@ -20,11 +31,15 @@ const PARENTS: Record<
     crumb: { name: 'Approach', path: '/approach' },
   },
   article: {
-    eyebrow: 'Therapy Guides',
-    crumb: { name: 'Therapy Guides', path: '/resources' },
+    eyebrow: 'Therapy Blog',
+    crumb: { name: 'Therapy Blog', path: '/resources' },
   },
   area: { eyebrow: 'Areas Served' },
   online: { eyebrow: 'Virtual Sessions' },
+  insurance: {
+    eyebrow: 'Accepted Insurance',
+    crumb: { name: 'Fees & Insurance', path: '/fees-insurance' },
+  },
 };
 
 export function Breadcrumbs({
@@ -52,49 +67,23 @@ export function Breadcrumbs({
   );
 }
 
-export function CardGrid({ cards }: { cards: LinkCard[] }) {
-  return (
-    <div className={styles['kbc-support-card-grid']}>
-      {cards.map((card) => (
-        <Link
-          key={card.href}
-          href={card.href}
-          className={styles['kbc-support-card']}
-        >
-          <h3>{card.title}</h3>
-          <p>{card.body}</p>
-          <span>Learn more</span>
-        </Link>
-      ))}
-    </div>
-  );
-}
-
 export function PageCta() {
   return (
-    <div className={styles['kbc-page-cta-section']}>
-      <SectionEyebrow>Get Started</SectionEyebrow>
-      <h2 className={styles['kbc-h2']}>Ready to talk?</h2>
-      <p className={styles['kbc-body']}>
-        Tell the office a little about what you are looking for. You will hear
-        back about fit, availability, and next steps.
-      </p>
-      <div className={styles['kbc-page-cta-actions']}>
-        <RequestButton>Request an Appointment</RequestButton>
-        <Link
-          href="/contact"
-          className={styles['kbc-link-quiet']}
-          style={{ color: 'rgba(245,240,232,0.78)' }}
-        >
-          Ask a General Question
-        </Link>
-      </div>
-    </div>
+    <CtaBand
+      title="Ready to talk?"
+      body="Tell the office a little about what you are looking for. You will hear back about fit, availability, and next steps."
+    >
+      <RequestButton>Request an Appointment</RequestButton>
+      <Link href="/contact" className={styles['kbc-link-quiet']}>
+        Ask a General Question
+      </Link>
+    </CtaBand>
   );
 }
 
 export default function ContentPageView({ page }: { page: ContentPage }) {
   const parent = PARENTS[page.kind];
+  const plan = INSURANCE_PLANS.find((item) => item.value === page.plan);
   const crumbs = [
     ...(parent.crumb ? [parent.crumb] : []),
     { name: page.name, path: page.path },
@@ -104,24 +93,43 @@ export default function ContentPageView({ page }: { page: ContentPage }) {
     <PageShell service={page.service}>
       <JsonLd data={contentSchema(page, crumbs)} />
 
-      <section className={styles['kbc-page-hero']}>
-        <div className={styles['kbc-page-inner']}>
-          <Breadcrumbs items={crumbs} />
-          <SectionEyebrow>{parent.eyebrow}</SectionEyebrow>
-          <h1 className={`${styles['kbc-h1']} ${styles['kbc-content-h1']}`}>
-            {page.h1}
-          </h1>
-          <p className={`${styles['kbc-body']} ${styles['kbc-content-lead']}`}>
-            {page.lead}
-          </p>
-          <div className={styles['kbc-hero-actions']}>
-            <RequestButton>Request an Appointment</RequestButton>
-            <Link href="/fees-insurance" className={styles['kbc-link-quiet']}>
-              Fees &amp; Insurance
-            </Link>
-          </div>
+      <PageHero
+        path={page.path}
+        art={
+          page.path === '/specialties/premarital-counseling' ? (
+            <div className={styles['kbc-arch']}>
+              <Image
+                src={holdingHands}
+                alt="An engaged couple holding hands beside a tree"
+                fill
+                style={{ objectFit: 'cover', objectPosition: '45% center' }}
+                placeholder="blur"
+                sizes="(max-width: 880px) 240px, 340px"
+                priority
+              />
+            </div>
+          ) : plan ? (
+            <div className={styles['kbc-plan-tile']}>
+              <InsuranceLogo plan={plan} />
+            </div>
+          ) : undefined
+        }
+      >
+        <Breadcrumbs items={crumbs} />
+        <SectionEyebrow>{parent.eyebrow}</SectionEyebrow>
+        <h1 className={`${styles['kbc-h1']} ${styles['kbc-content-h1']}`}>
+          {page.h1}
+        </h1>
+        <p className={`${styles['kbc-body']} ${styles['kbc-content-lead']}`}>
+          {page.lead}
+        </p>
+        <div className={styles['kbc-hero-actions']}>
+          <RequestButton>Request an Appointment</RequestButton>
+          <Link href="/fees-insurance" className={styles['kbc-link-quiet']}>
+            Fees &amp; Insurance
+          </Link>
         </div>
-      </section>
+      </PageHero>
 
       {page.checklist ? (
         <section className={styles['kbc-page-section-wrap-linen']}>
@@ -141,25 +149,49 @@ export default function ContentPageView({ page }: { page: ContentPage }) {
 
       <section className={styles['kbc-page-section-wrap']}>
         <div className={styles['kbc-page-inner']}>
-          <div className={styles['kbc-content-body']}>
+          <div className={styles['kbc-story']}>
             {page.sections.map((section) => (
-              <div key={section.heading}>
+              <div key={section.heading} className={styles['kbc-story-row']}>
                 <h2>{section.heading}</h2>
-                {section.paragraphs.map((text) => (
-                  <p key={text}>{text}</p>
-                ))}
-                {section.bullets ? (
-                  <ul>
-                    {section.bullets.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                ) : null}
+                <div>
+                  {section.paragraphs.map((text) => (
+                    <p key={text}>
+                      <RichText text={text} />
+                    </p>
+                  ))}
+                  {section.bullets ? (
+                    <ul>
+                      {section.bullets.map((item) => (
+                        <li key={item}>
+                          <RichText text={item} />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               </div>
             ))}
+            {page.kind === 'specialty' || page.kind === 'approach' ? (
+              <div className={styles['kbc-story-row']}>
+                <h2>Where sessions happen</h2>
+                <div>
+                  <p>
+                    <RichText text="You can meet with Kelly at her home office in Fort Thomas, which is close for people across [Northern Kentucky](/areas-served/northern-kentucky) and [Greater Cincinnati](/areas-served/cincinnati-ohio), or through [online therapy](/online-therapy) if you are in Kentucky or Ohio. Rates and accepted plans are on the [fees and insurance page](/fees-insurance)." />
+                  </p>
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
+
+      {page.kind === 'online' ||
+      page.kind === 'area' ||
+      page.kind === 'insurance' ? (
+        <FlexibleSessions linen />
+      ) : null}
+
+      {page.kind === 'area' ? <HomeOffice /> : <MeetStrip />}
 
       <section className={styles['kbc-page-section-wrap-linen']}>
         <div className={styles['kbc-page-inner']}>
@@ -195,6 +227,14 @@ export default function ContentPageView({ page }: { page: ContentPage }) {
                   ))}
                 </ul>
               </>
+            ) : null}
+            {plan ? (
+              <p>
+                This practice is independent and is not run by or affiliated
+                with {plan.name}. Names and logos belong to their owners.
+                Coverage is decided by your plan, so confirm it before your
+                first session.
+              </p>
             ) : null}
             <p>
               This page is general information, not a diagnosis or a substitute

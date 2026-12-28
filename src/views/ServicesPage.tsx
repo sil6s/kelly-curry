@@ -5,7 +5,18 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import ConsultationModal from '../components/ConsultationModal';
 import { SectionEyebrow } from '../components/Atoms';
-import { breadcrumbSchema, faqSchema, servicesFaq, SITE_URL } from '../data/seo';
+import {
+  breadcrumbSchema,
+  faqSchema,
+  servicesFaq,
+  SITE_URL,
+} from '../data/seo';
+import Image from 'next/image';
+import sessionPhoto from '../assets/images/therapy-stock.jpg';
+import CardGrid from '../components/CardGrid';
+import CtaBand from '../components/CtaBand';
+import PageHero from '../components/PageHero';
+import TopicArch from '../components/TopicArt';
 import styles from '../styles/Website.module.css';
 
 const SERVICES = [
@@ -152,6 +163,29 @@ const SERVICES = [
   },
 ];
 
+const STARTING_POINTS = [
+  {
+    href: '/services/individual-therapy',
+    title: 'Start with yourself',
+    body: 'One-on-one support for anxiety, grief, trauma, stress, or a life transition.',
+  },
+  {
+    href: '/services/couples-therapy',
+    title: 'Come as a couple',
+    body: 'When conflict, communication, trust, or distance is affecting the relationship.',
+  },
+  {
+    href: '/services/family-therapy',
+    title: 'Bring the family',
+    body: 'A calmer way for several people to talk through conflict, change, or boundaries.',
+  },
+  {
+    href: '/services/coparenting-therapy',
+    title: 'Work on co-parenting',
+    body: 'Practical communication, expectations, and coordination centered on your kids.',
+  },
+];
+
 type Service = (typeof SERVICES)[number];
 
 type ServiceCardProps = {
@@ -208,20 +242,33 @@ export default function ServicesPage() {
             ]).replace(/</g, '\\u003c'),
           }}
         />
-        <section className={styles['kbc-page-hero']}>
-          <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>Services</SectionEyebrow>
-            <h1 className={styles['kbc-h1']} style={{ maxWidth: '20ch' }}>
-              Therapy for individuals, couples, families, and co-parents.
-            </h1>
-            <p className={styles['kbc-body']}>
-              Kelly Baker Curry, MSW, MEd, LCSW offers individual therapy,
-              couples therapy, family therapy, and co-parenting therapy in Fort
-              Thomas, Kentucky, with virtual therapy options in Kentucky and
-              Ohio.
-            </p>
-          </div>
-        </section>
+        <PageHero
+          path="/services"
+          art={
+            <div className={styles['kbc-arch']}>
+              <Image
+                src={sessionPhoto}
+                alt="Two people sitting together in conversation"
+                fill
+                style={{ objectFit: 'cover' }}
+                placeholder="blur"
+                sizes="(max-width: 880px) 240px, 380px"
+                priority
+              />
+            </div>
+          }
+        >
+          <SectionEyebrow>Services</SectionEyebrow>
+          <h1 className={styles['kbc-h1']} style={{ maxWidth: '20ch' }}>
+            Therapy services for individuals, couples, families, and{' '}
+            <span className={styles['kbc-nowrap']}>co-parents.</span>
+          </h1>
+          <p className={styles['kbc-body']}>
+            Kelly Baker Curry, MSW, MEd, LCSW offers therapy services in Fort
+            Thomas, Kentucky, for adults, couples, families, and co-parents.
+            Meet in person, online from Kentucky or Ohio, or a mix of both.
+          </p>
+        </PageHero>
 
         {SERVICES.map((service, i) => (
           <section
@@ -231,8 +278,8 @@ export default function ServicesPage() {
           >
             <div className={styles['kbc-service-section-inner']}>
               <div className={styles['kbc-service-section-head']}>
+                <TopicArch path={service.href} />
                 <div>
-                  <SectionEyebrow>{service.num}</SectionEyebrow>
                   <h2 className={styles['kbc-page-h2']}>{service.title}</h2>
                   <p
                     className={styles['kbc-body']}
@@ -288,9 +335,7 @@ export default function ServicesPage() {
         <section className={styles['kbc-page-section-wrap-linen']}>
           <div className={styles['kbc-page-inner']}>
             <SectionEyebrow>Choosing a Service</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>
-              Not sure where to begin?
-            </h2>
+            <h2 className={styles['kbc-page-h2']}>Not sure where to begin?</h2>
             <p className={styles['kbc-body']} style={{ marginTop: '20px' }}>
               Many people are not sure whether individual therapy, couples
               therapy, family therapy, or coparenting therapy is the right fit
@@ -299,39 +344,7 @@ export default function ServicesPage() {
               coordinated, and whether therapy in Fort Thomas or virtual therapy
               in Kentucky and Ohio may be appropriate.
             </p>
-            <div className={styles['kbc-fit-check-grid']}>
-              <div className={styles['kbc-fit-check-card']}>
-                <span aria-hidden="true">✓</span>
-                <p>
-                  Start with individual therapy if you want one-on-one support
-                  for anxiety, grief, trauma, stress, self-understanding, or a
-                  life transition.
-                </p>
-              </div>
-              <div className={styles['kbc-fit-check-card']}>
-                <span aria-hidden="true">✓</span>
-                <p>
-                  Consider couples therapy when recurring conflict,
-                  communication patterns, trust, or disconnection are affecting
-                  the relationship.
-                </p>
-              </div>
-              <div className={styles['kbc-fit-check-card']}>
-                <span aria-hidden="true">✓</span>
-                <p>
-                  Family therapy may fit when several family members need a
-                  calmer way to talk through conflict, transition, parenting
-                  stress, or boundaries.
-                </p>
-              </div>
-              <div className={styles['kbc-fit-check-card']}>
-                <span aria-hidden="true">✓</span>
-                <p>
-                  Coparenting therapy can help parents focus on practical
-                  communication, expectations, and child-centered coordination.
-                </p>
-              </div>
-            </div>
+            <CardGrid cards={STARTING_POINTS} />
             <div className={styles['kbc-section-link-row']}>
               <button
                 type="button"
@@ -350,9 +363,7 @@ export default function ServicesPage() {
         <section className={styles['kbc-page-section-wrap']}>
           <div className={styles['kbc-page-inner']}>
             <SectionEyebrow>Questions</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>
-              Services FAQ.
-            </h2>
+            <h2 className={styles['kbc-page-h2']}>Therapy services FAQ.</h2>
             <div className={styles['kbc-faq-list']}>
               {servicesFaq.map((faq) => (
                 <details key={faq.question} className={styles['kbc-faq-item']}>
@@ -363,30 +374,21 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
-        <div className={styles['kbc-page-cta-section']}>
-          <SectionEyebrow>Get Started</SectionEyebrow>
-          <h2 className={styles['kbc-h2']}>Ready to take the first step?</h2>
-          <p className={styles['kbc-body']}>
-            You do not need to have everything figured out. Reach out and Kelly
-            will follow up about fit, availability, and next steps.
-          </p>
-          <div className={styles['kbc-page-cta-actions']}>
-            <button
-              type="button"
-              className={styles['kbc-pill']}
-              onClick={() => setIsConsultationOpen(true)}
-            >
-              Schedule a Consultation
-            </button>
-            <a
-              href="/contact"
-              className={styles['kbc-link-quiet']}
-              style={{ color: 'rgba(245,240,232,0.78)' }}
-            >
-              Contact Kelly
-            </a>
-          </div>
-        </div>
+        <CtaBand
+          title="Ready to take the first step?"
+          body="You do not need to have everything figured out. Reach out and Kelly will follow up about fit, availability, and next steps."
+        >
+          <button
+            type="button"
+            className={styles['kbc-pill']}
+            onClick={() => setIsConsultationOpen(true)}
+          >
+            Schedule a Consultation
+          </button>
+          <a href="/contact" className={styles['kbc-link-quiet']}>
+            Contact Kelly
+          </a>
+        </CtaBand>
       </main>
       <Footer />
       <ConsultationModal

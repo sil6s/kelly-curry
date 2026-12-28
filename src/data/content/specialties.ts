@@ -12,7 +12,7 @@ export const specialties: ContentPage[] = [
     kind: 'specialty',
     name: 'Anxiety Therapy',
     h1: 'Anxiety therapy in Fort Thomas, KY',
-    seoTitle: 'Anxiety Therapist in Fort Thomas KY | Kelly Baker Curry, LCSW',
+    seoTitle: 'Anxiety Therapist in Fort Thomas KY | Kelly Baker Curry',
     metaDescription:
       'Anxiety therapy in Fort Thomas, KY and online in Kentucky and Ohio. Practical support for worry, overthinking, panic, and social anxiety with an LCSW.',
     summary:
@@ -41,7 +41,7 @@ export const specialties: ContentPage[] = [
         heading: 'How Kelly works with anxiety',
         paragraphs: [
           'Avoidance brings quick relief, and it also teaches your mind that the feared thing really was dangerous. Much of anxiety work is noticing that loop and loosening it at a pace you can tolerate.',
-          'Kelly draws from Cognitive Behavioral Therapy (CBT) and Acceptance and Commitment Therapy (ACT). In practice, that may mean:',
+          'Kelly draws from [Cognitive Behavioral Therapy (CBT)](/approach/cognitive-behavioral-therapy) and [Acceptance and Commitment Therapy (ACT)](/approach/acceptance-and-commitment-therapy). In practice, that may mean:',
         ],
         bullets: [
           'Mapping what triggers anxiety and what you do next',
@@ -54,7 +54,7 @@ export const specialties: ContentPage[] = [
       {
         heading: 'What the first few sessions are like',
         paragraphs: [
-          'You begin with what is happening now and how it affects your days. Together you choose what to focus on first. Kelly is warm and also direct, so you can expect honest reflection rather than only a listening ear.',
+          'You begin with [what is happening now](/resources/first-therapy-session) and how it affects your days. Together you choose what to focus on first. Kelly is warm and also direct, so you can expect honest reflection rather than only a listening ear.',
         ],
       },
     ],
@@ -84,7 +84,7 @@ export const specialties: ContentPage[] = [
       '/services/individual-therapy',
       '/approach/cognitive-behavioral-therapy',
       '/specialties/stress-and-burnout',
-      '/resources/first-therapy-session',
+      '/resources/panic-attack-or-anxiety',
     ],
     sources: [
       {
@@ -101,7 +101,7 @@ export const specialties: ContentPage[] = [
     kind: 'specialty',
     name: 'Depression Therapy',
     h1: 'Depression therapy in Fort Thomas, KY',
-    seoTitle: 'Depression Therapy in Fort Thomas KY | Kelly Baker Curry, LCSW',
+    seoTitle: 'Depression Therapy in Fort Thomas KY | Kelly Baker Curry',
     metaDescription:
       'Depression therapy in Fort Thomas, KY and online in Kentucky and Ohio. Steady, practical support for low mood, numbness, and loss of motivation.',
     summary:
@@ -122,7 +122,7 @@ export const specialties: ContentPage[] = [
       {
         heading: 'More than a bad week',
         paragraphs: [
-          'Sadness usually moves. Depression tends to stay. The National Institute of Mental Health describes it as symptoms present most of the day, nearly every day, for at least two weeks. If that sounds familiar, it is a good reason to talk with a professional.',
+          'Sadness usually moves. Depression tends to stay. [The National Institute of Mental Health describes it](https://www.nimh.nih.gov/health/topics/depression) as symptoms present most of the day, nearly every day, for at least two weeks. If that sounds familiar, it is a good reason to talk with a professional.',
           'Depression also argues against getting help. It says nothing will work, or that others need it more. You do not have to feel hopeful to start.',
         ],
       },
@@ -133,8 +133,8 @@ export const specialties: ContentPage[] = [
         ],
         bullets: [
           'Finding small actions that reconnect you with what matters',
-          'Noticing and questioning self-critical thinking',
-          'Making sense of losses, relationships, or stress underneath the mood',
+          'Noticing and [questioning self-critical thinking](/approach/cognitive-behavioral-therapy)',
+          'Making sense of [losses](/specialties/grief-counseling), relationships, or stress underneath the mood',
           'Working through isolation and strained communication',
         ],
       },
@@ -208,7 +208,7 @@ export const specialties: ContentPage[] = [
         heading: 'There is no correct way to do this',
         paragraphs: [
           'Grief can arrive as sadness, anger, relief, guilt, numbness, or all of them in one afternoon. It does not move through tidy stages, and it often returns around anniversaries, holidays, and ordinary songs in the grocery store.',
-          'Needing support does not mean you are grieving badly. Sometimes the people around you are grieving too, or they have gone back to normal, and you need somewhere the loss can still be spoken about.',
+          'Needing support does not mean you are grieving badly. Sometimes [the people around you are grieving too](/services/family-therapy), or they have gone back to normal, and you need somewhere the loss can still be spoken about.',
         ],
       },
       {
@@ -227,7 +227,7 @@ export const specialties: ContentPage[] = [
       {
         heading: 'When grief stays stuck',
         paragraphs: [
-          'For some people, intense grief continues to interfere with daily life long after a death. Clinicians call this prolonged grief disorder, and for adults it is considered only after at least a year. If your grief feels unchanged or unlivable, it is worth talking to a professional at any point. You do not need to wait.',
+          'For some people, intense grief continues to interfere with daily life long after a death. Clinicians call this [prolonged grief disorder](https://www.psychiatry.org/patients-families/prolonged-grief-disorder), and for adults it is considered only after at least a year. If your grief feels unchanged or unlivable, it is worth talking to a professional at any point. You do not need to wait.',
         ],
       },
     ],
@@ -252,7 +252,7 @@ export const specialties: ContentPage[] = [
       '/services/individual-therapy',
       '/services/family-therapy',
       '/specialties/life-transitions',
-      '/resources/supporting-someone-who-is-grieving',
+      '/resources/grief-during-the-holidays',
     ],
     sources: [
       {
@@ -294,7 +294,7 @@ export const specialties: ContentPage[] = [
         heading: 'Safety and pace come first',
         paragraphs: [
           'You decide what to share and when. Early sessions often focus on getting to know each other, noticing what overwhelms you, and building ways to steady yourself. Details can wait, and some people find they do not need to go through every one.',
-          'Before private practice, Kelly worked in Mental Health Court, a setting that called for close attention to trauma, accountability, and crisis. That experience shapes the grounded way she works today.',
+          'Before private practice, [Kelly worked in Mental Health Court](/about), a setting that called for close attention to trauma, accountability, and crisis. That experience shapes the grounded way she works today.',
         ],
       },
       {
@@ -312,7 +312,7 @@ export const specialties: ContentPage[] = [
       {
         heading: 'If you want a specific trauma protocol',
         paragraphs: [
-          'Some people look for a structured treatment such as EMDR or prolonged exposure. If that is what you want, say so when you reach out. Kelly can talk honestly about whether her approach is a fit or whether another provider would serve you better.',
+          'Some people look for a structured treatment such as [EMDR or prolonged exposure](https://www.ptsd.va.gov/understand_tx/tx_basics.asp). If that is what you want, say so when you reach out. Kelly can talk honestly about whether her approach is a fit or whether another provider would serve you better.',
         ],
       },
     ],
@@ -388,7 +388,7 @@ export const specialties: ContentPage[] = [
         paragraphs: ['Sessions are practical and reflective. You might:'],
         bullets: [
           'Separate urgent decisions from ones that can wait',
-          'Clarify the values you want to guide the next chapter',
+          '[Clarify the values](/approach/acceptance-and-commitment-therapy) you want to guide the next chapter',
           'Set boundaries with people who have strong opinions',
           'Rebuild routines that support sleep, health, and connection',
           'Grieve what the change has cost',
@@ -397,7 +397,7 @@ export const specialties: ContentPage[] = [
       {
         heading: 'When the transition involves your family',
         paragraphs: [
-          'If you are separating and raising children together, coparenting therapy can help the two of you communicate with less conflict. If the whole household is adjusting, family therapy may fit better.',
+          'If you are separating and raising children together, [coparenting therapy](/services/coparenting-therapy) can help the two of you communicate with less conflict. If the whole household is adjusting, [family therapy](/services/family-therapy) may fit better.',
         ],
       },
     ],
@@ -461,7 +461,7 @@ export const specialties: ContentPage[] = [
         heading: 'Stress and burnout are not quite the same',
         paragraphs: [
           'Stress often feels like too much: too many demands and not enough time. Burnout feels more like not enough: no energy, no motivation, no sense that your effort matters.',
-          'The World Health Organization describes burnout as an occupational phenomenon that results from chronic workplace stress, not as a medical condition. Many people use the word for caregiving and parenting too, where the exhaustion is just as real. Burnout and depression can also overlap, which is one reason to talk it through with someone trained to notice the difference.',
+          '[The World Health Organization describes burnout](https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases) as an occupational phenomenon that results from chronic workplace stress, not as a medical condition. Many people use the word for caregiving and parenting too, where the exhaustion is just as real. Burnout and [depression](/specialties/depression-therapy) can also overlap, which is one reason to talk it through with someone trained to notice the difference.',
         ],
       },
       {
@@ -472,7 +472,7 @@ export const specialties: ContentPage[] = [
         bullets: [
           'Identifying what is draining you and what is within your control',
           'Practicing boundaries and the guilt that comes with them',
-          'Examining perfectionism and people-pleasing',
+          'Examining [perfectionism and people-pleasing](/specialties/self-esteem-therapy)',
           'Making decisions based on values rather than urgency',
           'Rebuilding recovery time that actually helps',
         ],
@@ -499,7 +499,7 @@ export const specialties: ContentPage[] = [
       '/services/individual-therapy',
       '/specialties/anxiety-therapy',
       '/approach/acceptance-and-commitment-therapy',
-      '/online-therapy',
+      '/resources/how-often-should-you-go-to-therapy',
     ],
     sources: [
       {
@@ -546,15 +546,15 @@ export const specialties: ContentPage[] = [
         ],
       },
       {
-        heading: 'How Kelly approaches it',
+        heading: 'How self-esteem therapy with Kelly works',
         paragraphs: [
           'The work combines looking back with trying things out in the present.',
         ],
         bullets: [
           'Tracing where core beliefs about yourself began',
-          'Catching self-critical thoughts and weighing the evidence',
+          '[Catching self-critical thoughts](/approach/cognitive-behavioral-therapy) and weighing the evidence',
           'Practicing saying no, disagreeing, and asking for what you need',
-          'Clarifying values so choices feel like your own',
+          '[Clarifying values](/approach/acceptance-and-commitment-therapy) so choices feel like your own',
           'Noticing how you show up in relationships, including with Kelly',
         ],
       },
@@ -619,18 +619,18 @@ export const specialties: ContentPage[] = [
         heading: 'You do not need a problem to come in',
         paragraphs: [
           'Couples often picture therapy as a last resort. Premarital work is different. You are learning how you each handle stress and disagreement, so that you recognize the pattern the first time it gets difficult.',
-          'It is also useful for couples who live together, are remarrying, or are blending families.',
+          'It is also useful for couples who live together, are remarrying, or are [blending families](/specialties/blended-families).',
         ],
       },
       {
-        heading: 'What sessions look like',
+        heading: 'What premarital counseling sessions look like',
         paragraphs: [
           'You both attend. Kelly asks about your history, strengths, and any recurring disagreements, then helps you slow down the conversations you usually rush or avoid.',
         ],
         bullets: [
           'Name what you each learned about marriage growing up',
           'Practice raising a concern without starting a fight',
-          'Find out how you reconnect after conflict',
+          'Find out [how you reconnect after conflict](/approach/emotionally-focused-therapy)',
           'Turn assumptions into spoken agreements',
         ],
       },
@@ -676,6 +676,198 @@ export const specialties: ContentPage[] = [
       },
     ],
     service: 'couples',
+    updated: UPDATED,
+  },
+
+  {
+    path: '/specialties/rebuilding-trust',
+    kind: 'specialty',
+    name: 'Rebuilding Trust',
+    h1: 'Couples therapy after infidelity or broken trust',
+    seoTitle: 'Couples Therapy After Infidelity | Fort Thomas KY LCSW',
+    metaDescription:
+      'Couples therapy after infidelity or broken trust in Fort Thomas, KY. A structured place to talk about what happened and decide what comes next.',
+    summary:
+      'A structured place to talk after an affair, secrecy, or a broken promise.',
+    lead: 'Couples therapy after infidelity gives you both a structured place to talk about what happened, what it meant, and whether you want to rebuild. Kelly works with couples in Fort Thomas, and you do not have to decide the future of the relationship before you come in.',
+    checklist: {
+      title: 'You may be here because',
+      items: [
+        'An affair, online or in person, has come to light',
+        'Money, messages, or a habit was kept secret',
+        'The same questions come up every night with no relief',
+        'One of you wants to move on and the other cannot yet',
+        'You are living side by side and avoiding the subject',
+        'You do not know whether to stay or go',
+      ],
+    },
+    sections: [
+      {
+        heading: 'The first weeks are about steadiness',
+        paragraphs: [
+          'Finding out can bring shock, anger, trouble sleeping, and a need to go over every detail. The partner who broke trust may feel shame and want the conversation to end. Both reactions are common, and together they tend to set off a cycle of questions and retreat.',
+          'Early sessions focus on slowing that cycle. You agree on how to talk about it at home, when to take a break, and what each of you needs to get through the week.',
+        ],
+      },
+      {
+        heading: 'What rebuilding trust can involve',
+        paragraphs: [
+          'Kelly draws from [Emotionally Focused Therapy (EFT)](/approach/emotionally-focused-therapy), which looks at what each partner is feeling underneath the fight. The work may include:',
+        ],
+        bullets: [
+          'Honest answers, at a pace that informs without doing more harm',
+          'Taking responsibility without collapsing into shame',
+          'Making room for hurt that returns after a good week',
+          'Clear agreements about contact, phones, money, or time',
+          'Understanding what was happening in the relationship, without using it as an excuse',
+        ],
+      },
+      {
+        heading: 'If you are not sure you want to stay',
+        paragraphs: [
+          'Therapy does not have to mean reconciling. Some couples rebuild, and some decide to separate with more care than they could have managed alone. Kelly does not push either outcome.',
+          'If you need space to think on your own, [individual therapy may be a better place to start](/resources/individual-or-couples-therapy). If you separate and share children, [coparenting therapy](/services/coparenting-therapy) can help with what comes next.',
+        ],
+      },
+      {
+        heading: 'When couples sessions are not the right place',
+        paragraphs: [
+          'If there is violence, threats, or control in the relationship, joint sessions can make things less safe. Seek individual support first. The [National Domestic Violence Hotline](https://www.thehotline.org/) is available at any hour at 1-800-799-7233.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Can a relationship recover after infidelity?',
+        answer:
+          'Some do. It depends on many things, including whether both people want to repair it and whether the affair has ended. Therapy cannot promise an outcome, but it can help you have the conversations that a decision depends on.',
+      },
+      {
+        question: 'Will the therapist take sides?',
+        answer:
+          'No. Kelly can be clear that trust was broken and still make room for both people to speak and be understood.',
+      },
+      {
+        question: 'How long does it take to rebuild trust?',
+        answer:
+          'There is no set timeline. Trust tends to return through many small, consistent actions, and setbacks are common along the way.',
+      },
+      {
+        question: 'Does insurance cover couples therapy after an affair?',
+        answer:
+          'Couples therapy at this practice is self-pay at $175 for a 50-minute session. Kelly can provide a superbill if you want to ask your insurer about out-of-network benefits.',
+      },
+    ],
+    related: [
+      '/services/couples-therapy',
+      '/approach/emotionally-focused-therapy',
+      '/resources/individual-or-couples-therapy',
+      '/resources/ask-your-partner-to-try-couples-therapy',
+    ],
+    sources: [
+      {
+        label:
+          'American Association for Marriage and Family Therapy: Infidelity',
+        href: 'https://aamft.org/consumer_updates/infidelity.aspx',
+      },
+      {
+        label: 'National Domestic Violence Hotline',
+        href: 'https://www.thehotline.org/',
+      },
+    ],
+    service: 'couples',
+    updated: UPDATED,
+  },
+  {
+    path: '/specialties/blended-families',
+    kind: 'specialty',
+    name: 'Blended Families',
+    h1: 'Blended family therapy in Fort Thomas, KY',
+    seoTitle: 'Blended Family Therapy in Fort Thomas KY | Kelly Baker Curry',
+    metaDescription:
+      'Blended family and stepfamily therapy in Fort Thomas, KY. Support with stepparent roles, house rules, loyalty conflicts, and coparenting.',
+    summary:
+      'Help with stepparent roles, house rules, and loyalties that pull in different directions.',
+    lead: 'Blended family therapy helps a new household find its footing: who does what, whose rules apply, and how children can care about everyone without choosing. Kelly works with couples, parents, and families in Fort Thomas.',
+    checklist: {
+      title: 'Blending a family can bring',
+      items: [
+        'Disagreements about rules and discipline',
+        'A stepparent who feels like a guest in their own home',
+        'Children who feel disloyal for getting along',
+        'Different expectations in each household',
+        'Tension with a former partner',
+        'Little time left for the couple',
+      ],
+    },
+    sections: [
+      {
+        heading: 'It usually takes longer than people expect',
+        paragraphs: [
+          'You may have dated for years, and living together is still new for everyone. The American Psychological Association notes that [a new stepfamily may need two to four years to adjust](https://www.apa.org/topics/families/stepfamily), even when things go well. Feeling unsettled after six months does not mean you made a mistake.',
+          'Children are often [grieving something](/specialties/grief-counseling) at the same time: the family they had, a move, or time alone with a parent.',
+        ],
+      },
+      {
+        heading: 'What you might work on',
+        paragraphs: [
+          'Sessions may include the couple, a parent and child, or the whole household. You might:',
+        ],
+        bullets: [
+          'Agree on which rules matter and who enforces them',
+          'Let a stepparent build a relationship before taking on discipline',
+          'Protect one-on-one time between parents and their children',
+          'Talk about loyalty in a way children can understand',
+          'Keep the couple relationship from running on leftovers',
+        ],
+      },
+      {
+        heading: 'Blended families and the other household',
+        paragraphs: [
+          'Much of the stress in a blended family begins outside it, in handoffs, schedules, and messages. [Coparenting therapy](/services/coparenting-therapy) focuses on that relationship, and these [coparenting communication tips](/resources/coparenting-communication-tips) are a place to start today.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Who should come to blended family therapy?',
+        answer:
+          'It depends on the concern. Many families begin with the couple or the parents, then bring in children when it would help. Kelly will talk through who should attend first.',
+      },
+      {
+        question: 'Should a stepparent discipline the children?',
+        answer:
+          'Early on, it often works better for the parent to handle discipline while the stepparent builds trust. Over time that can change, as long as both adults agree on it.',
+      },
+      {
+        question: 'Can we come in before we move in together?',
+        answer:
+          'Yes. Talking through roles, rules, and routines ahead of time can prevent arguments later. Premarital counseling can cover this too.',
+      },
+      {
+        question: 'How much does blended family therapy cost?',
+        answer:
+          'Family therapy is $200 and couples therapy is $175 for a 50-minute session. Both are self-pay, and Kelly can provide a superbill.',
+      },
+    ],
+    related: [
+      '/services/family-therapy',
+      '/services/coparenting-therapy',
+      '/specialties/premarital-counseling',
+      '/resources/talking-to-children-about-separation',
+    ],
+    sources: [
+      {
+        label: 'American Psychological Association: Making stepfamilies work',
+        href: 'https://www.apa.org/topics/families/stepfamily',
+      },
+      {
+        label:
+          'American Academy of Child and Adolescent Psychiatry: Stepfamily Problems',
+        href: 'https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Stepfamily-Problems-027.aspx',
+      },
+    ],
+    service: 'family',
     updated: UPDATED,
   },
 ];

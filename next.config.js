@@ -5,6 +5,12 @@ const nextConfig = {
   // left out: redirect sources ignore case, so it would loop on /contact.)
   async redirects() {
     return [
+      { source: '/blog', destination: '/resources', permanent: true },
+      {
+        source: '/insurance',
+        destination: '/fees-insurance',
+        permanent: true,
+      },
       { source: '/Home', destination: '/', permanent: true },
       { source: '/AboutPage', destination: '/about', permanent: true },
       { source: '/ApproachPage', destination: '/approach', permanent: true },

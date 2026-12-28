@@ -1,17 +1,29 @@
 import { serviceDetails } from '../serviceDetails';
 import { approaches } from './approaches';
-import { articles } from './articles';
+import { articles as earlierArticles } from './articles';
+import { posts } from './posts';
+import { insurancePages } from './insurance';
 import { areas, onlineTherapy } from './local';
 import { specialties } from './specialties';
 import type { ContentPage } from './types';
 
-export { approaches, areas, articles, onlineTherapy, specialties };
+const articles = [...posts, ...earlierArticles];
+
+export {
+  approaches,
+  areas,
+  articles,
+  insurancePages,
+  onlineTherapy,
+  specialties,
+};
 
 export const contentPages: ContentPage[] = [
   ...specialties,
   ...approaches,
   ...areas,
   onlineTherapy,
+  ...insurancePages,
   ...articles,
 ];
 
@@ -19,7 +31,12 @@ export function getContentPage(path: string) {
   return contentPages.find((page) => page.path === path);
 }
 
-export type LinkCard = { href: string; title: string; body: string };
+export type LinkCard = {
+  href: string;
+  title: string;
+  body: string;
+  link?: string;
+};
 
 const CORE_LINKS: LinkCard[] = [
   {

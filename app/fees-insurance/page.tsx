@@ -3,7 +3,7 @@ import { pageMetadata } from '@/src/data/metadata';
 
 export const metadata = pageMetadata({
   path: '/fees-insurance',
-  title: 'Therapy Fees & Insurance in Fort Thomas KY | Kelly Baker Curry',
+  title: 'Therapy Fees & Accepted Insurance in Fort Thomas KY',
   description:
     'Session fees, accepted insurance, and payment details for individual, couples, family, and co-parenting therapy with Kelly Baker Curry, LCSW.',
 });

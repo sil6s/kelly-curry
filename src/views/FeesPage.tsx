@@ -1,7 +1,10 @@
+import { PageCta } from '../components/ContentPageView';
 import Fees from '../components/Fees';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import JsonLd from '../components/JsonLd';
+import PageHero from '../components/PageHero';
+import RelationshipCoverage from '../components/RelationshipCoverage';
 import { breadcrumbSchema, faqSchema, feesFaq, SITE_URL } from '../data/seo';
 import styles from '../styles/Website.module.css';
 
@@ -19,20 +22,19 @@ export default function FeesPage() {
             ]),
           ]}
         />
-        <section className={styles['kbc-page-hero']}>
-          <div className={styles['kbc-page-inner']}>
-            <div className={styles['kbc-eyebrow']}>Fees &amp; Insurance</div>
-            <h1 className={styles['kbc-h1']} style={{ maxWidth: '18ch' }}>
-              Therapy fees and insurance
-            </h1>
-            <p className={styles['kbc-body']}>
-              Review session fees, accepted insurance plans, and payment details
-              before reaching out or starting an appointment request.
-            </p>
-          </div>
-        </section>
+        <PageHero path="/fees-insurance">
+          <div className={styles['kbc-eyebrow']}>Fees &amp; Insurance</div>
+          <h1 className={styles['kbc-h1']} style={{ maxWidth: '18ch' }}>
+            Therapy fees and insurance
+          </h1>
+          <p className={styles['kbc-body']}>
+            Review session fees, accepted insurance plans, and payment details
+            before reaching out or starting an appointment request.
+          </p>
+        </PageHero>
         <Fees />
-        <section className={styles['kbc-page-section-wrap-linen']}>
+        <RelationshipCoverage />
+        <section className={styles['kbc-page-section-wrap']}>
           <div className={styles['kbc-page-inner']}>
             <h2 className={styles['kbc-page-h2']}>Questions about cost</h2>
             <div className={styles['kbc-faq-list']}>
@@ -56,6 +58,7 @@ export default function FeesPage() {
             </div>
           </div>
         </section>
+        <PageCta />
       </main>
       <Footer />
     </>

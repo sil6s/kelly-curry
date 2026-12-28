@@ -2,14 +2,15 @@
 
 import Image, { type StaticImageData } from 'next/image';
 import { useState } from 'react';
-import healingHero from '../assets/images/healing-hero.jpg';
+import personInField from '../assets/images/person-in-field.jpg';
 import coupleHealing from '../assets/images/couple-healing.jpg';
-import therapyStock from '../assets/images/therapy-stock.jpg';
+import familySunset from '../assets/images/family-sunset.jpg';
 import healingHands from '../assets/images/healing-hands.jpg';
 import ConsultationModal from './ConsultationModal';
 import Footer from './Footer';
 import Header from './Header';
 import InsuranceLogos from './InsuranceLogos';
+import { RELATIONSHIP_COVERAGE_HREF } from './RelationshipCoverage';
 import { SectionEyebrow } from './Atoms';
 import {
   getServiceDetail,
@@ -18,14 +19,21 @@ import {
   type ServiceSlug,
 } from '../data/serviceDetails';
 import type { LinkCard } from '../data/content';
+import CardGrid from './CardGrid';
+import CtaBand from './CtaBand';
+import { GrowthArt } from './Illustrations';
+import MeetStrip from './MeetStrip';
+import SoftIcon from './SoftIcon';
 import styles from '../styles/Website.module.css';
 
 const IMAGE_BY_SLUG: Record<ServiceSlug, StaticImageData> = {
-  'individual-therapy': healingHero,
+  'individual-therapy': personInField,
   'couples-therapy': coupleHealing,
-  'family-therapy': therapyStock,
+  'family-therapy': familySunset,
   'coparenting-therapy': healingHands,
 };
+
+const GROWTH = [0, 1, 2, 3] as const;
 
 function schemaFor(service: ServiceDetail) {
   const url = `https://kbc-therapy.com/services/${service.slug}`;
@@ -112,7 +120,9 @@ export default function ServiceDetailPage({
   return (
     <>
       <Header onRequestConsultation={() => setIsConsultationOpen(true)} />
-      <main className={`${styles['kbc-page']} ${styles['kbc-subservice-page']}`}>
+      <main
+        className={`${styles['kbc-page']} ${styles['kbc-subservice-page']}`}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -131,7 +141,15 @@ export default function ServiceDetailPage({
                   <span>{service.rate}</span>
                   <small>{service.rateNote}</small>
                 </div>
-                <p>{service.paymentNote}</p>
+                <p>
+                  {service.paymentNote}
+                  {service.slug !== 'individual-therapy' ? (
+                    <>
+                      {' '}
+                      <a href={RELATIONSHIP_COVERAGE_HREF}>See why</a>.
+                    </>
+                  ) : null}
+                </p>
               </div>
               <div className={styles['kbc-hero-actions']}>
                 <button
@@ -151,6 +169,12 @@ export default function ServiceDetailPage({
                 src={IMAGE_BY_SLUG[service.slug]}
                 alt={service.imageAlt}
                 className={styles['kbc-subservice-image']}
+                style={{
+                  objectPosition:
+                    service.slug === 'family-therapy'
+                      ? '72% center'
+                      : undefined,
+                }}
                 placeholder="blur"
                 sizes="(max-width: 880px) 100vw, 44vw"
                 priority
@@ -195,16 +219,22 @@ export default function ServiceDetailPage({
                   {service.title} in Fort Thomas, Kentucky.
                 </h2>
                 <p className={styles['kbc-body']} style={{ marginTop: '20px' }}>
-                  Kelly Baker Curry, MSW, MEd, LCSW provides {service.title.toLowerCase()}{' '}
-                  through a Northern Kentucky therapy practice based in Fort
-                  Thomas. Services may be available in person at the Fort Thomas
-                  office and virtually for clients in Kentucky and Ohio,
-                  depending on fit, availability, service type, and clinical
-                  appropriateness.
+                  Kelly Baker Curry, MSW, MEd, LCSW provides{' '}
+                  {service.title.toLowerCase()} through a Northern Kentucky
+                  therapy practice based in Fort Thomas. You can meet in person,
+                  online from Kentucky or Ohio, or{' '}
+                  <a
+                    href="/resources/in-person-or-online-therapy"
+                    className={styles['kbc-text-link']}
+                  >
+                    a mix of both
+                  </a>
+                  , depending on fit and open times.
                 </p>
               </div>
               <div className={styles['kbc-subservice-local-cards']}>
                 <div className={styles['kbc-subservice-local-card']}>
+                  <SoftIcon name="home" />
                   <h3>Fort Thomas office</h3>
                   <p>
                     In-person appointments are held at a calm private practice
@@ -213,14 +243,16 @@ export default function ServiceDetailPage({
                   </p>
                 </div>
                 <div className={styles['kbc-subservice-local-card']}>
+                  <SoftIcon name="pin" />
                   <h3>Kentucky and Ohio</h3>
                   <p>
-                    Kelly is licensed in Kentucky and Ohio. Virtual therapy may
-                    be an option when location, service type, and scheduling
-                    align.
+                    Kelly is licensed in both states. Online sessions are held
+                    on Fridays, for clients who are in Kentucky or Ohio at the
+                    time.
                   </p>
                 </div>
                 <div className={styles['kbc-subservice-local-card']}>
+                  <SoftIcon name="chat" />
                   <h3>Next step</h3>
                   <p>
                     The appointment request form helps the office understand
@@ -251,13 +283,14 @@ export default function ServiceDetailPage({
           <div className={styles['kbc-page-inner']}>
             <SectionEyebrow>Support</SectionEyebrow>
             <h2 className={styles['kbc-page-h2']}>{service.supportTitle}</h2>
-            <div className={styles['kbc-support-card-grid']}>
+            <ul className={styles['kbc-leaf-grid']}>
               {service.supportItems.map((item) => (
-                <div className={styles['kbc-support-card']} key={item}>
-                  <h3>{item}</h3>
-                </div>
+                <li key={item}>
+                  <SoftIcon name="leaf" />
+                  {item}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
@@ -291,6 +324,7 @@ export default function ServiceDetailPage({
             </h2>
             <div className={styles['kbc-subservice-seo-grid']}>
               <div>
+                <SoftIcon name="compass" />
                 <h3>Clearer direction</h3>
                 <p>
                   Therapy does not require having the right words before you
@@ -300,6 +334,7 @@ export default function ServiceDetailPage({
                 </p>
               </div>
               <div>
+                <SoftIcon name="people" />
                 <h3>Patterns and context</h3>
                 <p>
                   Kelly pays attention to relationships, history, stress,
@@ -309,6 +344,7 @@ export default function ServiceDetailPage({
                 </p>
               </div>
               <div>
+                <SoftIcon name="leaf" />
                 <h3>Low-pressure next steps</h3>
                 <p>
                   If you are looking for a therapist in Fort Thomas KY or
@@ -417,6 +453,8 @@ export default function ServiceDetailPage({
           </div>
         </section>
 
+        <MeetStrip />
+
         <section className={styles['kbc-page-section-wrap-linen']}>
           <div className={styles['kbc-page-inner']}>
             <SectionEyebrow>What to Expect</SectionEyebrow>
@@ -426,6 +464,10 @@ export default function ServiceDetailPage({
             <div className={styles['kbc-begin-journey']}>
               {service.expectSteps.map((step, index) => (
                 <div className={styles['kbc-begin-step']} key={step}>
+                  <GrowthArt
+                    stage={GROWTH[index % 4]}
+                    className={styles['kbc-process-art']}
+                  />
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <h3>{step}</h3>
                 </div>
@@ -525,30 +567,16 @@ export default function ServiceDetailPage({
             <h2 className={styles['kbc-page-h2']}>
               Explore related therapy services
             </h2>
-            <div className={styles['kbc-support-card-grid']}>
-              {focusCards.map((card) => (
-                <a
-                  key={card.href}
-                  href={card.href}
-                  className={styles['kbc-support-card']}
-                >
-                  <h3>{card.title}</h3>
-                  <p>{card.body}</p>
-                  <span>Learn more</span>
-                </a>
-              ))}
-              {relatedServices.map((related) => (
-                <a
-                  key={related.slug}
-                  href={`/services/${related.slug}`}
-                  className={styles['kbc-support-card']}
-                >
-                  <h3>{related.title}</h3>
-                  <p>{related.heroCopy}</p>
-                  <span>Learn more</span>
-                </a>
-              ))}
-            </div>
+            <CardGrid
+              cards={[
+                ...focusCards,
+                ...relatedServices.map((related) => ({
+                  href: `/services/${related.slug}`,
+                  title: related.title,
+                  body: related.heroCopy,
+                })),
+              ]}
+            />
           </div>
         </section>
 
@@ -561,30 +589,21 @@ export default function ServiceDetailPage({
           </div>
         </section>
 
-        <div className={styles['kbc-page-cta-section']}>
-          <SectionEyebrow>Ready to take the next step?</SectionEyebrow>
-          <h2 className={styles['kbc-h2']}>Ready to take the next step?</h2>
-          <p className={styles['kbc-body']}>
-            Complete the secure appointment request form and the office will
-            follow up about availability, service fit, and next steps.
-          </p>
-          <div className={styles['kbc-page-cta-actions']}>
-            <button
-              type="button"
-              className={styles['kbc-pill']}
-              onClick={() => setIsConsultationOpen(true)}
-            >
-              Request an Appointment
-            </button>
-            <a
-              href="/contact"
-              className={styles['kbc-link-quiet']}
-              style={{ color: 'rgba(245,240,232,0.78)' }}
-            >
-              Ask a General Question
-            </a>
-          </div>
-        </div>
+        <CtaBand
+          title="Ready to take the next step?"
+          body="Complete the secure appointment request form and the office will follow up about availability, service fit, and next steps."
+        >
+          <button
+            type="button"
+            className={styles['kbc-pill']}
+            onClick={() => setIsConsultationOpen(true)}
+          >
+            Request an Appointment
+          </button>
+          <a href="/contact" className={styles['kbc-link-quiet']}>
+            Ask a General Question
+          </a>
+        </CtaBand>
       </main>
       <Footer />
       <ConsultationModal

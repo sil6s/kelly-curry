@@ -7,12 +7,12 @@ export const homeFaq = [
   {
     question: 'What types of therapy does Kelly Baker Curry offer?',
     answer:
-      'Kelly offers individual therapy, couples therapy, family therapy, and coparenting therapy for clients navigating anxiety, grief, trauma, relationship stress, life transitions, and communication challenges.',
+      'Kelly is a therapist in Fort Thomas, Kentucky. She offers individual therapy, couples therapy, family therapy, and coparenting therapy for clients navigating anxiety, grief, trauma, relationship stress, life transitions, and communication challenges.',
   },
   {
     question: 'Does Kelly work with clients in Kentucky and Ohio?',
     answer:
-      'Yes. Kelly is licensed in Kentucky and Ohio and offers therapy options based on location, fit, availability, and service type.',
+      'Yes. Kelly is licensed in Kentucky and Ohio. You can meet in person in Fort Thomas, online from either state, or do a mix of both.',
   },
   {
     question: 'How do I know which therapy service is right for me?',
@@ -58,12 +58,12 @@ export const feesFaq = [
   {
     question: 'Is couples or family therapy covered by insurance?',
     answer:
-      'No. Couples, family, and coparenting therapy are self-pay services at this practice and are not billed through insurance.',
+      'No. Couples, family, and coparenting therapy are self-pay at this practice. Insurance generally covers treatment of a diagnosed condition in one person, while this work focuses on the relationship itself.',
   },
   {
     question: 'Can I use out-of-network benefits?',
     answer:
-      'Kelly can provide a superbill for you to submit to your insurer. Your plan decides whether it reimburses you and how much.',
+      'Kelly can provide a superbill for any service, including couples and family therapy, for you to submit to your insurer. Your plan decides whether it reimburses you and how much. Couples and family sessions are often not reimbursed, so check with your insurer first.',
   },
 ];
 
@@ -76,12 +76,12 @@ export const contactFaq = [
   {
     question: 'Where is Kelly’s office located?',
     answer:
-      'Kelly’s office is located at Watch Point in Fort Thomas, Kentucky, with in-person therapy options available by appointment.',
+      'Kelly sees clients at her home office at Watch Point in Fort Thomas, Kentucky. It is a house at the top of a long driveway, and in-person sessions are by appointment.',
   },
   {
-    question: 'Are virtual sessions available?',
+    question: 'Can I meet online, or mix online and in-person sessions?',
     answer:
-      'Virtual therapy options may be available for clients in Kentucky and Ohio based on service type, fit, and availability.',
+      'Yes, to both. In-person sessions are Monday to Thursday in Fort Thomas, and online sessions are on Fridays for clients in Kentucky or Ohio. You can combine them when times are open and it suits the work.',
   },
 ];
 
@@ -100,9 +100,7 @@ export function faqSchema(faq: Array<{ question: string; answer: string }>) {
   };
 }
 
-export function breadcrumbSchema(
-  items: Array<{ name: string; url: string }>,
-) {
+export function breadcrumbSchema(items: Array<{ name: string; url: string }>) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -139,7 +137,7 @@ export function contentSchema(
       author: business,
       publisher: business,
     };
-  } else if (page.kind === 'approach') {
+  } else if (page.kind === 'approach' || page.kind === 'insurance') {
     main = {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -158,8 +156,7 @@ export function contentSchema(
       description: page.metaDescription,
       url,
       provider: [business, kelly],
-      areaServed:
-        page.kind === 'area' ? page.name : ['Kentucky', 'Ohio'],
+      areaServed: page.kind === 'area' ? page.name : ['Kentucky', 'Ohio'],
     };
   }
 
@@ -215,12 +212,7 @@ export const siteSchema = {
         postalCode: '41075',
         addressCountry: 'US',
       },
-      areaServed: [
-        'Fort Thomas, KY',
-        'Northern Kentucky',
-        'Kentucky',
-        'Ohio',
-      ],
+      areaServed: ['Fort Thomas, KY', 'Northern Kentucky', 'Kentucky', 'Ohio'],
       founder: {
         '@id': `${SITE_URL}/#kelly`,
       },
@@ -303,12 +295,7 @@ export const siteSchema = {
         '@type': 'CollegeOrUniversity',
         name: 'Northern Kentucky University',
       },
-      areaServed: [
-        'Fort Thomas, KY',
-        'Northern Kentucky',
-        'Kentucky',
-        'Ohio',
-      ],
+      areaServed: ['Fort Thomas, KY', 'Northern Kentucky', 'Kentucky', 'Ohio'],
       knowsAbout: [
         'Individual therapy',
         'Couples therapy',
