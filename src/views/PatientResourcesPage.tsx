@@ -49,21 +49,21 @@ const PRICING = [
     price: '$175',
     duration: '50 minutes',
     note: 'per session',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
   },
   {
     title: 'Family Therapy',
     price: '$200',
     duration: '50 minutes',
     note: 'per session',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
   },
   {
     title: 'Co-parenting Therapy',
     price: '$225',
     duration: '50 minutes',
     note: 'per session',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
   },
 ];
 

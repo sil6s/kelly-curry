@@ -165,10 +165,10 @@ export const articles: ContentPage[] = [
     h1: 'How much does therapy cost, and will insurance cover it?',
     seoTitle: 'Therapy Cost & Insurance in Fort Thomas KY: What to Know',
     metaDescription:
-      'What therapy costs at a Fort Thomas, KY practice, how in-network, out-of-network, and private pay differ, and what to ask your insurance company.',
+      'What therapy costs at a Fort Thomas, KY practice, how in-network, out-of-network, and self-pay differ, and what to ask your insurance company.',
     summary:
       'Rates, in-network and out-of-network basics, and what to ask your insurer.',
-    lead: 'At Kelly’s practice, a 50-minute session is $150 for individual, $175 for couples, $200 for family, and $225 for coparenting therapy. Insurance may be available for individual therapy. The other services are private pay.',
+    lead: 'At Kelly’s practice, a 50-minute session is $150 for individual, $175 for couples, $200 for family, and $225 for coparenting therapy. Insurance may be available for individual therapy. The other services are self-pay.',
     sections: [
       {
         heading: 'Three ways people pay',
@@ -176,7 +176,7 @@ export const articles: ContentPage[] = [
         bullets: [
           'In network: the therapist has a contract with your insurer, and you pay your copay, coinsurance, or deductible.',
           'Out of network: you pay the therapist, then send your insurer an itemized receipt called a superbill. Some plans reimburse part of it.',
-          'Private pay: you pay directly and insurance is not involved.',
+          'Self-pay: you pay directly and insurance is not involved.',
         ],
       },
       {
@@ -194,7 +194,7 @@ export const articles: ContentPage[] = [
         ],
       },
       {
-        heading: 'Why couples therapy is often private pay',
+        heading: 'Why couples therapy is often self-pay',
         paragraphs: [
           'Health insurance generally covers treatment of a diagnosed condition in one person. Couples, family, and coparenting work usually centers on a relationship, so many plans do not cover it.',
         ],

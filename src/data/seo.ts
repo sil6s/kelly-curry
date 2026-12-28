@@ -53,12 +53,12 @@ export const feesFaq = [
   {
     question: 'Does Kelly take insurance?',
     answer:
-      'Insurance may be available for individual therapy, and Kelly is in network with several insurers. Benefits and eligibility may need to be verified before an appointment is confirmed.',
+      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, MedBen, Custom Design Benefits, and Lyra. Benefits and eligibility may need to be verified before an appointment is confirmed.',
   },
   {
     question: 'Is couples or family therapy covered by insurance?',
     answer:
-      'No. Couples, family, and coparenting therapy are private-pay services at this practice and are not billed through insurance.',
+      'No. Couples, family, and coparenting therapy are self-pay services at this practice and are not billed through insurance.',
   },
   {
     question: 'Can I use out-of-network benefits?',

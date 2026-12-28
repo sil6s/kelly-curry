@@ -9,6 +9,7 @@ import healingHands from '../assets/images/healing-hands.jpg';
 import ConsultationModal from './ConsultationModal';
 import Footer from './Footer';
 import Header from './Header';
+import InsuranceLogos from './InsuranceLogos';
 import { SectionEyebrow } from './Atoms';
 import {
   getServiceDetail,
@@ -332,10 +333,8 @@ export default function ServiceDetailPage({
                   <p className={styles['kbc-body']}>
                     {service.extraSection.copy}
                   </p>
-                  <div className={styles['kbc-subservice-pill-grid']}>
-                    {service.extraSection.items.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
+                  <div className={styles['kbc-insurance-wide']}>
+                    <InsuranceLogos />
                   </div>
                 </>
               ) : (

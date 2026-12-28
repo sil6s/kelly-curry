@@ -245,7 +245,7 @@ export const specialties: ContentPage[] = [
       {
         question: 'Can our family come together after a loss?',
         answer:
-          'Yes. Family therapy can help when people in the same family are grieving in different ways. Family therapy is private pay.',
+          'Yes. Family therapy can help when people in the same family are grieving in different ways. Family therapy is self-pay.',
       },
     ],
     related: [
@@ -602,7 +602,7 @@ export const specialties: ContentPage[] = [
       'Premarital counseling in Fort Thomas, KY for engaged and committed couples. Talk through money, family, conflict, and expectations with an LCSW.',
     summary:
       'Structured conversations about conflict, money, family, and expectations before you commit.',
-    lead: 'Premarital counseling helps engaged and committed couples talk through the subjects that tend to cause trouble later, while things are going well. Sessions are $175 for 50 minutes and are private pay.',
+    lead: 'Premarital counseling helps engaged and committed couples talk through the subjects that tend to cause trouble later, while things are going well. Sessions are $175 for 50 minutes and are self-pay.',
     checklist: {
       title: 'Conversations worth having now',
       items: [
@@ -655,7 +655,7 @@ export const specialties: ContentPage[] = [
       {
         question: 'Does insurance cover premarital counseling?',
         answer:
-          'No. Couples work is a private-pay service at this practice and is not billed through insurance.',
+          'No. Couples work is a self-pay service at this practice and is not billed through insurance.',
       },
     ],
     related: [

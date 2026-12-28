@@ -40,7 +40,6 @@ export type ServiceDetail = {
         type: 'insurance';
         title: string;
         copy: string;
-        items: string[];
       }
     | {
         type: 'comparison';
@@ -158,17 +157,6 @@ export const serviceDetails: ServiceDetail[] = [
       title: 'Insurance options for individual therapy',
       copy:
         'Insurance options apply to individual therapy only. If you are unsure about your coverage, select “Not sure” on the appointment request form and the office can follow up about next steps.',
-      items: [
-        'Aetna',
-        'Cigna',
-        'BCBS',
-        'UnitedHealthcare',
-        'MedBen',
-        'Custom Design Benefits',
-        'Lyra',
-        'Self-pay / Cash pay',
-        'Not sure',
-      ],
     },
   },
   {
@@ -187,7 +175,7 @@ export const serviceDetails: ServiceDetail[] = [
     rate: '$175',
     rateNote: 'per 50-minute session',
     paymentNote:
-      'Couples therapy is a private-pay service and is not billed through insurance.',
+      'Couples therapy is a self-pay service and is not billed through insurance.',
     intro:
       'Couples therapy with Kelly Baker Curry, MSW, MEd, LCSW is designed to help partners slow down recurring patterns, communicate more clearly, and better understand what is happening between them.',
     supportTitle: 'Couples therapy may support',
@@ -281,7 +269,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: 'Is couples therapy billed through insurance?',
         answer:
-          'No. Couples therapy is a private-pay service and is not billed through insurance.',
+          'No. Couples therapy is a self-pay service and is not billed through insurance.',
       },
     ],
     resources: [
@@ -315,7 +303,7 @@ export const serviceDetails: ServiceDetail[] = [
     rate: '$200',
     rateNote: 'per 50-minute session',
     paymentNote:
-      'Family therapy is a private-pay service and is not billed through insurance.',
+      'Family therapy is a self-pay service and is not billed through insurance.',
     intro:
       'Family therapy with Kelly Baker Curry, MSW, MEd, LCSW creates a structured space for family members to understand patterns, reduce defensiveness, and practice clearer ways of communicating.',
     supportTitle: 'Family therapy may be helpful when',
@@ -410,7 +398,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: 'Is family therapy billed through insurance?',
         answer:
-          'No. Family therapy is a private-pay service and is not billed through insurance.',
+          'No. Family therapy is a self-pay service and is not billed through insurance.',
       },
     ],
     resources: [
@@ -448,7 +436,7 @@ export const serviceDetails: ServiceDetail[] = [
     rate: '$225',
     rateNote: 'per 50-minute session',
     paymentNote:
-      'Coparenting therapy is a private-pay service and is not billed through insurance.',
+      'Coparenting therapy is a self-pay service and is not billed through insurance.',
     intro:
       'Coparenting therapy with Kelly Baker Curry, MSW, MEd, LCSW offers practical, structured support for parents who need clearer communication, steadier boundaries, and a child-focused way forward.',
     supportTitle: 'Coparenting therapy may help with',
@@ -545,7 +533,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: 'Is coparenting therapy billed through insurance?',
         answer:
-          'No. Coparenting therapy is a private-pay service and is not billed through insurance.',
+          'No. Coparenting therapy is a self-pay service and is not billed through insurance.',
       },
     ],
     resources: [

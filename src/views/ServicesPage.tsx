@@ -53,7 +53,7 @@ const SERVICES = [
     price: '$175',
     duration: '50 minutes',
     billingNote: 'per session',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
     overview:
       'Couples therapy focuses on the relationship between two people — the patterns, the communication, the connection, and the conflict. Sessions are held with both partners and use emotionally focused approaches to strengthen the relationship.',
     whoFor: [
@@ -88,7 +88,7 @@ const SERVICES = [
     price: '$200',
     duration: '50 minutes',
     billingNote: 'per session',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
     overview:
       'Family therapy sessions can include parents and children, siblings, or any family configuration that is relevant. Structure and pace adapt to who is in the room and what the family needs.',
     whoFor: [
@@ -123,7 +123,7 @@ const SERVICES = [
     price: '$225',
     duration: '50 minutes',
     billingNote: 'per session',
-    payOnly: 'Cash pay only',
+    payOnly: 'Self-pay only',
     overview:
       "Co-parenting therapy provides a focused space for parents who share responsibility across separate homes, strained communication, or ongoing conflict. Sessions are practical, structured, and centered on reducing confusion while keeping children's needs in view.",
     whoFor: [
