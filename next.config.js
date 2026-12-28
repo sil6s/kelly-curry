@@ -5,6 +5,14 @@ const nextConfig = {
   // left out: redirect sources ignore case, so it would loop on /contact.)
   async redirects() {
     return [
+      // Short branded link to the SimplePractice Client Portal. Temporary, so
+      // browsers do not hold on to it if the portal ever moves. Keep in step
+      // with PORTAL_URL in src/data/practice.ts.
+      {
+        source: '/portal',
+        destination: 'https://kbc-therapy.clientsecure.me',
+        permanent: false,
+      },
       { source: '/blog', destination: '/resources', permanent: true },
       {
         source: '/insurance',

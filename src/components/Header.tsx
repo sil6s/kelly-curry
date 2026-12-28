@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import LogoMark from './LogoMark';
+import PortalLink from './PortalLink';
 import styles from '../styles/Website.module.css';
 
 type NavLink = { label: string; href: string };
@@ -205,6 +206,9 @@ export default function Header({
               ) : null}
             </div>
           ))}
+          <PortalLink
+            className={`${styles['kbc-pill']} ${styles['kbc-pill-outline']}`}
+          />
           {onRequestConsultation ? (
             <button
               className={`${styles['kbc-pill']} ${styles['kbc-pill-charcoal']}`}
@@ -334,6 +338,15 @@ export default function Header({
                 Request an Appointment
               </a>
             )}
+            <PortalLink
+              className={`${styles['kbc-pill']} ${styles['kbc-pill-outline']} ${styles['kbc-mobile-menu-portal']}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              Client Portal
+            </PortalLink>
+            <p className={styles['kbc-mobile-menu-hint']}>
+              The portal is for existing clients.
+            </p>
           </nav>
         </div>
       )}

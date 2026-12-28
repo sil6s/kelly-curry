@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Turnstile from 'react-turnstile';
 import LogoMark from './LogoMark';
+import PortalLink from './PortalLink';
 import { INSURANCE_OPTIONS } from '../data/insurance';
 import styles from '../styles/Website.module.css';
 
@@ -347,6 +348,11 @@ export default function ConsultationFlow({
         </div>
       </div>
 
+      <p className={styles['kbc-form-availability']}>
+        This form is for new clients. Already seeing Kelly? Use the{' '}
+        <PortalLink className={styles['kbc-text-link']} /> to manage your
+        appointments.
+      </p>
       <p className={styles['kbc-form-availability']}>
         Please do not include detailed medical history, diagnoses, medications,
         insurance ID numbers, Social Security numbers, or urgent safety concerns

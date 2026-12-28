@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import drivewayTurn from '../assets/images/driveway-turn.jpg';
 import { SectionEyebrow } from '../components/Atoms';
+import ExistingClients from '../components/ExistingClients';
 import DrivewayMap from '../components/DrivewayMap';
 import MessageForm from '../components/MessageForm';
 import PageHero from '../components/PageHero';
@@ -184,6 +185,12 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <ExistingClients
+        newClientAction={
+          <RequestButton quiet>Request an Appointment</RequestButton>
+        }
+      />
+
       <section className={styles['kbc-story']} id="general-contact-form">
         <div className={styles['kbc-message']}>
           <div>
@@ -191,8 +198,9 @@ export default function ContactPage() {
               Send a <em>short message</em>
             </h2>
             <p className={styles['kbc-body']}>
-              Use this for general, billing, or current client questions. The
-              office will follow up during business hours.
+              Use this for general or billing questions. The office will follow
+              up during business hours. Existing clients, please use the portal
+              for anything private.
             </p>
             <p className={styles['kbc-body']}>
               Ready to begin therapy? Use the appointment request, so the office

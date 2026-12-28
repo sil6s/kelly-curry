@@ -3349,7 +3349,7 @@
     letter-spacing: 0.12em;
   }
 }
-@media (max-width: 1140px) {
+@media (max-width: 1240px) {
   .kbc-nav-links {
     display: none;
   }
@@ -4231,11 +4231,6 @@ details[open] > .kbc-mobile-menu-link svg {
   letter-spacing: 0;
   text-transform: none;
   color: var(--charcoal);
-}
-@media (max-width: 1240px) {
-  .kbc-nav-links {
-    gap: 24px;
-  }
 }
 /* The smallest phones have no room for the letters beside the menu button. */
 @media (max-width: 350px) {
@@ -5525,6 +5520,150 @@ a.kbc-insurance-card:focus-visible {
   }
   .kbc-message {
     gap: 40px;
+  }
+}
+
+/* ---------- CLIENT PORTAL ---------- */
+.kbc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.kbc-pill-outline {
+  background: transparent;
+  color: var(--charcoal);
+  box-shadow: inset 0 0 0 1px rgba(46, 43, 38, 0.45);
+}
+.kbc-pill-outline:hover {
+  background: var(--warm-white);
+  box-shadow: inset 0 0 0 1px var(--charcoal);
+}
+/* The two buttons read as a pair, so they sit closer than the links do. */
+.kbc-nav-links .kbc-pill-outline {
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-right: -12px;
+}
+@media (max-width: 1400px) {
+  .kbc-nav-links {
+    gap: 20px;
+  }
+  .kbc-nav-links .kbc-pill-outline,
+  .kbc-nav-links .kbc-pill-charcoal {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .kbc-nav-links .kbc-pill-outline {
+    margin-right: -8px;
+  }
+}
+.kbc-mobile-menu .kbc-mobile-menu-portal {
+  width: 100%;
+  margin-top: 12px;
+}
+.kbc-mobile-menu-hint {
+  margin: 10px 0 0;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  text-align: center;
+  color: var(--muted);
+}
+.kbc-existing {
+  padding: 80px clamp(20px, 5vw, 56px);
+  background: var(--white);
+  scroll-margin-top: 80px;
+}
+.kbc-existing-panel,
+.kbc-existing-new {
+  box-sizing: border-box;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+.kbc-existing-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 40px 72px;
+  align-items: center;
+  padding: 56px;
+  background: #eef2eb;
+  border-radius: 28px;
+}
+.kbc-existing-panel .kbc-h2 {
+  max-width: none;
+  text-wrap: balance;
+}
+.kbc-existing-panel .kbc-h2 em {
+  color: var(--dusty-rose);
+}
+.kbc-existing-panel .kbc-body {
+  margin: 20px 0 28px;
+  color: #5f5a54;
+}
+.kbc-existing-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kbc-existing-panel li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--charcoal);
+}
+.kbc-existing-panel li > span {
+  flex: none;
+  margin: 0;
+  background: var(--white);
+}
+.kbc-existing-note {
+  margin: 14px 0 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #5f5a54;
+}
+.kbc-existing-new {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 28px 56px 0;
+  font-family: var(--font-body);
+  line-height: 1.7;
+  color: #5f5a54;
+}
+.kbc-existing-new p {
+  margin: 0;
+}
+.kbc-existing-new strong {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.kbc-existing-new button {
+  padding: 0 0 4px;
+  background: none;
+  border-width: 0 0 1px;
+  cursor: pointer;
+}
+@media (max-width: 880px) {
+  .kbc-existing {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .kbc-existing-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 36px 24px;
+  }
+  .kbc-existing-new {
+    padding: 24px 24px 0;
   }
 }
 
