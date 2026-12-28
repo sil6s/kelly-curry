@@ -81,10 +81,8 @@ export default function HelpWith() {
             What therapy in Fort Thomas can <em>help with</em>.
           </h2>
           <p className={styles['kbc-helpwith-intro']}>
-            Therapy can support a wide range of experiences. Below are some
-            common areas Kelly works with, though this is not a full list. If
-            you are wondering whether something is a fit, the best step is to
-            reach out.
+            Whatever has been weighing on you, you do not have to sort it out
+            alone. These are some of the things people bring to Kelly.
           </p>
         </div>
         <div className={styles['kbc-focus-grid']}>

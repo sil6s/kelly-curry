@@ -18,7 +18,7 @@ export default function MeetStrip() {
               fill
               style={{ objectFit: 'cover', objectPosition: 'center top' }}
               placeholder="blur"
-              sizes="240px"
+              sizes="340px"
             />
           </div>
           <SprigArt className={styles['kbc-arch-sprig']} />

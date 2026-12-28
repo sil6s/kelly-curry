@@ -5,42 +5,57 @@ export { SITE_URL };
 
 export const homeFaq = [
   {
-    question: 'What types of therapy does Kelly Baker Curry offer?',
+    question: 'How much does therapy cost?',
     answer:
-      'Kelly is a therapist in Fort Thomas, Kentucky. She offers individual therapy, couples therapy, family therapy, and coparenting therapy for clients navigating anxiety, grief, trauma, relationship stress, life transitions, and communication challenges.',
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
   },
   {
-    question: 'Does Kelly work with clients in Kentucky and Ohio?',
+    question: 'Do you take insurance?',
     answer:
-      'Yes. Kelly is licensed in Kentucky and Ohio. You can meet in person in Fort Thomas, online from either state, or do a mix of both.',
+      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, MedBen, Custom Design Benefits, and Lyra. Couples, family, and coparenting therapy are self-pay.',
   },
   {
-    question: 'How do I know which therapy service is right for me?',
+    question: 'What happens in the first session?',
     answer:
-      'You do not need to know exactly where to begin. The appointment request form helps the office understand whether individual, couples, family, or coparenting therapy may be the best fit.',
+      'You and Kelly get to know each other. You will talk about what brought you in, what you hope will change, and any questions you have. You do not need to prepare, and you choose how much to share.',
+  },
+  {
+    question: 'Can I do therapy online?',
+    answer:
+      'Yes. Kelly is licensed in Kentucky and Ohio and offers video sessions on Fridays. You can also meet in person in Fort Thomas, or do a mix of both.',
+  },
+  {
+    question: 'What if I do not know which type of therapy I need?',
+    answer:
+      'That is fine, and it is common. Choose the closest fit on the request form. Kelly will help you decide between individual, couples, family, and coparenting therapy.',
   },
 ];
 
 export const servicesFaq = [
   {
-    question: 'Does Kelly offer individual therapy?',
+    question: 'Which of these therapy services is right for me?',
     answer:
-      'Yes. Individual therapy is available for adults seeking support with anxiety, grief, trauma, stress, life transitions, relationship patterns, and personal growth.',
+      'Start with who the problem involves. If it is mostly about how you feel, choose individual therapy. If it is between you and a partner, choose couples therapy. Family therapy is for the wider family, and coparenting therapy is for parents who live apart. If you are unsure, say so on the request form and the office can help.',
   },
   {
-    question: 'Does Kelly offer couples therapy?',
+    question: 'How much do therapy services cost?',
     answer:
-      'Yes. Couples therapy supports partners working on communication, recurring conflict, trust, disconnection, repair, and relationship stress.',
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
   },
   {
-    question: 'Does Kelly offer family therapy?',
+    question: 'Which therapy services does insurance cover?',
     answer:
-      'Yes. Family therapy supports families navigating communication challenges, conflict, parenting stress, transitions, boundaries, and reconnection.',
+      'Kelly accepts several insurance plans for individual therapy. Couples, family, and coparenting therapy are self-pay at this practice.',
   },
   {
-    question: 'What concerns can therapy help with?',
+    question: 'Are therapy services available online?',
     answer:
-      'Therapy may support anxiety, grief, trauma, depression, relationship stress, family conflict, communication concerns, life transitions, and emotional overwhelm.',
+      'Yes. Kelly is licensed in Kentucky and Ohio and offers online sessions on Fridays for clients who are in either state. In-person sessions are Monday to Thursday in Fort Thomas.',
+  },
+  {
+    question: 'What can therapy help with?',
+    answer:
+      'People come to therapy for anxiety, grief, trauma, depression, relationship stress, family conflict, and life changes, or because something feels off and they want to understand it.',
   },
 ];
 
@@ -77,6 +92,11 @@ export const contactFaq = [
     question: 'Where is Kelly’s office located?',
     answer:
       'Kelly sees clients at her home office at Watch Point in Fort Thomas, Kentucky. It is a house at the top of a long driveway, and in-person sessions are by appointment.',
+  },
+  {
+    question: 'Where do I park for my therapy session?',
+    answer:
+      'Follow the long driveway to Kelly’s house at the very top and park in the bottom driveway. Then text the office to say you have arrived.',
   },
   {
     question: 'Can I meet online, or mix online and in-person sessions?',

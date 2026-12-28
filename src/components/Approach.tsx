@@ -1,23 +1,20 @@
+import Link from 'next/link';
+import styles from '../styles/Website.module.css';
 import { SectionEyebrow } from './Atoms';
 import { StonesArt } from './Illustrations';
-import styles from '../styles/Website.module.css';
 
-const APPROACH_CARDS = [
+const POINTS = [
   {
-    title: 'Relationship-centered care',
-    body: 'Sessions are grounded in the therapeutic relationship. Safety and trust come before anything else.',
+    title: 'Trust comes first',
+    body: 'Feeling safe with your therapist matters more than any technique, so that is where the work begins.',
   },
   {
-    title: 'Honest, compassionate conversations',
-    body: 'Direct, warm dialogue that meets you where you are — without judgment, without a script.',
+    title: 'Honest, kind conversation',
+    body: 'Kelly is warm and direct. There is no script, and there is no judgment.',
   },
   {
-    title: 'Practical support for change',
-    body: 'Real tools alongside deeper insight, building healthier ways of relating and responding.',
-  },
-  {
-    title: 'A pace that respects your story',
-    body: 'No predetermined timeline. The work moves at a pace that feels safe and meaningful to you.',
+    title: 'Tools you can use',
+    body: 'You will look at the patterns underneath, and practice something different for the week ahead.',
   },
 ];
 
@@ -32,33 +29,21 @@ export default function Approach() {
           </figcaption>
         </figure>
         <div className={styles['kbc-approach-text']}>
-          <SectionEyebrow>Our Approach</SectionEyebrow>
+          <SectionEyebrow>Kelly’s Approach</SectionEyebrow>
           <h2 className={styles['kbc-h2']}>
             Therapy is a <em>relationship</em> before it is anything else.
           </h2>
-          <p className={styles['kbc-body']}>
-            Sessions are grounded in the therapeutic relationship and may draw
-            from CBT, ACT, EFT, and relational work as the work calls for them.
-            The approach is practical, direct, and paced around trust.
-          </p>
-          <p className={styles['kbc-body']}>
-            Over time the patterns become visible, and once they are visible
-            they can change. The goal is not to fix you. The goal is to know
-            you, and to help you know yourself.
-          </p>
-
-          <div className={styles['kbc-approach-cards']}>
-            {APPROACH_CARDS.map((card) => (
-              <div key={card.title} className={styles['kbc-approach-card']}>
-                <div className={styles['kbc-approach-card-title']}>
-                  {card.title}
-                </div>
-                <div className={styles['kbc-approach-card-body']}>
-                  {card.body}
-                </div>
-              </div>
+          <ul className={styles['kbc-lines']}>
+            {POINTS.map((point) => (
+              <li key={point.title}>
+                <h3>{point.title}</h3>
+                <p>{point.body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
+          <Link href="/approach" className={styles['kbc-care-link']}>
+            How Kelly works →
+          </Link>
         </div>
       </div>
     </section>

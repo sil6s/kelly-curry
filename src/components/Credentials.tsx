@@ -5,7 +5,7 @@ import styles from '../styles/Website.module.css';
 const DEGREES = [
   { abbr: 'MSW', name: 'Master of Social Work' },
   { abbr: 'MEd', name: 'Master of Education' },
-  { abbr: 'BA', name: 'Bachelor of Arts' },
+  { abbr: 'BA', name: 'Bachelor of Arts, Elementary and Special Education' },
 ];
 
 const LICENSES = [

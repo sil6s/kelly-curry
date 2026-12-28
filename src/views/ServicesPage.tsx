@@ -1,400 +1,247 @@
-'use client';
-
-import { useState } from 'react';
-import Footer from '../components/Footer';
-import Header from '../components/Header';
-import ConsultationModal from '../components/ConsultationModal';
+import Image, { type StaticImageData } from 'next/image';
+import Link from 'next/link';
+import familyInMeadow from '../assets/images/family-in-meadow.jpg';
+import fatherCarrying from '../assets/images/father-carrying-children.jpg';
+import handsHeart from '../assets/images/hands-sharing-heart.jpg';
+import openField from '../assets/images/person-in-field.jpg';
+import yellowField from '../assets/images/woman-in-yellow-field.jpg';
 import { SectionEyebrow } from '../components/Atoms';
+import CtaBand from '../components/CtaBand';
+import MeetStrip from '../components/MeetStrip';
+import PageShell, { RequestButton } from '../components/PageShell';
+import PhotoHero from '../components/PhotoHero';
+import RichText from '../components/RichText';
 import {
   breadcrumbSchema,
   faqSchema,
   servicesFaq,
   SITE_URL,
 } from '../data/seo';
-import Image from 'next/image';
-import sessionPhoto from '../assets/images/therapy-stock.jpg';
-import CardGrid from '../components/CardGrid';
-import CtaBand from '../components/CtaBand';
-import PageHero from '../components/PageHero';
-import TopicArch from '../components/TopicArt';
+import type { Heading } from '../data/serviceDetails';
 import styles from '../styles/Website.module.css';
 
-const SERVICES = [
+type Service = {
+  href: string;
+  name: string;
+  heading: Heading;
+  paragraphs: string[];
+  price: string;
+  photo: StaticImageData;
+  alt: string;
+};
+
+const SERVICES: Service[] = [
   {
-    num: '01',
-    id: 'individual-therapy',
     href: '/services/individual-therapy',
-    title: 'Individual Therapy',
-    price: '$150',
-    duration: '50 minutes',
-    billingNote: 'per session',
-    overview:
-      'Individual therapy provides a private, confidential space to explore what is happening in your life, your relationships, and your inner world. Sessions are typically weekly and draw on approaches rooted in CBT, ACT, and relational therapy.',
-    whoFor: [
-      'Adults navigating anxiety, grief, stress, burnout, or major life transitions.',
-      'People noticing repeating relationship patterns or wanting deeper self-understanding.',
-      'Clients who want a steady, honest space to reflect and make meaningful change.',
+    name: 'Individual therapy',
+    heading: { text: 'Individual therapy:', em: 'an hour that is yours' },
+    paragraphs: [
+      'You take care of a lot of people. This is the place where someone pays attention to you. Bring the worry that keeps you up, the grief that caught you off guard, or the feeling that you have been running on empty.',
+      'People often come for [anxiety](/specialties/anxiety-therapy), [grief](/specialties/grief-counseling), [depression](/specialties/depression-therapy), [trauma](/specialties/trauma-therapy), or [a big life change](/specialties/life-transitions).',
     ],
-    concerns: [
-      'Anxiety & stress',
-      'Burnout',
-      'Grief and loss',
-      'Life transitions',
-      'Relationship patterns',
-      'Self-worth & identity',
-      'Emotional regulation',
-      'Depression',
-    ],
-    whatToExpect: [
-      'A conversational pace that begins with what feels most important now.',
-      'Reflection on patterns, emotions, relationships, and choices without judgment.',
-      'Practical support alongside deeper insight when tools or next steps are helpful.',
-    ],
-    approach: [
-      'Grounded in CBT, ACT, and relational therapy.',
-      'Collaborative goal-setting that can evolve as the work deepens.',
-      'Attention to both immediate relief and long-term self-understanding.',
-    ],
+    price: '$150 for 50 minutes. Insurance accepted.',
+    photo: yellowField,
+    alt: 'Woman in a cream sweater looking out over a field of yellow flowers',
   },
   {
-    num: '02',
-    id: 'couples-therapy',
     href: '/services/couples-therapy',
-    title: 'Couples Therapy',
-    price: '$175',
-    duration: '50 minutes',
-    billingNote: 'per session',
-    payOnly: 'Self-pay only',
-    overview:
-      'Couples therapy focuses on the relationship between two people — the patterns, the communication, the connection, and the conflict. Sessions are held with both partners and use emotionally focused approaches to strengthen the relationship.',
-    whoFor: [
-      'Partners feeling stuck in recurring conflict or emotional distance.',
-      'Couples navigating a transition, repair after hurt, or questions about commitment.',
-      'Partners who want help slowing the conversation down enough to hear each other.',
+    name: 'Couples therapy',
+    heading: { text: 'Couples therapy:', em: 'find your way back' },
+    paragraphs: [
+      'You keep having the same fight, or you have stopped talking about anything that matters. Kelly helps you both slow down, hear what is underneath, and try a kinder way through it. She does not take sides.',
+      'Come in for constant conflict, distance, [broken trust](/specialties/rebuilding-trust), or [a strong start before the wedding](/specialties/premarital-counseling).',
     ],
-    concerns: [
-      'Communication patterns',
-      'Recurring conflict',
-      'Trust and intimacy',
-      'Disconnection',
-      'Navigating transitions',
-      'Premarital support',
-    ],
-    whatToExpect: [
-      'Both partners are present and supported in naming their experience clearly.',
-      'Sessions look for the cycle underneath conflict, not a person to blame.',
-      'The work focuses on creating conversations that can move somewhere new.',
-    ],
-    approach: [
-      'Emotionally focused, attachment-informed relationship work.',
-      'Attention to communication, repair, boundaries, and emotional safety.',
-      'A balanced structure where both voices matter and both people are invited in.',
-    ],
+    price: '$175 for 50 minutes. Self-pay.',
+    photo: handsHeart,
+    alt: 'One hand passing a paper heart to another',
   },
   {
-    num: '03',
-    id: 'family-therapy',
     href: '/services/family-therapy',
-    title: 'Family Therapy',
-    price: '$200',
-    duration: '50 minutes',
-    billingNote: 'per session',
-    payOnly: 'Self-pay only',
-    overview:
-      'Family therapy sessions can include parents and children, siblings, or any family configuration that is relevant. Structure and pace adapt to who is in the room and what the family needs.',
-    whoFor: [
-      'Families navigating conflict, communication difficulty, or relational rupture.',
-      'Parents and children needing support around transitions, boundaries, or expectations.',
-      'Family members who want help understanding patterns without escalating blame.',
+    name: 'Family therapy',
+    heading: { text: 'Family therapy:', em: 'a calmer home' },
+    paragraphs: [
+      'When every conversation turns into an argument, it helps to have someone steady in the room. Each person gets heard, no one gets blamed, and you practice talking in a way that does not end with a slammed door.',
+      'It can help parents and teens, grown children, families in grief, and [blended families](/specialties/blended-families) finding their footing.',
     ],
-    concerns: [
-      'Family conflict',
-      'Parenting dynamics',
-      'Communication',
-      'Boundaries',
-      'Life transitions',
-      'Sibling dynamics',
-    ],
-    whatToExpect: [
-      'Sessions begin by clarifying who needs to be involved and what feels most pressing.',
-      'Expectations are set early and revisited as the work evolves.',
-      'The pace is structured enough to feel contained while allowing honest conversation.',
-    ],
-    approach: [
-      'Systems-informed work that looks at patterns across the family, not one problem person.',
-      'Practical support for communication, boundaries, repair, and shared expectations.',
-      'Flexible session structure based on age, family configuration, and goals.',
-    ],
+    price: '$200 for 50 minutes, for the whole family. Self-pay.',
+    photo: familyInMeadow,
+    alt: 'Family of four standing together in a meadow at sunset',
   },
   {
-    num: '04',
-    id: 'co-parenting-therapy',
     href: '/services/coparenting-therapy',
-    title: 'Coparenting Therapy',
-    price: '$225',
-    duration: '50 minutes',
-    billingNote: 'per session',
-    payOnly: 'Self-pay only',
-    overview:
-      "Co-parenting therapy provides a focused space for parents who share responsibility across separate homes, strained communication, or ongoing conflict. Sessions are practical, structured, and centered on reducing confusion while keeping children's needs in view.",
-    whoFor: [
-      'Co-parents who need clearer communication and steadier boundaries.',
-      'Parents navigating separation, divorce, blended family stress, or shared decision-making.',
-      'Families who want less reactivity and more practical structure around parenting responsibilities.',
+    name: 'Coparenting therapy',
+    heading: { text: 'Coparenting therapy:', em: 'one team for your child' },
+    paragraphs: [
+      'You are no longer together, and you will be raising a child together for years. These sessions keep the focus on your kids: calmer messages, smoother handoffs, and a few clear agreements you can both live with.',
+      'Not ready for a session? Start with these [coparenting communication tips](/resources/coparenting-communication-tips).',
     ],
-    concerns: [
-      'Communication boundaries',
-      'Parenting schedules',
-      'Conflict reduction',
-      'Shared expectations',
-      'Transition planning',
-      'Repair after strained conversations',
-    ],
-    whatToExpect: [
-      'Sessions focus on practical patterns, not deciding who is right or wrong.',
-      'Kelly helps clarify what needs to be communicated, what needs a boundary, and what can be handled differently.',
-      'The work stays grounded in the real conditions of parenting, scheduling, stress, and relationship history.',
-    ],
-    approach: [
-      'Structured support for communication, expectations, and decision-making.',
-      'Attention to emotional reactivity, trust, and recurring conflict cycles.',
-      'A steady pace that keeps the work clear, respectful, and connected to day-to-day parenting.',
-    ],
+    price: '$225 for 50 minutes. Self-pay.',
+    photo: fatherCarrying,
+    alt: 'Father carrying two small children through a field of poppies as another runs ahead',
   },
 ];
 
 const STARTING_POINTS = [
   {
-    href: '/services/individual-therapy',
-    title: 'Start with yourself',
-    body: 'One-on-one support for anxiety, grief, trauma, stress, or a life transition.',
+    title: 'It is mostly about how I feel',
+    body: 'Start with [individual therapy](/services/individual-therapy). You can always bring someone in later.',
   },
   {
-    href: '/services/couples-therapy',
-    title: 'Come as a couple',
-    body: 'When conflict, communication, trust, or distance is affecting the relationship.',
+    title: 'It is about the two of us',
+    body: 'Start with [couples therapy](/services/couples-therapy). If your partner will not come yet, this guide can help you decide between [individual or couples therapy](/resources/individual-or-couples-therapy).',
   },
   {
-    href: '/services/family-therapy',
-    title: 'Bring the family',
-    body: 'A calmer way for several people to talk through conflict, change, or boundaries.',
+    title: 'It is affecting everyone at home',
+    body: 'Start with [family therapy](/services/family-therapy). Not everyone has to come to the first visit.',
   },
   {
-    href: '/services/coparenting-therapy',
-    title: 'Work on co-parenting',
-    body: 'Practical communication, expectations, and coordination centered on your kids.',
+    title: 'We are apart and still raising kids',
+    body: 'Start with [coparenting therapy](/services/coparenting-therapy). Either parent can send the request.',
   },
 ];
 
-type Service = (typeof SERVICES)[number];
-
-type ServiceCardProps = {
-  title: string;
-  items: string[];
-};
-
-function ServiceContentCard({ title, items }: ServiceCardProps) {
-  return (
-    <div className={styles['kbc-service-content-card']}>
-      <h3 className={styles['kbc-service-content-title']}>{title}</h3>
-      <ul className={styles['kbc-service-card-list']}>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function ServicePricingCard({ service }: { service: Service }) {
-  return (
-    <div className={styles['kbc-service-pricing-card']}>
-      <div className={styles['kbc-service-pricing-amount']}>
-        {service.price}
-      </div>
-      <div className={styles['kbc-service-pricing-meta']}>
-        <span>{service.duration}</span>
-        <span>{service.billingNote}</span>
-      </div>
-      {service.payOnly ? (
-        <div className={styles['kbc-service-pay-label']}>{service.payOnly}</div>
-      ) : null}
-    </div>
-  );
-}
-
 export default function ServicesPage() {
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
-
   return (
-    <>
-      <Header onRequestConsultation={() => setIsConsultationOpen(true)} />
-      <main className={styles['kbc-page']}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              faqSchema(servicesFaq),
-              breadcrumbSchema([
-                { name: 'Home', url: SITE_URL },
-                { name: 'Services', url: `${SITE_URL}/services` },
-              ]),
-            ]).replace(/</g, '\\u003c'),
-          }}
-        />
-        <PageHero
-          path="/services"
-          art={
-            <div className={styles['kbc-arch']}>
+    <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            faqSchema(servicesFaq),
+            breadcrumbSchema([
+              { name: 'Home', url: SITE_URL },
+              { name: 'Services', url: `${SITE_URL}/services` },
+            ]),
+          ]).replace(/</g, '\\u003c'),
+        }}
+      />
+
+      <PhotoHero
+        photo={openField}
+        alt="Woman with open arms and her face to the sky in a field of pink flowers"
+      >
+        <SectionEyebrow>Therapy Services</SectionEyebrow>
+        <h1 className={styles['kbc-h1']}>
+          Therapy services for whatever <em>you are carrying.</em>
+        </h1>
+        <p className={styles['kbc-body']}>
+          Kelly Baker Curry, LCSW, offers therapy services for adults, couples,
+          families, and coparents. Meet at her quiet home office in Fort Thomas,
+          Kentucky, or online from anywhere in Kentucky or Ohio.
+        </p>
+        <div className={styles['kbc-photo-hero-actions']}>
+          <RequestButton>Request an Appointment</RequestButton>
+          <a href="#where-to-start" className={styles['kbc-text-link']}>
+            Not sure where to start?
+          </a>
+        </div>
+      </PhotoHero>
+
+      <section className={styles['kbc-page-section-wrap']}>
+        <div className={styles['kbc-letter']}>
+          <h2 className={styles['kbc-h2']}>
+            Something brought you <em>to this page.</em>
+          </h2>
+          <p>
+            Maybe it has been building for years. Maybe it was last night.
+            Either way, you have probably been trying to handle it by yourself
+            for a while.
+          </p>
+          <p>
+            You do not have to choose the right service or find the right words
+            before you reach out. Read what sounds familiar below, and the
+            office can help you with the rest.
+          </p>
+        </div>
+      </section>
+
+      <div className={styles['kbc-service-rows']}>
+        {SERVICES.map((service, index) => (
+          <section
+            key={service.href}
+            id={service.href.split('/').pop()}
+            className={styles['kbc-service-row']}
+          >
+            <div className={styles['kbc-service-row-photo']}>
               <Image
-                src={sessionPhoto}
-                alt="Two people sitting together in conversation"
+                src={service.photo}
+                alt={service.alt}
                 fill
                 style={{ objectFit: 'cover' }}
                 placeholder="blur"
-                sizes="(max-width: 880px) 240px, 380px"
-                priority
+                sizes="(max-width: 880px) 100vw, 50vw"
+                priority={index === 0}
               />
             </div>
-          }
-        >
-          <SectionEyebrow>Services</SectionEyebrow>
-          <h1 className={styles['kbc-h1']} style={{ maxWidth: '20ch' }}>
-            Therapy services for individuals, couples, families, and{' '}
-            <span className={styles['kbc-nowrap']}>co-parents.</span>
-          </h1>
-          <p className={styles['kbc-body']}>
-            Kelly Baker Curry, MSW, MEd, LCSW offers therapy services in Fort
-            Thomas, Kentucky, for adults, couples, families, and co-parents.
-            Meet in person, online from Kentucky or Ohio, or a mix of both.
-          </p>
-        </PageHero>
-
-        {SERVICES.map((service, i) => (
-          <section
-            key={service.num}
-            id={service.id}
-            className={`${styles['kbc-service-section']} ${i % 2 === 1 ? styles['kbc-service-section-alt'] : ''}`}
-          >
-            <div className={styles['kbc-service-section-inner']}>
-              <div className={styles['kbc-service-section-head']}>
-                <TopicArch path={service.href} />
-                <div>
-                  <h2 className={styles['kbc-page-h2']}>{service.title}</h2>
-                  <p
-                    className={styles['kbc-body']}
-                    style={{ marginTop: '20px' }}
-                  >
-                    {service.overview}
-                  </p>
-                </div>
-                <ServicePricingCard service={service} />
-              </div>
-
-              <div className={styles['kbc-service-card-grid']}>
-                <ServiceContentCard
-                  title="Who this is for"
-                  items={service.whoFor}
-                />
-                <ServiceContentCard
-                  title="Common concerns"
-                  items={service.concerns}
-                />
-                <ServiceContentCard
-                  title="What to expect"
-                  items={service.whatToExpect}
-                />
-                <ServiceContentCard title="Approach" items={service.approach} />
-              </div>
-
-              <div className={styles['kbc-service-actions']}>
-                <a href={service.href} className={styles['kbc-pill']}>
-                  Learn More
-                </a>
-                <button
-                  type="button"
-                  className={`${styles['kbc-pill']} ${styles['kbc-pill-charcoal']}`}
-                  onClick={() => setIsConsultationOpen(true)}
-                >
-                  Request an Appointment
-                </button>
-                <a href="/contact" className={styles['kbc-link-quiet']}>
-                  Reach out here
-                </a>
-                <a
-                  href="/patient-resources#fees-payment"
-                  className={styles['kbc-link-quiet']}
-                >
-                  View fees &amp; insurance
-                </a>
-              </div>
+            <div className={styles['kbc-service-row-copy']}>
+              <h2 className={styles['kbc-h2']}>
+                {service.heading.text} <em>{service.heading.em}</em>
+              </h2>
+              {service.paragraphs.map((text) => (
+                <p key={text}>
+                  <RichText text={text} />
+                </p>
+              ))}
+              <p className={styles['kbc-service-row-price']}>{service.price}</p>
+              <Link href={service.href} className={styles['kbc-care-link']}>
+                More about {service.name.toLowerCase()} →
+              </Link>
             </div>
           </section>
         ))}
+      </div>
 
-        <section className={styles['kbc-page-section-wrap-linen']}>
-          <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>Choosing a Service</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>Not sure where to begin?</h2>
-            <p className={styles['kbc-body']} style={{ marginTop: '20px' }}>
-              Many people are not sure whether individual therapy, couples
-              therapy, family therapy, or coparenting therapy is the right fit
-              at first. The appointment request form helps the office understand
-              what kind of support you are looking for, how scheduling should be
-              coordinated, and whether therapy in Fort Thomas or virtual therapy
-              in Kentucky and Ohio may be appropriate.
-            </p>
-            <CardGrid cards={STARTING_POINTS} />
-            <div className={styles['kbc-section-link-row']}>
-              <button
-                type="button"
-                className={styles['kbc-pill']}
-                onClick={() => setIsConsultationOpen(true)}
-              >
-                Request an Appointment
-              </button>
-              <a href="/approach" className={styles['kbc-link-quiet']}>
-                Learn about Kelly&rsquo;s approach
-              </a>
-            </div>
+      <section className={styles['kbc-warm-section']} id="where-to-start">
+        <div className={styles['kbc-page-inner']}>
+          <h2 className={styles['kbc-h2']}>
+            Not sure which <em>fits?</em>
+          </h2>
+          <ul className={`${styles['kbc-lines']} ${styles['kbc-lines-wide']}`}>
+            {STARTING_POINTS.map((point) => (
+              <li key={point.title}>
+                <h3>{point.title}</h3>
+                <p>
+                  <RichText text={point.body} />
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className={styles['kbc-letter-actions']}>
+            <RequestButton>Request an Appointment</RequestButton>
+            <Link href="/contact" className={styles['kbc-text-link']}>
+              Ask a question first
+            </Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className={styles['kbc-page-section-wrap']}>
-          <div className={styles['kbc-page-inner']}>
-            <SectionEyebrow>Questions</SectionEyebrow>
-            <h2 className={styles['kbc-page-h2']}>Therapy services FAQ.</h2>
-            <div className={styles['kbc-faq-list']}>
-              {servicesFaq.map((faq) => (
-                <details key={faq.question} className={styles['kbc-faq-item']}>
-                  <summary>{faq.question}</summary>
-                  <p>{faq.answer}</p>
-                </details>
-              ))}
-            </div>
+      <MeetStrip />
+
+      <section className={styles['kbc-page-section-wrap']}>
+        <div className={styles['kbc-page-inner']}>
+          <h2 className={styles['kbc-page-h2']}>
+            Questions about our <em>therapy services</em>
+          </h2>
+          <div className={styles['kbc-faq-list']}>
+            {servicesFaq.map((faq) => (
+              <details key={faq.question} className={styles['kbc-faq-item']}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
           </div>
-        </section>
-        <CtaBand
-          title="Ready to take the first step?"
-          body="You do not need to have everything figured out. Reach out and Kelly will follow up about fit, availability, and next steps."
-        >
-          <button
-            type="button"
-            className={styles['kbc-pill']}
-            onClick={() => setIsConsultationOpen(true)}
-          >
-            Schedule a Consultation
-          </button>
-          <a href="/contact" className={styles['kbc-link-quiet']}>
-            Contact Kelly
-          </a>
-        </CtaBand>
-      </main>
-      <Footer />
-      <ConsultationModal
-        isOpen={isConsultationOpen}
-        onClose={() => setIsConsultationOpen(false)}
-      />
-    </>
+        </div>
+      </section>
+
+      <CtaBand
+        title="You can start with one sentence."
+        body="Tell the office a little about what is going on. You will hear back about fit, open times, and what happens next."
+      >
+        <RequestButton>Request an Appointment</RequestButton>
+        <Link href="/fees-insurance" className={styles['kbc-link-quiet']}>
+          See fees and insurance
+        </Link>
+      </CtaBand>
+    </PageShell>
   );
 }

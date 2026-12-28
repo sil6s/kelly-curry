@@ -10,19 +10,21 @@ import {
 } from '@/src/data/serviceDetails';
 
 // Resolved on the server so guide text stays out of the client bundle.
-const FOCUS_LINKS: Record<ServiceSlug, string[]> = {
+const READ_NEXT: Record<ServiceSlug, string[]> = {
   'individual-therapy': [
     '/specialties/anxiety-therapy',
     '/specialties/depression-therapy',
     '/specialties/grief-counseling',
     '/specialties/trauma-therapy',
     '/specialties/life-transitions',
+    '/resources/how-often-should-you-go-to-therapy',
   ],
   'couples-therapy': [
     '/specialties/premarital-counseling',
     '/approach/emotionally-focused-therapy',
     '/resources/individual-or-couples-therapy',
     '/specialties/rebuilding-trust',
+    '/resources/ask-your-partner-to-try-couples-therapy',
     '/resources/does-insurance-cover-couples-therapy',
   ],
   'family-therapy': [
@@ -67,9 +69,7 @@ export default function Page({ params }: { params: { service: string } }) {
   return (
     <ServiceDetailPage
       slug={params.service}
-      focusCards={(FOCUS_LINKS[params.service as ServiceSlug] ?? []).map(
-        linkCard,
-      )}
+      readNext={(READ_NEXT[params.service as ServiceSlug] ?? []).map(linkCard)}
     />
   );
 }

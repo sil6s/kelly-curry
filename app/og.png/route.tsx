@@ -6,10 +6,7 @@ export const dynamic = 'force-static';
 
 export async function GET() {
   const headshot = await readFile(
-    path.join(
-      process.cwd(),
-      'src/assets/images/kelly-baker-curry-headshot.jpg',
-    ),
+    path.join(process.cwd(), 'src/assets/images/kelly-in-office.jpg'),
   );
   const src = `data:image/jpeg;base64,${headshot.toString('base64')}`;
 

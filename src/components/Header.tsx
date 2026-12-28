@@ -7,7 +7,14 @@ import styles from '../styles/Website.module.css';
 
 type NavLink = { label: string; href: string };
 type NavItem = NavLink & {
-  groups?: Array<{ heading?: string; links: NavLink[] }>;
+  groups?: Array<{
+    heading?: string;
+    links: NavLink[];
+    /** Set apart under the list, for the page that covers the whole group. */
+    more?: NavLink;
+  }>;
+  /** Shown across the bottom of the menu. */
+  footer?: NavLink;
 };
 
 const NAV: NavItem[] = [
@@ -28,18 +35,17 @@ const NAV: NavItem[] = [
     href: '/services',
     groups: [
       {
-        heading: 'Who is coming',
+        heading: 'Who is coming?',
         links: [
           { label: 'Individuals', href: '/services/individual-therapy' },
           { label: 'Couples', href: '/services/couples-therapy' },
           { label: 'Families', href: '/services/family-therapy' },
           { label: 'Co-parents', href: '/services/coparenting-therapy' },
-          { label: 'Online therapy', href: '/online-therapy' },
-          { label: 'Compare services', href: '/services' },
         ],
+        more: { label: 'Compare services', href: '/services' },
       },
       {
-        heading: 'What you need help with',
+        heading: 'What do you need help with?',
         links: [
           { label: 'Anxiety', href: '/specialties/anxiety-therapy' },
           { label: 'Depression', href: '/specialties/depression-therapy' },
@@ -49,10 +55,14 @@ const NAV: NavItem[] = [
             label: 'Stress and burnout',
             href: '/specialties/stress-and-burnout',
           },
-          { label: 'See all specialties', href: '/specialties' },
         ],
+        more: { label: 'See all specialties', href: '/specialties' },
       },
     ],
+    footer: {
+      label: 'Rather meet by video? See online therapy',
+      href: '/online-therapy',
+    },
   },
   { label: 'Fees', href: '/fees-insurance' },
   {
@@ -120,10 +130,11 @@ export default function Header({
           <LogoMark />
           <span className={styles['kbc-nav-brand-text']}>
             <span className={styles['kbc-nav-wordmark']}>
-              Kelly Baker Curry
+              Kelly Baker Curry{' '}
+              <span className={styles['kbc-nav-creds']}>MSW, MEd, LCSW</span>
             </span>
             <span className={styles['kbc-nav-descriptor']}>
-              Licensed Clinical Social Worker
+              Therapy for life, love and family
             </span>
           </span>
         </a>
@@ -144,7 +155,12 @@ export default function Header({
               {item.groups ? (
                 <div className={styles['kbc-nav-dropdown']}>
                   {item.groups.map((group) => (
-                    <div key={group.heading ?? item.label}>
+                    <div
+                      key={group.heading ?? item.label}
+                      className={styles['kbc-nav-group']}
+                      role="group"
+                      aria-label={group.heading ?? item.label}
+                    >
                       {group.heading ? (
                         <div className={styles['kbc-nav-heading']}>
                           {group.heading}
@@ -161,8 +177,30 @@ export default function Header({
                           {link.label}
                         </a>
                       ))}
+                      {group.more ? (
+                        <a
+                          href={group.more.href}
+                          className={styles['kbc-nav-more']}
+                          aria-current={
+                            pathname === group.more.href ? 'page' : undefined
+                          }
+                        >
+                          {group.more.label} →
+                        </a>
+                      ) : null}
                     </div>
                   ))}
+                  {item.footer ? (
+                    <a
+                      href={item.footer.href}
+                      className={styles['kbc-nav-footer']}
+                      aria-current={
+                        pathname === item.footer.href ? 'page' : undefined
+                      }
+                    >
+                      {item.footer.label} →
+                    </a>
+                  ) : null}
                 </div>
               ) : null}
             </div>
@@ -173,14 +211,14 @@ export default function Header({
               type="button"
               onClick={onRequestConsultation}
             >
-              Schedule a Consultation
+              Request an Appointment
             </button>
           ) : (
             <a
               className={`${styles['kbc-pill']} ${styles['kbc-pill-charcoal']}`}
               href="/#contact"
             >
-              Schedule a Consultation
+              Request an Appointment
             </a>
           )}
         </div>
@@ -240,8 +278,26 @@ export default function Header({
                           {link.label}
                         </a>
                       ))}
+                      {group.more ? (
+                        <a
+                          href={group.more.href}
+                          className={`${styles['kbc-mobile-menu-sublink']} ${styles['kbc-nav-more']}`}
+                          onClick={() => setMenuOpen(false)}
+                        >
+                          {group.more.label} →
+                        </a>
+                      ) : null}
                     </div>
                   ))}
+                  {item.footer ? (
+                    <a
+                      href={item.footer.href}
+                      className={`${styles['kbc-mobile-menu-sublink']} ${styles['kbc-nav-footer']}`}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {item.footer.label} →
+                    </a>
+                  ) : null}
                 </details>
               ) : (
                 <div
@@ -267,7 +323,7 @@ export default function Header({
                   onRequestConsultation();
                 }}
               >
-                Schedule a Consultation
+                Request an Appointment
               </button>
             ) : (
               <a
@@ -275,7 +331,7 @@ export default function Header({
                 href="/#contact"
                 onClick={() => setMenuOpen(false)}
               >
-                Schedule a Consultation
+                Request an Appointment
               </a>
             )}
           </nav>

@@ -254,7 +254,7 @@ export default function PatientResourcesPage() {
             className={styles['kbc-pill']}
             onClick={() => setIsConsultationOpen(true)}
           >
-            Start Appointment Request
+            Request an Appointment
           </button>
           <a href="/contact" className={styles['kbc-link-quiet']}>
             Contact Kelly

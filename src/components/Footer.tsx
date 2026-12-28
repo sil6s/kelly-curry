@@ -9,7 +9,10 @@ export default function Footer() {
       <div className={styles['kbc-footer-grid']}>
         <div className={styles['kbc-footer-brand']}>
           <LogoMark className={styles['kbc-footer-logo-mark']} />
-          <div className={styles['kbc-footer-wordmark']}>Kelly Baker Curry</div>
+          <div className={styles['kbc-footer-wordmark']}>
+            Kelly Baker Curry{' '}
+            <span className={styles['kbc-nav-creds']}>MSW, MEd, LCSW</span>
+          </div>
           <div className={styles['kbc-footer-descriptor']}>
             Therapist in Fort Thomas, KY
           </div>

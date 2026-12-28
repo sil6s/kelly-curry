@@ -347,7 +347,7 @@ export default function ApproachPage() {
                     className={styles['kbc-pill']}
                     onClick={() => setIsConsultationOpen(true)}
                   >
-                    Schedule a Consultation
+                    Request an Appointment
                   </button>
                   <a href="#sessions" className={styles['kbc-link-quiet']}>
                     See How Therapy Works
@@ -398,7 +398,7 @@ export default function ApproachPage() {
                 className={styles['kbc-pill']}
                 onClick={() => setIsConsultationOpen(true)}
               >
-                Schedule a Consultation
+                Request an Appointment
               </button>
             </div>
           </div>
@@ -728,7 +728,7 @@ export default function ApproachPage() {
             className={styles['kbc-pill']}
             onClick={() => setIsConsultationOpen(true)}
           >
-            Schedule a Consultation
+            Request an Appointment
           </button>
           <a href="/contact" className={styles['kbc-link-quiet']}>
             Contact Kelly

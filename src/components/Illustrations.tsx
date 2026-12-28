@@ -85,34 +85,231 @@ export function Bloom({
   );
 }
 
+type StoneShape = {
+  x: number;
+  y: number;
+  /** Half width and half height. */
+  w: number;
+  h: number;
+  /** Shifts the crown sideways, so no two stones look stamped. */
+  lean: number;
+  tilt: number;
+  fill: string;
+  shade: string;
+  marks: string;
+};
+
+/** Bottom to top, the order they are set down. */
+const STONES: StoneShape[] = [
+  {
+    x: 322,
+    y: 628,
+    w: 204,
+    h: 62,
+    lean: -0.12,
+    tilt: 0,
+    fill: SAND,
+    shade: '#d9cebb',
+    marks: 'M-128 4C-84 -10 -40 -8 -6 2M34 -22C70 -28 108 -20 136 -6M58 18h22',
+  },
+  {
+    x: 308,
+    y: 519,
+    w: 160,
+    h: 56,
+    lean: 0.16,
+    tilt: -1.5,
+    fill: MIST,
+    shade: '#ddd0d0',
+    marks: 'M-104 -6C-70 -20 -30 -20 2 -12M20 14C52 8 84 8 108 -2',
+  },
+  {
+    x: 330,
+    y: 422,
+    w: 124,
+    h: 48,
+    lean: -0.18,
+    tilt: 2,
+    fill: SAGE,
+    shade: '#b5bfad',
+    marks: 'M-78 2C-52 -10 -24 -12 0 -6M26 -18C46 -20 66 -14 80 -4M8 14h18',
+  },
+  {
+    x: 314,
+    y: 339,
+    w: 92,
+    h: 40,
+    lean: 0.14,
+    tilt: -2.5,
+    fill: BLUSH,
+    shade: '#d1b8ae',
+    marks: 'M-56 -2C-36 -14 -12 -14 8 -8M22 10C36 8 50 4 60 -2',
+  },
+  {
+    x: 325,
+    y: 273,
+    w: 60,
+    h: 30,
+    lean: -0.1,
+    tilt: 3,
+    fill: SAND,
+    shade: '#d9cebb',
+    marks: 'M-32 -2C-18 -10 0 -10 12 -5M22 6h9',
+  },
+];
+
+function stonePath({ w, h, lean }: StoneShape) {
+  const crown = lean * w;
+  return [
+    `M${-w} ${h * 0.1}`,
+    `C${-w} ${-h * 0.62} ${crown - w * 0.52} ${-h} ${crown} ${-h}`,
+    `C${crown + w * 0.56} ${-h} ${w} ${-h * 0.56} ${w} ${h * 0.08}`,
+    `C${w} ${h * 0.72} ${w * 0.62} ${h} ${w * 0.05} ${h}`,
+    `C${-w * 0.6} ${h} ${-w} ${h * 0.76} ${-w} ${h * 0.1}Z`,
+  ].join('');
+}
+
+function Stone({ stone, index }: { stone: StoneShape; index: number }) {
+  const shape = stonePath(stone);
+  const clip = `kbc-stone-${index}`;
+  const above = STONES[index + 1];
+  return (
+    <g transform={`translate(${stone.x} ${stone.y}) rotate(${stone.tilt})`}>
+      <clipPath id={clip}>
+        <path d={shape} />
+      </clipPath>
+      <path d={shape} fill={stone.shade} />
+      <g clipPath={`url(#${clip})`}>
+        {/* Light falls from the upper right, where the sun is. */}
+        <path
+          d={shape}
+          transform={`translate(${stone.w * 0.07} ${-stone.h * 0.32})`}
+          fill={stone.fill}
+        />
+        {above ? (
+          <ellipse
+            cx={above.x - stone.x - 8}
+            cy={-stone.h}
+            rx={above.w * 0.74}
+            ry="15"
+            fill={INK}
+            opacity="0.13"
+          />
+        ) : null}
+        <path
+          d={stone.marks}
+          stroke={INK}
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity="0.28"
+        />
+        {[-0.62, -0.3, 0.12, 0.44, 0.7].map((at, dot) => (
+          <circle
+            key={at}
+            cx={at * stone.w}
+            cy={(dot % 2 ? 0.42 : 0.16) * stone.h}
+            r={dot % 3 ? 1.8 : 2.6}
+            fill={INK}
+            opacity="0.24"
+          />
+        ))}
+      </g>
+      <path d={shape} {...LINE} />
+    </g>
+  );
+}
+
+function Grass({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+  return (
+    <path
+      d="M0 0C-2 -14 -8 -24 -16 -30M3 0C3 -18 4 -30 9 -42M7 0C9 -12 16 -20 25 -24"
+      transform={`translate(${x} ${y}) scale(${scale})`}
+      {...LINE}
+      strokeWidth={2.5 / scale}
+    />
+  );
+}
+
+/** Balanced stones on a grassy bank, framed in the arch used for photos. */
 export function StonesArt({ className }: ArtProps) {
+  const bank = 'M0 684C90 668 180 672 290 678C420 685 520 664 640 674';
   return (
     <svg
-      viewBox="1240 375 600 785"
+      viewBox="0 0 640 830"
       className={className}
       fill="none"
       aria-hidden="true"
     >
-      <circle
-        cx="1727"
-        cy="445"
-        r="57"
-        fill={MIST}
-        stroke={GOLD}
-        strokeWidth="3"
-      />
-      <Bird x={1614} y={512} />
-      <g {...LINE}>
-        <ellipse cx="1544" cy="672" rx="64" ry="34" fill={SAND} />
-        <ellipse cx="1537" cy="749" rx="94" ry="43" fill={BLUSH} />
-        <ellipse cx="1550" cy="845" rx="127" ry="53" fill={SAGE} />
-        <ellipse cx="1527" cy="959" rx="167" ry="60" fill={MIST} />
-        <ellipse cx="1541" cy="1082" rx="217" ry="63" fill={SAND} />
-        <path d="M1257 1145H1824" />
-        <path d="M1770 1145C1770 1112 1776 1090 1787 1072" />
+      <clipPath id="kbc-stones-arch">
+        <path d="M0 830V320a320 320 0 0 1 640 0V830Z" />
+      </clipPath>
+      <g clipPath="url(#kbc-stones-arch)">
+        <path d="M0 0H640V830H0Z" fill="#f6ece7" />
+        <circle
+          cx="476"
+          cy="196"
+          r="50"
+          fill="#fbf6ec"
+          stroke={GOLD}
+          strokeWidth="3"
+        />
+        <Bird x={128} y={262} />
+        <Bird x={196} y={228} />
+
+        <path
+          d="M0 560C90 496 170 484 262 528C360 574 470 470 640 512V830H0Z"
+          fill="#e6e9e0"
+        />
+        <path
+          d="M0 616C120 572 220 590 330 612C450 636 540 582 640 588V830H0Z"
+          fill={SAGE}
+        />
+        <path
+          d="M0 616C120 572 220 590 330 612C450 636 540 582 640 588"
+          {...LINE}
+          strokeWidth="2.5"
+        />
+
+        <path d={`${bank}V830H0Z`} fill={SOIL} />
+        <path d={bank} {...LINE} />
+        <g {...LINE} strokeWidth="2.5" opacity="0.5">
+          <path d="M58 742h34M150 784h52M262 752h26M392 790h44M486 746h38M566 786h26" />
+        </g>
+        <g {...LINE} strokeWidth="2.5">
+          <ellipse cx="112" cy="768" rx="17" ry="10" fill={SAND} />
+          <ellipse cx="338" cy="778" rx="21" ry="12" fill={BLUSH} />
+          <ellipse cx="534" cy="768" rx="15" ry="9" fill={MIST} />
+        </g>
+        <ellipse cx="306" cy="690" rx="222" ry="15" fill={INK} opacity="0.15" />
+
+        {STONES.map((stone, index) => (
+          <g key={stone.y} data-stone={index}>
+            <Stone stone={stone} index={index} />
+          </g>
+        ))}
+
+        <g data-sway>
+          <path d="M562 688C560 646 566 606 580 570" {...LINE} />
+          <Leaf x={562} y={650} scale={1.05} />
+          <Leaf x={565} y={632} flip scale={1.05} />
+          <Leaf x={571} y={600} scale={0.9} />
+          <Bloom x={583} y={556} scale={0.92} />
+        </g>
+        <g data-sway="late">
+          <path d="M74 688C78 658 74 632 64 606" {...LINE} />
+          <Leaf x={76} y={660} flip />
+          <Leaf x={74} y={640} />
+          <Leaf x={64} y={607} flip scale={0.8} fill={BLUSH} />
+        </g>
+        <Grass x={116} y={694} />
+        <Grass x={168} y={698} scale={0.8} />
+        <Grass x={468} y={700} />
+        <Grass x={516} y={694} scale={0.85} />
+        <g {...LINE} strokeWidth="2.5">
+          <path d="M408 702c0 -14 10 -21 24 -21s25 8 25 21Z" fill={BLUSH} />
+          <path d="M196 706c0 -11 8 -16 19 -16s20 6 20 16Z" fill={MIST} />
+        </g>
       </g>
-      <Leaf x={1775} y={1102} />
-      <Leaf x={1787} y={1072} flip />
     </svg>
   );
 }
@@ -140,6 +337,7 @@ export function PathArt({ className }: ArtProps) {
       aria-hidden="true"
     >
       <circle
+        data-sun
         cx="1427"
         cy="800"
         r="70"

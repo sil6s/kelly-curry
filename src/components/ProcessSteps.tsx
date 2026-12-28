@@ -1,5 +1,6 @@
 import { SectionEyebrow } from './Atoms';
 import { GrowthArt } from './Illustrations';
+import { RequestButton } from './PageShell';
 import styles from '../styles/Website.module.css';
 
 const STEPS = [
@@ -29,11 +30,7 @@ const STEPS = [
   },
 ] as const;
 
-export default function ProcessSteps({
-  onRequestConsultation,
-}: {
-  onRequestConsultation: () => void;
-}) {
+export default function ProcessSteps() {
   return (
     <section className={styles['kbc-process']} id="process">
       <div className={styles['kbc-process-inner']}>
@@ -61,15 +58,9 @@ export default function ProcessSteps({
           ))}
         </div>
         <div className={styles['kbc-process-cta']}>
-          <button
-            type="button"
-            className={styles['kbc-pill']}
-            onClick={onRequestConsultation}
-          >
-            Start Appointment Request
-          </button>
+          <RequestButton>Request an Appointment</RequestButton>
           <a href="/contact" className={styles['kbc-link-quiet']}>
-            Contact Kelly
+            Ask a question first
           </a>
         </div>
       </div>

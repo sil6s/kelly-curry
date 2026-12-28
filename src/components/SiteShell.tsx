@@ -1,63 +1,75 @@
-'use client';
-
-import { useState } from 'react';
+import healingHero from '../assets/images/healing-hero.jpg';
+import { breadcrumbSchema, faqSchema, homeFaq, SITE_URL } from '../data/seo';
+import { PHONE, PHONE_HREF } from '../data/practice';
+import styles from '../styles/Website.module.css';
 import Approach from './Approach';
+import { SectionEyebrow } from './Atoms';
 import BlogPreview from './BlogPreview';
-import ConsultationModal from './ConsultationModal';
 import Contact from './Contact';
-import HomeOffice from './HomeOffice';
-import PaceBand from './PaceBand';
-import FlexibleSessions from './FlexibleSessions';
-import Fees from './Fees';
-import Footer from './Footer';
-import Header from './Header';
-import Hero from './Hero';
 import HelpWith from './HelpWith';
-import LocationArrival from './LocationArrival';
+import HomeFees from './HomeFees';
+import HomeOffice from './HomeOffice';
 import MeetKelly from './MeetKelly';
-import Office from './Office';
-import PatientResourcesPreview from './PatientResourcesPreview';
+import PageShell, { RequestButton } from './PageShell';
+import PhotoHero from './PhotoHero';
 import ProcessSteps from './ProcessSteps';
 import Services from './Services';
-import { homeFaq, faqSchema, breadcrumbSchema, SITE_URL } from '../data/seo';
-import styles from '../styles/Website.module.css';
 
+/** Ordered by what a new visitor asks: can she help, who is she, how do I start. */
 export default function SiteShell() {
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
-
   return (
-    <>
-      <Header onRequestConsultation={() => setIsConsultationOpen(true)} />
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              faqSchema(homeFaq),
-              breadcrumbSchema([{ name: 'Home', url: SITE_URL }]),
-            ]).replace(/</g, '\\u003c'),
-          }}
-        />
-        <Hero onRequestConsultation={() => setIsConsultationOpen(true)} />
-        <MeetKelly />
-        <HomeOffice />
-        <Approach />
-        <Services />
-        <FlexibleSessions linen />
+    <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            faqSchema(homeFaq),
+            breadcrumbSchema([{ name: 'Home', url: SITE_URL }]),
+          ]).replace(/</g, '\\u003c'),
+        }}
+      />
+      <div className={styles['kbc-home']}>
+        <PhotoHero
+          photo={healingHero}
+          alt="Woman with open arms in a sunlit field"
+        >
+          <SectionEyebrow>
+            Individuals, Couples, Families &amp; Co-parents
+          </SectionEyebrow>
+          <h1 className={styles['kbc-h1']}>
+            Therapy in Fort&nbsp;Thomas, Kentucky
+            <span className={styles['kbc-hero-sub']}>
+              A calm space to <em>heal</em> and grow.
+            </span>
+          </h1>
+          <p className={styles['kbc-body']}>
+            Kelly Baker Curry, LCSW, is a therapist in Fort Thomas who meets
+            with clients in person, online across Kentucky and Ohio, or a mix of
+            both.
+          </p>
+          <div className={styles['kbc-photo-hero-actions']}>
+            <RequestButton>Request an Appointment</RequestButton>
+            {PHONE_HREF ? (
+              <a href={PHONE_HREF} className={styles['kbc-text-link']}>
+                or call {PHONE}
+              </a>
+            ) : null}
+          </div>
+        </PhotoHero>
         <HelpWith />
-        <PaceBand />
-        <ProcessSteps
-          onRequestConsultation={() => setIsConsultationOpen(true)}
-        />
-        <PatientResourcesPreview />
-        <section className={styles['kbc-page-section-wrap']}>
+        <Services />
+        <MeetKelly />
+        <Approach />
+        <HomeOffice waysToMeet />
+        <ProcessSteps />
+        <HomeFees />
+        <section className={styles['kbc-warm-section']} id="questions">
           <div
             className={`${styles['kbc-page-inner']} ${styles['kbc-home-faq']}`}
           >
             <div className={styles['kbc-home-faq-header']}>
-              <div className={styles['kbc-eyebrow']}>Questions</div>
               <h2 className={styles['kbc-page-h2']}>
-                Questions about <em>beginning therapy.</em>
+                Questions about <em>beginning therapy</em>
               </h2>
             </div>
             <div className={styles['kbc-faq-list']}>
@@ -68,29 +80,11 @@ export default function SiteShell() {
                 </details>
               ))}
             </div>
-            <div className={styles['kbc-section-link-row']}>
-              <a href="/services" className={styles['kbc-pill']}>
-                Explore Services
-              </a>
-              <a href="/contact" className={styles['kbc-link-quiet']}>
-                Ask a General Question
-              </a>
-            </div>
           </div>
         </section>
-        <BlogPreview />
         <Contact />
-        <Fees />
-        <Office />
-        <LocationArrival
-          onRequestConsultation={() => setIsConsultationOpen(true)}
-        />
-      </main>
-      <Footer />
-      <ConsultationModal
-        isOpen={isConsultationOpen}
-        onClose={() => setIsConsultationOpen(false)}
-      />
-    </>
+        <BlogPreview />
+      </div>
+    </PageShell>
   );
 }
