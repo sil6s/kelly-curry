@@ -5705,6 +5705,65 @@ a.kbc-insurance-card:focus-visible {
 .kbc-book-note a {
   color: var(--dusty-rose);
 }
+.kbc-pill.kbc-book-button {
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 16px 32px;
+  border-radius: 40px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: none;
+}
+.kbc-book-button svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kbc-book-cta {
+  margin-top: 28px;
+}
+.kbc-directions-steps .kbc-book-cta {
+  margin-top: 20px;
+}
+.kbc-book-cta p {
+  margin: 16px 0 0;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #5f5a54;
+}
+.kbc-book-finish {
+  margin-top: 48px;
+  padding: 36px 32px;
+  background: var(--cream);
+  border-radius: 24px;
+  text-align: center;
+}
+.kbc-book-finish h3 {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+.kbc-book-ready .kbc-book-button {
+  width: 100%;
+  padding: 16px 20px;
+}
+@media (max-width: 640px) {
+  .kbc-pill.kbc-book-button {
+    width: 100%;
+    padding: 16px 20px;
+  }
+}
 .kbc-book-ready {
   position: sticky;
   top: 112px;

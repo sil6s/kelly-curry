@@ -24,7 +24,16 @@ const READY: Array<{ icon: SoftIconName; label: string }> = [
 ];
 
 function BookButton() {
-  return <PortalLink className={styles['kbc-pill']}>Start booking</PortalLink>;
+  return (
+    <PortalLink
+      className={`${styles['kbc-pill']} ${styles['kbc-book-button']}`}
+    >
+      Book your appointment
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </PortalLink>
+  );
 }
 
 function CallLine({ lead }: { lead: string }) {
@@ -78,11 +87,14 @@ export default function BookPage() {
           Kelly uses for scheduling. Here is what each step looks like, so
           nothing catches you off guard.
         </p>
-        <div className={styles['kbc-hero-actions']}>
+        <div className={styles['kbc-book-cta']}>
           <BookButton />
-          <a href="#steps" className={styles['kbc-link-quiet']}>
-            See the steps
-          </a>
+          <p>
+            Opens Kelly’s secure SimplePractice page in a new tab.{' '}
+            <a href="#steps" className={styles['kbc-text-link']}>
+              See the steps first
+            </a>
+          </p>
         </div>
       </PageHero>
 
@@ -94,9 +106,12 @@ export default function BookPage() {
               <li>
                 <h3>Choose “I’m a New Client”</h3>
                 <p>
-                  The booking page opens in a new tab. Pick the green button.
-                  You do not need an account.
+                  Open the booking page with the button below, then pick the
+                  green “I’m a New Client” button. You do not need an account.
                 </p>
+                <div className={styles['kbc-book-cta']}>
+                  <BookButton />
+                </div>
               </li>
               <li>
                 <h3>Select your service</h3>
@@ -145,6 +160,10 @@ export default function BookPage() {
                 </p>
               </li>
             </ol>
+            <div className={styles['kbc-book-finish']}>
+              <h3>That’s it. Ready to pick a time?</h3>
+              <BookButton />
+            </div>
           </div>
 
           <aside className={styles['kbc-book-ready']}>
