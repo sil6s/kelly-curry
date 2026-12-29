@@ -44,7 +44,7 @@ const SERVICES: Array<{
     photo: fatherCarrying,
     alt: 'Father carrying two small children through a field of poppies',
     position: '24% center',
-    title: 'Co-parenting Therapy',
+    title: 'Coparenting Therapy or Divorce Support',
     body: 'Clearer communication and steadier decisions for your kids.',
   },
 ];

@@ -120,7 +120,7 @@ export const areas: ContentPage[] = [
       {
         heading: 'Insurance for Ohio residents',
         paragraphs: [
-          'Insurance may be available for individual therapy. Plans can treat out-of-state offices and telehealth differently, so [ask your insurer](/resources/therapy-cost-and-insurance) about both before your first appointment. Couples, family, and coparenting therapy are [self-pay](/fees-insurance#couples-family-insurance).',
+          'Insurance may be available for individual therapy. Plans can treat out-of-state offices and telehealth differently, so [ask your insurer](/resources/therapy-cost-and-insurance) about both before your first appointment. Couples, family, coparenting, and divorce support sessions are [self-pay](/fees-insurance#couples-family-insurance).',
         ],
       },
     ],
@@ -219,7 +219,7 @@ export const onlineTherapy: ContentPage = {
     {
       question: 'Does insurance cover online therapy?',
       answer:
-        'Insurance may be available for individual therapy, and coverage for telehealth depends on your plan. Couples, family, and coparenting therapy are self-pay.',
+        'Insurance may be available for individual therapy, and coverage for telehealth depends on your plan. Couples, family, coparenting, and divorce support sessions are self-pay.',
     },
   ],
   related: [

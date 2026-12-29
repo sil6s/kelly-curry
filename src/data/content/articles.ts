@@ -168,7 +168,7 @@ export const articles: ContentPage[] = [
       'What therapy costs at a Fort Thomas, KY practice, how in-network, out-of-network, and self-pay differ, and what to ask your insurance company.',
     summary:
       'Rates, in-network and out-of-network basics, and what to ask your insurer.',
-    lead: 'At Kelly’s practice, a 50-minute session is $150 for individual, $175 for couples, $200 for family, and $225 for coparenting therapy. Insurance may be available for individual therapy. The other services are self-pay.',
+    lead: 'At Kelly’s practice, a 50-minute session is $150 for individual, $175 for couples, $200 for family, and $225 for coparenting therapy or divorce support. Insurance may be available for individual therapy. The other services are self-pay.',
     sections: [
       {
         heading: 'Three ways people pay',

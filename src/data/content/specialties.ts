@@ -411,7 +411,7 @@ export const specialties: ContentPage[] = [
       {
         question: 'Does Kelly offer therapy during a divorce?',
         answer:
-          'Yes. Individual therapy can support you through separation or divorce, and coparenting therapy is available for parents. Neither is legal advice or a custody evaluation.',
+          'Yes. Kelly offers coparenting therapy or divorce support, which is self-pay. It is not legal advice or a custody evaluation.',
       },
     ],
     related: [

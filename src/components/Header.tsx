@@ -41,7 +41,10 @@ const NAV: NavItem[] = [
           { label: 'Individuals', href: '/services/individual-therapy' },
           { label: 'Couples', href: '/services/couples-therapy' },
           { label: 'Families', href: '/services/family-therapy' },
-          { label: 'Co-parents', href: '/services/coparenting-therapy' },
+          {
+            label: 'Coparenting or divorce',
+            href: '/services/coparenting-therapy',
+          },
         ],
         more: { label: 'Compare services', href: '/services' },
       },

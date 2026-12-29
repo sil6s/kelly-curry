@@ -36,6 +36,7 @@ const READ_NEXT: Record<ServiceSlug, string[]> = {
     '/fees-insurance',
   ],
   'coparenting-therapy': [
+    '/specialties/divorce-counseling',
     '/areas-served/coparenting-therapy-cincinnati',
     '/resources/coparenting-in-northern-kentucky',
     '/resources/parallel-parenting-vs-coparenting',

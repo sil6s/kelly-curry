@@ -1,5 +1,5 @@
 import type { ContentPage } from './content/types';
-import { EMAIL, PHONE, SITE_URL } from './practice';
+import { SITE_URL } from './practice';
 
 export { SITE_URL };
 
@@ -7,12 +7,12 @@ export const homeFaq = [
   {
     question: 'How much does therapy cost?',
     answer:
-      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy or divorce support.',
   },
   {
     question: 'Do you take insurance?',
     answer:
-      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, UMR, Medical Mutual, MedBen, Custom Design Benefits, and Lyra. Couples, family, and coparenting therapy are self-pay.',
+      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, UMR, Medical Mutual, MedBen, Custom Design Benefits, and Lyra. Couples, family, coparenting, and divorce support sessions are self-pay.',
   },
   {
     question: 'What happens in the first session?',
@@ -27,7 +27,7 @@ export const homeFaq = [
   {
     question: 'What if I do not know which type of therapy I need?',
     answer:
-      'That is fine, and it is common. Call, text, or send a message, and Kelly will help you decide between individual, couples, family, and coparenting therapy.',
+      'That is fine, and it is common. Call, text, or send a message, and Kelly will help you decide between individual therapy, couples therapy, family therapy, and coparenting therapy or divorce support.',
   },
 ];
 
@@ -35,17 +35,17 @@ export const servicesFaq = [
   {
     question: 'Which of these therapy services is right for me?',
     answer:
-      'Start with who the problem involves. If it is mostly about how you feel, choose individual therapy. If it is between you and a partner, choose couples therapy. Family therapy is for the wider family, and coparenting therapy is for parents who live apart. If you are unsure, call, text, or send a message and the office can help.',
+      'Start with who the problem involves. If it is mostly about how you feel, choose individual therapy. If it is between you and a partner, choose couples therapy. Family therapy is for the wider family, and coparenting therapy or divorce support is for separation, divorce, and raising children across two homes. If you are unsure, call, text, or send a message and the office can help.',
   },
   {
     question: 'How much do therapy services cost?',
     answer:
-      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy or divorce support.',
   },
   {
     question: 'Which therapy services does insurance cover?',
     answer:
-      'Kelly accepts several insurance plans for individual therapy. Couples, family, and coparenting therapy are self-pay at this practice.',
+      'Kelly accepts several insurance plans for individual therapy. Couples, family, coparenting, and divorce support sessions are self-pay at this practice.',
   },
   {
     question: 'Are therapy services available online?',
@@ -63,7 +63,7 @@ export const feesFaq = [
   {
     question: 'How much does therapy with Kelly cost?',
     answer:
-      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy or divorce support.',
   },
   {
     question: 'Does Kelly take insurance?',
@@ -73,7 +73,7 @@ export const feesFaq = [
   {
     question: 'Is couples or family therapy covered by insurance?',
     answer:
-      'No. Couples, family, and coparenting therapy are self-pay at this practice. Insurance generally covers treatment of a diagnosed condition in one person, while this work focuses on the relationship itself.',
+      'No. Couples, family, coparenting, and divorce support sessions are self-pay at this practice. Insurance generally covers treatment of a diagnosed condition in one person, while this work focuses on the relationship itself.',
   },
   {
     question: 'Can I use out-of-network benefits?',
@@ -86,7 +86,7 @@ export const bookingFaq = [
   {
     question: 'Can I use insurance?',
     answer:
-      'Yes, for individual therapy only. Couples, family, and coparenting sessions are self-pay. If you plan to use insurance, have photos of the front and back of your card ready.',
+      'Yes, for individual therapy only. Couples, family, coparenting, and divorce support sessions are self-pay. If you plan to use insurance, have photos of the front and back of your card ready.',
   },
   {
     question: 'What if I do not see my service or a time that works?',
@@ -101,7 +101,7 @@ export const bookingFaq = [
   {
     question: 'How much is a session?',
     answer:
-      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy or divorce support.',
   },
 ];
 
@@ -217,145 +217,3 @@ export function contentSchema(
     ]),
   ];
 }
-
-export const siteSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      name: 'Kelly Baker Curry, LCSW',
-      url: SITE_URL,
-      description:
-        'Therapy in Fort Thomas, Kentucky, for individuals, couples, families, and co-parents, with services for clients in Kentucky and Ohio.',
-      inLanguage: 'en-US',
-    },
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/#business`,
-      name: 'Kelly Baker Curry, LCSW',
-      url: SITE_URL,
-      image: `${SITE_URL}/og.png`,
-      logo: `${SITE_URL}/icon.svg`,
-      ...(PHONE ? { telephone: PHONE } : {}),
-      email: EMAIL,
-      hasMap:
-        'https://www.google.com/maps/search/?api=1&query=337%20Tower%20Hill%20Road%20Fort%20Thomas%20KY%2041075',
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-          opens: '09:00',
-          closes: '18:00',
-        },
-      ],
-      priceRange: '$150-$225',
-      description:
-        'Kelly Baker Curry, MSW, MEd, LCSW provides individual therapy, couples therapy, family therapy, and coparenting therapy in Fort Thomas, Kentucky, serving clients in Kentucky and Ohio.',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '337 Tower Hill Road',
-        addressLocality: 'Fort Thomas',
-        addressRegion: 'KY',
-        postalCode: '41075',
-        addressCountry: 'US',
-      },
-      areaServed: ['Fort Thomas, KY', 'Northern Kentucky', 'Kentucky', 'Ohio'],
-      founder: {
-        '@id': `${SITE_URL}/#kelly`,
-      },
-      knowsAbout: [
-        'Individual therapy',
-        'Couples therapy',
-        'Family therapy',
-        'Anxiety therapy',
-        'Grief counseling',
-        'Trauma therapy',
-        'Relationship stress',
-        'CBT',
-        'ACT',
-        'EFT',
-      ],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Therapy services',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Individual Therapy',
-              url: `${SITE_URL}/services/individual-therapy`,
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Couples Therapy',
-              url: `${SITE_URL}/services/couples-therapy`,
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Family Therapy',
-              url: `${SITE_URL}/services/family-therapy`,
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Coparenting Therapy',
-              url: `${SITE_URL}/services/coparenting-therapy`,
-            },
-          },
-        ],
-      },
-    },
-    {
-      '@type': 'Person',
-      '@id': `${SITE_URL}/#kelly`,
-      name: 'Kelly Baker Curry',
-      honorificSuffix: 'MSW, MEd, LCSW',
-      jobTitle: 'Licensed Clinical Social Worker',
-      url: `${SITE_URL}/about`,
-      hasCredential: [
-        {
-          '@type': 'EducationalOccupationalCredential',
-          credentialCategory: 'license',
-          name: 'Licensed Clinical Social Worker (LCSW), Kentucky',
-          identifier: '254297',
-        },
-        {
-          '@type': 'EducationalOccupationalCredential',
-          credentialCategory: 'license',
-          name: 'Licensed Independent Social Worker (LISW), Ohio',
-          identifier: 'I.2304547',
-        },
-      ],
-      worksFor: {
-        '@id': `${SITE_URL}/#business`,
-      },
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Northern Kentucky University',
-      },
-      areaServed: ['Fort Thomas, KY', 'Northern Kentucky', 'Kentucky', 'Ohio'],
-      knowsAbout: [
-        'Individual therapy',
-        'Couples therapy',
-        'Family therapy',
-        'Anxiety',
-        'Grief',
-        'Trauma',
-        'Relationship stress',
-        'CBT',
-        'ACT',
-        'EFT',
-      ],
-    },
-  ],
-};

@@ -60,7 +60,7 @@ const PRICING = [
     payOnly: 'Self-pay only',
   },
   {
-    title: 'Co-parenting Therapy',
+    title: 'Coparenting Therapy or Divorce Support',
     price: '$225',
     duration: '50 minutes',
     note: 'per session',

@@ -133,14 +133,14 @@ function schemaFor(service: ServiceDetail) {
           {
             '@type': 'ListItem',
             position: 3,
-            name: service.title,
+            name: service.officialName,
             item: url,
           },
         ],
       },
       {
         '@type': 'Service',
-        name: `${service.title} with Kelly Baker Curry, MSW, MEd, LCSW`,
+        name: `${service.officialName} with Kelly Baker Curry, LCSW`,
         url,
         provider: {
           '@id': 'https://kbc-therapy.com/#business',
@@ -151,13 +151,13 @@ function schemaFor(service: ServiceDetail) {
           'Kentucky',
           'Ohio',
         ],
-        serviceType: service.title,
+        serviceType: service.officialName,
         description: service.metaDescription,
         offers: {
           '@type': 'Offer',
           price: service.rate.replace('$', ''),
           priceCurrency: 'USD',
-          description: service.rateNote,
+          description: `${service.payment}. ${service.rate} ${service.rateNote}.`,
         },
       },
       {
@@ -248,7 +248,7 @@ export default function ServiceDetailPage({
         />
 
         <PhotoHero photo={hero.src} alt={hero.alt} position={hero.position}>
-          <SectionEyebrow>{service.title}</SectionEyebrow>
+          <SectionEyebrow>{service.officialName}</SectionEyebrow>
           <h1 className={styles['kbc-h1']}>
             {service.heading.text} <em>{service.heading.em}</em>
           </h1>

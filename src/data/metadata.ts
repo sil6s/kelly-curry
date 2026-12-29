@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { BUSINESS_NAME } from './practice';
 
 const OG_IMAGE = {
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: 'Kelly Baker Curry, LCSW. Therapy in Fort Thomas, Kentucky.',
+  alt: `${BUSINESS_NAME}. Therapy in Fort Thomas, Kentucky.`,
 };
 
 /**
@@ -32,7 +33,7 @@ export function pageMetadata({
       title,
       description: ogDescription,
       url: path,
-      siteName: 'Kelly Baker Curry, LCSW',
+      siteName: BUSINESS_NAME,
       locale: 'en_US',
       type,
       images: [OG_IMAGE],

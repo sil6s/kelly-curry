@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import JsonLd from '@/src/components/JsonLd';
 import { pageMetadata } from '@/src/data/metadata';
-import { SITE_URL, siteSchema } from '@/src/data/seo';
+import { SITE_URL } from '@/src/data/practice';
+import { siteSchema } from '@/src/data/siteSchema';
 import './globals.css';
 
 // Self-hosted: next/font/google fails the build when its fetch from Google
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     path: '/',
     title: 'Therapist in Fort Thomas KY | Kelly Baker Curry, LCSW',
     description:
-      'Kelly Baker Curry, MSW, MEd, LCSW, offers individual, couples, family, and coparenting therapy in Fort Thomas, KY, serving clients in Kentucky and Ohio.',
+      'Individual, couples, and family therapy, plus coparenting therapy or divorce support, in Fort Thomas, KY and online. Kelly Baker Curry, LCSW.',
   }),
   alternates: undefined,
   metadataBase: new URL(SITE_URL),
