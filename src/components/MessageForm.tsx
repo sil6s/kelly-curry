@@ -3,6 +3,7 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 import Turnstile from 'react-turnstile';
+import { RequestButton } from './PageShell';
 import PortalLink from './PortalLink';
 import styles from '../styles/Website.module.css';
 
@@ -44,7 +45,7 @@ const initialGeneralContactForm: GeneralContactForm = {
   companyWebsite: '',
 };
 
-/** General questions to the office. New clients are sent to the request form. */
+/** General questions to the office. New clients are sent to online booking. */
 export default function MessageForm() {
   const [generalForm, setGeneralForm] = useState<GeneralContactForm>(
     initialGeneralContactForm,
@@ -179,25 +180,19 @@ export default function MessageForm() {
             Looking to begin therapy services?
           </h3>
           <p className={styles['kbc-body']}>
-            The Appointment Request form is the best next step because it asks
-            the right questions about service type, scheduling preferences, and
-            payment options.
+            New clients request an appointment through SimplePractice, the
+            secure service Kelly uses for scheduling. If you do not see the
+            service you need there, send a message instead.
           </p>
-          <p className={styles['kbc-body']}>
-            To request services as a new client, please complete the Appointment
-            Request form so the office can collect the right scheduling,
-            service, and payment information.
-          </p>
+
           <div className={styles['kbc-contact-page-cta-row']}>
-            <a href="/#contact" className={styles['kbc-pill']}>
-              Continue to Appointment Request
-            </a>
+            <RequestButton>Request an Appointment</RequestButton>
             <button
               type="button"
               className={styles['kbc-step-back-btn']}
               onClick={() => setField('reason', GENERAL_REASON)}
             >
-              I only have a general question
+              Send a message instead
             </button>
           </div>
         </div>

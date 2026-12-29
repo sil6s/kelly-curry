@@ -355,6 +355,7 @@ export const articles: ContentPage[] = [
         heading: 'When coparenting tips are not enough',
         paragraphs: [
           'If every exchange turns into a fight, a structured setting can help. [Coparenting therapy](/services/coparenting-therapy) focuses on communication, boundaries, and shared decisions. It is not legal advice, mediation, or a custody evaluation.',
+          'If working together is not possible right now, [parallel parenting](/resources/parallel-parenting-vs-coparenting) may be a better fit.',
           'If there has been abuse, your safety comes first. Speak with an attorney or advocate about what contact should look like before trying joint sessions.',
         ],
       },
@@ -373,8 +374,8 @@ export const articles: ContentPage[] = [
     ],
     related: [
       '/services/coparenting-therapy',
-      '/services/family-therapy',
-      '/specialties/life-transitions',
+      '/resources/parallel-parenting-vs-coparenting',
+      '/resources/coparenting-in-northern-kentucky',
       '/contact',
     ],
     sources: [
@@ -455,7 +456,7 @@ export const articles: ContentPage[] = [
     ],
     related: [
       '/specialties/grief-counseling',
-      '/services/family-therapy',
+      '/resources/grief-support-northern-kentucky',
       '/specialties/depression-therapy',
       '/resources/how-to-choose-a-therapist',
     ],

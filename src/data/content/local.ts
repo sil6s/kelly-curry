@@ -34,6 +34,28 @@ export const areas: ContentPage[] = [
         ],
       },
       {
+        heading: 'Find your area',
+        paragraphs: [
+          'Drive times, ways to meet, and what brings people in, for each side of Northern Kentucky:',
+        ],
+        bullets: [
+          '[Newport, Bellevue, and Campbell County](/areas-served/campbell-county-ky)',
+          '[Covington, Fort Mitchell, and Kenton County](/areas-served/covington-fort-mitchell-ky)',
+          '[Florence, Union, and Boone County](/areas-served/florence-union-ky)',
+        ],
+      },
+      {
+        heading: 'Local guides',
+        paragraphs: [
+          'These guides are written for people who live here, whether or not you become a client:',
+        ],
+        bullets: [
+          '[Marriage counseling in Northern Kentucky](/resources/marriage-counseling-northern-kentucky): cost, licenses, and what to ask',
+          '[Coparenting in Northern Kentucky](/resources/coparenting-in-northern-kentucky) after divorce or separation',
+          '[Grief support in Northern Kentucky](/resources/grief-support-northern-kentucky): groups, counseling, and help for children',
+        ],
+      },
+      {
         heading: 'In person or online',
         paragraphs: [
           'In-person appointments are held Monday to Thursday, 9am to 6pm. Virtual sessions are held on Fridays. [Online sessions](/online-therapy) can make regular therapy more realistic if you live farther out or have a full schedule. You can also [combine the two](/resources/in-person-or-online-therapy).',
@@ -77,13 +99,22 @@ export const areas: ContentPage[] = [
         heading: 'Why the Ohio license matters',
         paragraphs: [
           'For [online therapy](/online-therapy), what counts is where you are during the session, not where the therapist’s office is. Because Kelly holds a license in each state, you can meet from home in Ohio one week and in Fort Thomas the next.',
-          'In Ohio, her license is Licensed Independent Social Worker (LISW), number I.2304547. In Kentucky, it is Licensed Clinical Social Worker (LCSW), number 254927. The titles differ by state.',
+          'In Ohio, her license is Licensed Independent Social Worker (LISW), number I.2304547. In Kentucky, it is Licensed Clinical Social Worker (LCSW), number 254297. The titles differ by state.',
         ],
       },
       {
         heading: 'If you prefer to meet in person',
         paragraphs: [
           'There is one office, [in Fort Thomas, Kentucky](/areas-served/northern-kentucky). There is no Cincinnati office. Fort Thomas is just across the Ohio River and close to I-471, and some people like having therapy a little apart from work and home.',
+        ],
+      },
+      {
+        heading: 'Popular with Cincinnati clients',
+        paragraphs: ['These pages go into more detail for Ohio clients:'],
+        bullets: [
+          '[Couples therapy for Cincinnati couples](/areas-served/couples-therapy-cincinnati), in person or online',
+          '[Coparenting therapy](/areas-served/coparenting-therapy-cincinnati) when parents live in different states',
+          '[Hyde Park, Mt. Lookout, and Anderson](/areas-served/cincinnati-east-side), about 20 minutes away',
         ],
       },
       {

@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import styles from '../styles/Website.module.css';
 import { SectionEyebrow } from './Atoms';
-import ConsultationFlow from './ConsultationFlow';
+import BookingNotice from './BookingNotice';
 
 export default function Contact() {
   return (
@@ -13,20 +12,11 @@ export default function Contact() {
             There’s no wrong pace <em>for&nbsp;healing.</em>
           </h2>
           <p className={styles['kbc-body']}>
-            You do not need to have everything figured out. Choose the kind of
-            support you are looking for, and Kelly will follow up about fit,
-            open times, and next steps.
+            You do not need to have everything figured out. Request a time
+            online, or reach out with a question first.
           </p>
         </div>
-
-        <ConsultationFlow />
-
-        <div className={styles['kbc-contact-alt']}>
-          <span>Not ready to use the form?</span>
-          <Link href="/contact" className={styles['kbc-link-quiet']}>
-            Ask a question first
-          </Link>
-        </div>
+        <BookingNotice />
       </div>
     </section>
   );

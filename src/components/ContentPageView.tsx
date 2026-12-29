@@ -34,7 +34,10 @@ const PARENTS: Record<
     eyebrow: 'Therapy Blog',
     crumb: { name: 'Therapy Blog', path: '/resources' },
   },
-  area: { eyebrow: 'Areas Served' },
+  area: {
+    eyebrow: 'Areas Served',
+    crumb: { name: 'Areas Served', path: '/areas-served' },
+  },
   online: { eyebrow: 'Virtual Sessions' },
   insurance: {
     eyebrow: 'Accepted Insurance',
@@ -90,7 +93,7 @@ export default function ContentPageView({ page }: { page: ContentPage }) {
   ];
 
   return (
-    <PageShell service={page.service}>
+    <PageShell>
       <JsonLd data={contentSchema(page, crumbs)} />
 
       <PageHero

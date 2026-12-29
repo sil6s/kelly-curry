@@ -90,11 +90,7 @@ const SECTION: Array<[RegExp, string]> = [
   [/^\/contact/, 'Contact'],
 ];
 
-export default function Header({
-  onRequestConsultation,
-}: {
-  onRequestConsultation?: () => void;
-}) {
+export default function Header() {
   const pathname = usePathname() ?? '/';
   const section = SECTION.find(([pattern]) => pattern.test(pathname))?.[1];
   const [scrolled, setScrolled] = useState(false);
@@ -209,22 +205,12 @@ export default function Header({
           <PortalLink
             className={`${styles['kbc-pill']} ${styles['kbc-pill-outline']}`}
           />
-          {onRequestConsultation ? (
-            <button
-              className={`${styles['kbc-pill']} ${styles['kbc-pill-charcoal']}`}
-              type="button"
-              onClick={onRequestConsultation}
-            >
-              Request an Appointment
-            </button>
-          ) : (
-            <a
-              className={`${styles['kbc-pill']} ${styles['kbc-pill-charcoal']}`}
-              href="/#contact"
-            >
-              Request an Appointment
-            </a>
-          )}
+          <a
+            className={`${styles['kbc-pill']} ${styles['kbc-pill-charcoal']}`}
+            href="/book"
+          >
+            Request an Appointment
+          </a>
         </div>
         <button
           className={styles['kbc-hamburger']}
@@ -318,26 +304,13 @@ export default function Header({
                 </div>
               ),
             )}
-            {onRequestConsultation ? (
-              <button
-                className={`${styles['kbc-pill']} ${styles['kbc-mobile-menu-cta']}`}
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onRequestConsultation();
-                }}
-              >
-                Request an Appointment
-              </button>
-            ) : (
-              <a
-                className={`${styles['kbc-pill']} ${styles['kbc-mobile-menu-cta']}`}
-                href="/#contact"
-                onClick={() => setMenuOpen(false)}
-              >
-                Request an Appointment
-              </a>
-            )}
+            <a
+              className={`${styles['kbc-pill']} ${styles['kbc-mobile-menu-cta']}`}
+              href="/book"
+              onClick={() => setMenuOpen(false)}
+            >
+              Request an Appointment
+            </a>
             <PortalLink
               className={`${styles['kbc-pill']} ${styles['kbc-pill-outline']} ${styles['kbc-mobile-menu-portal']}`}
               onClick={() => setMenuOpen(false)}

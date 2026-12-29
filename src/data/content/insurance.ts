@@ -86,7 +86,6 @@ export const insurancePages: ContentPage[] = [
       },
       PARITY,
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -157,7 +156,6 @@ export const insurancePages: ContentPage[] = [
       },
       PARITY,
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -165,12 +163,12 @@ export const insurancePages: ContentPage[] = [
     kind: 'insurance',
     plan: 'BCBS',
     name: 'Blue Cross Blue Shield',
-    h1: 'Therapist who accepts Blue Cross Blue Shield in Fort Thomas, KY',
-    seoTitle: 'Blue Cross Blue Shield Therapist in Fort Thomas KY | LCSW',
+    h1: 'Therapist who accepts Anthem Blue Cross Blue Shield in Northern Kentucky',
+    seoTitle: 'Anthem BCBS Therapist in Northern Kentucky | LCSW',
     metaDescription:
-      'Kelly Baker Curry, LCSW accepts Blue Cross Blue Shield (BCBS) for individual therapy in Fort Thomas and online. What Anthem members should check first.',
+      'Therapist who accepts Anthem Blue Cross Blue Shield (BCBS) in Northern Kentucky, near Cincinnati. Individual therapy in Fort Thomas or online. What to check.',
     summary: 'BCBS and Anthem in Kentucky and Ohio, and what to ask.',
-    lead: 'Yes, Kelly accepts Blue Cross Blue Shield (BCBS) for individual therapy. BCBS is a group of separate local companies, so the first step is finding out which one issued your card.',
+    lead: 'Yes, Kelly accepts Blue Cross Blue Shield (BCBS) for individual therapy. In Kentucky and Ohio, your card will most likely say Anthem. BCBS is a group of separate local companies, so start by finding out which one issued your card, then confirm your plan with them.',
     sections: [
       {
         heading: 'Which Blue Cross Blue Shield company do you have?',
@@ -227,7 +225,6 @@ export const insurancePages: ContentPage[] = [
       },
       PARITY,
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -239,7 +236,7 @@ export const insurancePages: ContentPage[] = [
     seoTitle: 'UnitedHealthcare Therapist in Fort Thomas KY | LCSW',
     metaDescription:
       'Kelly Baker Curry, LCSW accepts UnitedHealthcare for individual therapy in Fort Thomas, KY and online. How Optum fits in and what to check first.',
-    summary: 'Using UnitedHealthcare, and where Optum comes in.',
+    summary: 'Using UnitedHealthcare, and where Optum and UMR come in.',
     lead: 'Yes, Kelly accepts UnitedHealthcare for individual therapy, in person in Fort Thomas and online for clients in Kentucky and Ohio. Mental health benefits on these plans are often handled by a sister company, Optum.',
     sections: [
       {
@@ -279,6 +276,11 @@ export const insurancePages: ContentPage[] = [
           'Networks can differ between employer, Marketplace, Medicare, and Medicaid plans. Confirm yours with the number on your card before your first appointment.',
       },
       {
+        question: 'My card says UMR. Is that UnitedHealthcare?',
+        answer:
+          'UMR is a UnitedHealthcare company that runs health plans for employers. Kelly accepts UMR too. Your own plan’s rules apply, so call the number on your UMR card to confirm before your first visit.',
+      },
+      {
         question: 'What if I have not met my deductible?',
         answer:
           'You may pay the plan’s full allowed amount until you do. Ask UnitedHealthcare what that amount is, so the first bill is not a surprise.',
@@ -287,7 +289,7 @@ export const insurancePages: ContentPage[] = [
     related: [
       '/fees-insurance',
       '/services/individual-therapy',
-      '/resources/first-therapy-session',
+      '/insurance/umr',
       '/online-therapy',
     ],
     sources: [
@@ -301,7 +303,6 @@ export const insurancePages: ContentPage[] = [
       },
       PARITY,
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -330,7 +331,7 @@ export const insurancePages: ContentPage[] = [
           'Check your benefits site, or ask HR, whether your employer offers Lyra',
           'Create an account and see how many sessions you have',
           'Ask whether Kelly Baker Curry, LCSW is available to you',
-          'Choose Lyra on the [appointment request form](/contact) so the office knows',
+          '[Tell the office](/contact) you plan to use Lyra',
         ],
       },
       {
@@ -369,7 +370,6 @@ export const insurancePages: ContentPage[] = [
         href: 'https://www.lyrahealth.com/faqs/',
       },
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -437,7 +437,6 @@ export const insurancePages: ContentPage[] = [
       { label: 'MedBen: Members', href: 'https://www.medben.com/members/' },
       PARITY,
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -491,7 +490,7 @@ export const insurancePages: ContentPage[] = [
       {
         question: 'What should I send the office before my first visit?',
         answer:
-          'Choose Custom Design Benefits on the appointment request form. The office may ask for details from your card, because benefits may need to be checked before your appointment is confirmed.',
+          'Tell the office you have Custom Design Benefits. The office may ask for details from your card, because benefits may need to be checked before your appointment is confirmed.',
       },
     ],
     related: [
@@ -507,7 +506,162 @@ export const insurancePages: ContentPage[] = [
       },
       PARITY,
     ],
-    service: 'individual',
     updated: UPDATED,
+  },
+  {
+    path: '/insurance/umr',
+    kind: 'insurance',
+    plan: 'UMR',
+    name: 'UMR',
+    h1: 'Therapist who accepts UMR in Northern Kentucky',
+    seoTitle: 'UMR Therapist in Northern Kentucky & Cincinnati | LCSW',
+    metaDescription:
+      'Therapist who accepts UMR for individual therapy in Fort Thomas, KY, near Cincinnati, and online. How UMR works, and what to ask before your first visit.',
+    summary: 'What UMR is, which network you have, and what to ask.',
+    lead: 'Yes, Kelly accepts UMR for individual therapy, in person in Fort Thomas and online for clients in Kentucky and Ohio. UMR runs health plans for employers, so what you pay depends on the plan your employer chose.',
+    sections: [
+      {
+        heading: 'What UMR does',
+        paragraphs: [
+          'UMR is a UnitedHealthcare company, but it is not an insurance plan in the usual sense. Many larger employers pay for their workers’ health care themselves and hire UMR to handle the cards, claims, and phone calls.',
+          'That is why two people with UMR cards can have very different therapy benefits. Your employer sets the rules, and UMR carries them out.',
+        ],
+      },
+      {
+        heading: 'Find the network on your card',
+        paragraphs: [
+          'UMR works with [many provider networks](https://www.umr.com/find-a-provider). Some carry the UnitedHealthcare name, and others belong to different companies. Look for a network name or a second logo on your card, and have it ready when you call.',
+          'If you sign in at umr.com first, the provider search is limited to your own network.',
+        ],
+      },
+      {
+        heading: 'What to ask UMR about therapy',
+        paragraphs: ['Call the toll-free number on your card and ask:'],
+        bullets: [
+          'Is Kelly Baker Curry, LCSW in network for my plan?',
+          'Who handles my mental health benefits, UMR or someone else?',
+          'What is my copay or coinsurance for outpatient therapy?',
+          'Have I met my deductible, and does it apply to therapy?',
+          'Are video sessions covered in Kentucky and Ohio?',
+        ],
+      },
+      {
+        heading: 'What you can use UMR for here',
+        paragraphs: [
+          'UMR can be used for [individual therapy](/services/individual-therapy), including support for [anxiety](/specialties/anxiety-therapy), [depression](/specialties/depression-therapy), and [burnout](/specialties/stress-and-burnout). Couples, family, and coparenting sessions are [self-pay](/fees-insurance#couples-family-insurance).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Is UMR the same as UnitedHealthcare?',
+        answer:
+          'UMR is owned by UnitedHealthcare, but the plans are run separately. Use the phone number and website on your UMR card, not the general UnitedHealthcare line.',
+      },
+      {
+        question: 'Will my employer know I am in therapy?',
+        answer:
+          'Privacy law limits what a health plan can share with an employer. If this worries you, ask UMR what your employer can see, or ask Kelly about paying directly.',
+      },
+      {
+        question: 'Does UMR require a referral for therapy?',
+        answer:
+          'It depends on your employer’s plan. Ask whether you need a referral or prior approval when you call about your benefits.',
+      },
+    ],
+    related: [
+      '/insurance/unitedhealthcare',
+      '/fees-insurance',
+      '/services/individual-therapy',
+      '/areas-served',
+    ],
+    sources: [
+      {
+        label: 'UMR: Find a provider',
+        href: 'https://www.umr.com/find-a-provider',
+      },
+      PARITY,
+    ],
+    updated: '2026-12-29',
+  },
+  {
+    path: '/insurance/medical-mutual',
+    kind: 'insurance',
+    plan: 'Medical Mutual',
+    name: 'Medical Mutual',
+    h1: 'Therapist who accepts Medical Mutual near Cincinnati',
+    seoTitle: 'Medical Mutual Therapist Near Cincinnati & NKY | LCSW',
+    metaDescription:
+      'Therapist who accepts Medical Mutual of Ohio for individual therapy, in Fort Thomas, KY near Cincinnati, and online. SuperMed, and what to ask your plan.',
+    summary: 'Using an Ohio plan at a Northern Kentucky office.',
+    lead: 'Yes, Kelly accepts Medical Mutual for individual therapy. You can meet at her office in Fort Thomas, across the river from Cincinnati, or online if you are in Ohio or Kentucky.',
+    sections: [
+      {
+        heading: 'An Ohio insurer that reaches Northern Kentucky',
+        paragraphs: [
+          'Medical Mutual is an Ohio company, so members often wonder whether they can see someone in Kentucky. Medical Mutual says its [SuperMed network](https://www.medmutual.com/About-Medical-Mutual/Our-Subsidiaries) covers Ohio and three Kentucky counties: Boone, Kenton, and Campbell. Fort Thomas is in Campbell County.',
+          'Not every plan uses SuperMed, so check which network is printed on your card.',
+        ],
+      },
+      {
+        heading: 'HMO or PPO: why it matters',
+        paragraphs: [
+          'Medical Mutual notes that its HMO plans usually do not cover care outside the network, while PPO and POS plans may cover it at a lower level. If you have an HMO, confirm that Kelly is in your network before you book.',
+          'You can look her up in the [Medical Mutual provider search](https://providersearch.medmutual.com/). Logging in first shows results for your own plan.',
+        ],
+      },
+      {
+        heading: 'What to ask Medical Mutual',
+        paragraphs: ['Call the number on your card and ask:'],
+        bullets: [
+          'Is Kelly Baker Curry, LCSW in network for my exact plan?',
+          'Is her Fort Thomas, Kentucky office covered the same as an Ohio office?',
+          'What will I pay for each outpatient therapy visit?',
+          'Does my deductible apply first?',
+          'Are video sessions covered?',
+        ],
+      },
+      {
+        heading: 'What it can cover here',
+        paragraphs: [
+          'You can use Medical Mutual for [individual therapy](/services/individual-therapy). Couples, family, and coparenting sessions are [self-pay](/fees-insurance#couples-family-insurance). If you live in Ohio, there is more about [therapy for Cincinnati and Ohio clients](/areas-served/cincinnati-ohio).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Can I use Medical Mutual at a Kentucky therapist’s office?',
+        answer:
+          'Often, yes. Medical Mutual’s SuperMed network includes Campbell County, where the office is. Confirm that your own plan uses it and that Kelly is in network.',
+      },
+      {
+        question: 'Does Kelly take Medical Mutual Medicare Advantage?',
+        answer:
+          'Do not assume so. Medicare plans often have separate networks. Tell the office exactly which plan you have before you book.',
+      },
+      {
+        question: 'Is Medical Mutual the same as Blue Cross?',
+        answer:
+          'No. Medical Mutual is its own company. In Ohio, Blue Cross Blue Shield plans are usually sold under the Anthem name.',
+      },
+    ],
+    related: [
+      '/areas-served/cincinnati-ohio',
+      '/fees-insurance',
+      '/services/individual-therapy',
+      '/online-therapy',
+    ],
+    sources: [
+      {
+        label: 'Medical Mutual: SuperMed network and subsidiaries',
+        href: 'https://www.medmutual.com/About-Medical-Mutual/Our-Subsidiaries',
+      },
+      {
+        label: 'Medical Mutual: Provider search',
+        href: 'https://providersearch.medmutual.com/',
+      },
+      PARITY,
+    ],
+    updated: '2026-12-29',
   },
 ];

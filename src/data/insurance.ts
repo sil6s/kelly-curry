@@ -7,7 +7,8 @@
 export const INSURANCE_PLANS: Array<{
   value: string;
   name: string;
-  logo: string;
+  /** Without a logo file, the plan's name is set in type instead. */
+  logo?: string;
   /** The page about using this plan here. */
   page: string;
   onDark?: boolean;
@@ -35,6 +36,12 @@ export const INSURANCE_PLANS: Array<{
     name: 'UnitedHealthcare',
     logo: '/insurance/unitedhealthcare.svg',
     page: '/insurance/unitedhealthcare',
+  },
+  { value: 'UMR', name: 'UMR', page: '/insurance/umr' },
+  {
+    value: 'Medical Mutual',
+    name: 'Medical Mutual',
+    page: '/insurance/medical-mutual',
   },
   {
     value: 'MedBen',

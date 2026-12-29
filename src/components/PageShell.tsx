@@ -1,39 +1,20 @@
-'use client';
-
-import { createContext, useContext, useState, type ReactNode } from 'react';
-import ConsultationModal from './ConsultationModal';
-import type { AppointmentServiceType } from './ConsultationFlow';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
 import Footer from './Footer';
 import Header from './Header';
 import styles from '../styles/Website.module.css';
 
-const RequestContext = createContext<() => void>(() => {});
-
-/** Client wrapper so page content passed as children stays server-rendered. */
-export default function PageShell({
-  children,
-  service,
-}: {
-  children: ReactNode;
-  service?: AppointmentServiceType;
-}) {
-  const [isOpen, setIsOpen] = useState(false);
-  const open = () => setIsOpen(true);
-
+export default function PageShell({ children }: { children: ReactNode }) {
   return (
-    <RequestContext.Provider value={open}>
-      <Header onRequestConsultation={open} />
+    <>
+      <Header />
       <main className={styles['kbc-page']}>{children}</main>
       <Footer />
-      <ConsultationModal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        defaultService={service}
-      />
-    </RequestContext.Provider>
+    </>
   );
 }
 
+/** Leads to the booking page, which explains the steps before SimplePractice. */
 export function RequestButton({
   children,
   quiet,
@@ -42,14 +23,12 @@ export function RequestButton({
   /** An underlined link style, for when another button leads. */
   quiet?: boolean;
 }) {
-  const open = useContext(RequestContext);
   return (
-    <button
-      type="button"
+    <Link
+      href="/book"
       className={styles[quiet ? 'kbc-link-quiet' : 'kbc-pill']}
-      onClick={open}
     >
       {children}
-    </button>
+    </Link>
   );
 }

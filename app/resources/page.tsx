@@ -11,6 +11,16 @@ export const metadata = pageMetadata({
 
 const TOPICS = [
   {
+    heading: 'Northern Kentucky guides',
+    intro: 'Local help, local numbers, and how things work around here.',
+    slugs: [
+      'marriage-counseling-northern-kentucky',
+      'coparenting-in-northern-kentucky',
+      'grief-support-northern-kentucky',
+      'mental-health-resources-northern-kentucky',
+    ],
+  },
+  {
     heading: 'Starting therapy',
     intro: 'What to expect, how to choose, and how to make it fit your week.',
     slugs: [
@@ -36,6 +46,7 @@ const TOPICS = [
     intro: 'Ways to start conversations that are easy to put off.',
     slugs: [
       'ask-your-partner-to-try-couples-therapy',
+      'parallel-parenting-vs-coparenting',
       'coparenting-communication-tips',
       'talking-to-children-about-separation',
     ],

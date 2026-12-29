@@ -8,7 +8,7 @@ const STEPS = [
     num: '01',
     stage: 0,
     title: 'Reach out',
-    body: 'Share a little about what you are looking for and the best way to contact you.',
+    body: 'Request an appointment online, or call, text, or send a message with a question first.',
   },
   {
     num: '02',

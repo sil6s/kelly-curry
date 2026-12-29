@@ -15,7 +15,8 @@ export const PHONE_HREF: string | null = PHONE
 export const EMAIL = 'contact@kbc-therapy.com';
 
 /**
- * SimplePractice Client Portal, for existing clients only. The /portal redirect
+ * SimplePractice portal. Its first screen asks new and existing clients to pick
+ * a path, so /book sends new clients here too. The /portal redirect
  * in next.config.js must use the same address.
  */
 export const PORTAL_URL = 'https://kbc-therapy.clientsecure.me';
