@@ -3375,6 +3375,21 @@ ul.kbc-insurance-cards-row .kbc-insurance-card {
 .kbc-insurance-logo img {
   object-fit: contain;
 }
+/* Plan name set in type, for plans without a logo file */
+.kbc-insurance-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--charcoal);
+}
+.kbc-plan-tile .kbc-insurance-wordmark {
+  font-size: 2.1rem;
+}
 .kbc-insurance-logo-dark {
   background: var(--charcoal);
 }
@@ -5647,7 +5662,7 @@ a.kbc-insurance-card:focus-visible {
   font-weight: 600;
   color: var(--charcoal);
 }
-.kbc-existing-new button {
+.kbc-existing-new a {
   padding: 0 0 4px;
   background: none;
   border-width: 0 0 1px;
@@ -5664,6 +5679,110 @@ a.kbc-insurance-card:focus-visible {
   }
   .kbc-existing-new {
     padding: 24px 24px 0;
+  }
+}
+
+/* ---------- BOOKING PAGE ---------- */
+.kbc-book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 48px 88px;
+}
+.kbc-book .kbc-page-h2 {
+  margin-bottom: 40px;
+}
+.kbc-directions-steps .kbc-book-note {
+  margin: 16px 0;
+  padding: 16px 20px;
+  background: var(--cream);
+  border-left: 3px solid var(--dusty-rose);
+}
+.kbc-book-note strong {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.kbc-book-note a {
+  color: var(--dusty-rose);
+}
+.kbc-book-ready {
+  position: sticky;
+  top: 112px;
+  padding: 36px 32px;
+  background: var(--cream);
+  border-radius: 24px;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: #5f5a54;
+}
+.kbc-book-ready h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+.kbc-book-ready ul {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.kbc-book-ready li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.kbc-book-ready li > span {
+  flex: none;
+}
+.kbc-book-ready p {
+  margin: 20px 0 0;
+  font-size: 0.92rem;
+}
+@media (max-width: 960px) {
+  .kbc-book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kbc-book-ready {
+    position: static;
+    order: -1;
+  }
+}
+
+/* ---------- BOOKING NOTICE ---------- */
+.kbc-booking .kbc-body {
+  margin: 0 0 28px;
+}
+.kbc-booking-note {
+  margin: 24px 0 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.kbc-booking-note a {
+  white-space: nowrap;
+}
+.kbc-booking-note + .kbc-booking-note {
+  margin-top: 12px;
+}
+.kbc-contact-stacked .kbc-booking {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px;
+  background: var(--white);
+  border: 1px solid rgba(46, 43, 38, 0.1);
+  border-radius: 24px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .kbc-contact-stacked .kbc-booking {
+    padding: 32px 24px;
+  }
+  .kbc-modal {
+    padding: 40px 24px 32px;
   }
 }
 

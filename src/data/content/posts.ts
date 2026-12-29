@@ -59,7 +59,7 @@ export const posts: ContentPage[] = [
       {
         question: 'Can I switch between in-person and online therapy?',
         answer:
-          'Yes, when times are open. Tell the office what you would like on your appointment request, and talk with Kelly as your needs change.',
+          'Yes, when times are open. Tell the office what you would like when you request an appointment, and talk with Kelly as your needs change.',
       },
       {
         question: 'Does online therapy cost less?',

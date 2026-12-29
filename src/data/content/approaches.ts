@@ -71,7 +71,6 @@ export const approaches: ContentPage[] = [
         href: 'https://www.apa.org/ptsd-guideline/patients-and-families/cognitive-behavioral',
       },
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -139,7 +138,6 @@ export const approaches: ContentPage[] = [
         href: 'https://www.nimh.nih.gov/health/topics/psychotherapies',
       },
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -207,7 +205,6 @@ export const approaches: ContentPage[] = [
         href: 'https://www.thehotline.org/',
       },
     ],
-    service: 'couples',
     updated: UPDATED,
   },
 ];

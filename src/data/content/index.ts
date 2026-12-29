@@ -1,13 +1,17 @@
 import { serviceDetails } from '../serviceDetails';
+import { divorceCounseling, nearbyAreas } from './areas';
 import { approaches } from './approaches';
 import { articles as earlierArticles } from './articles';
+import { guides } from './guides';
 import { posts } from './posts';
 import { insurancePages } from './insurance';
-import { areas, onlineTherapy } from './local';
-import { specialties } from './specialties';
+import { areas as mainAreas, onlineTherapy } from './local';
+import { specialties as mainSpecialties } from './specialties';
 import type { ContentPage } from './types';
 
-const articles = [...posts, ...earlierArticles];
+const areas = [...mainAreas, ...nearbyAreas];
+const specialties = [...mainSpecialties, divorceCounseling];
+const articles = [...guides, ...posts, ...earlierArticles];
 
 export {
   approaches,
@@ -39,6 +43,16 @@ export type LinkCard = {
 };
 
 const CORE_LINKS: LinkCard[] = [
+  {
+    href: '/book',
+    title: 'Book an appointment',
+    body: 'Each booking step explained, and what to have ready.',
+  },
+  {
+    href: '/areas-served',
+    title: 'Areas served',
+    body: 'Drive times and ways to meet across Northern Kentucky and Cincinnati.',
+  },
   {
     href: '/about',
     title: 'About Kelly',

@@ -93,7 +93,6 @@ export const specialties: ContentPage[] = [
       },
       NIMH_THERAPY,
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -178,7 +177,6 @@ export const specialties: ContentPage[] = [
         href: 'https://988lifeline.org/',
       },
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -264,7 +262,6 @@ export const specialties: ContentPage[] = [
         href: 'https://www.psychiatry.org/patients-families/prolonged-grief-disorder',
       },
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -350,7 +347,6 @@ export const specialties: ContentPage[] = [
         href: 'https://www.ptsd.va.gov/',
       },
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -431,7 +427,6 @@ export const specialties: ContentPage[] = [
       },
       NIMH_THERAPY,
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -512,7 +507,6 @@ export const specialties: ContentPage[] = [
         href: 'https://www.nccih.nih.gov/health/stress',
       },
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -589,7 +583,6 @@ export const specialties: ContentPage[] = [
         href: 'https://www.apa.org/topics/psychotherapy',
       },
     ],
-    service: 'individual',
     updated: UPDATED,
   },
   {
@@ -675,7 +668,6 @@ export const specialties: ContentPage[] = [
         href: 'https://www.gottman.com/couples/',
       },
     ],
-    service: 'couples',
     updated: UPDATED,
   },
 
@@ -775,7 +767,6 @@ export const specialties: ContentPage[] = [
         href: 'https://www.thehotline.org/',
       },
     ],
-    service: 'couples',
     updated: UPDATED,
   },
   {
@@ -867,7 +858,6 @@ export const specialties: ContentPage[] = [
         href: 'https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Stepfamily-Problems-027.aspx',
       },
     ],
-    service: 'family',
     updated: UPDATED,
   },
 ];

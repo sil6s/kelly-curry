@@ -203,8 +203,8 @@ export default function ContactPage() {
               for anything private.
             </p>
             <p className={styles['kbc-body']}>
-              Ready to begin therapy? Use the appointment request, so the office
-              has what it needs to follow up.
+              Ready to begin therapy? Request an appointment through
+              SimplePractice instead of using this form.
             </p>
             <RequestButton>Request an Appointment</RequestButton>
           </div>

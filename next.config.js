@@ -13,6 +13,7 @@ const nextConfig = {
         destination: 'https://kbc-therapy.clientsecure.me',
         permanent: false,
       },
+      { source: '/booking', destination: '/book', permanent: true },
       { source: '/blog', destination: '/resources', permanent: true },
       {
         source: '/insurance',

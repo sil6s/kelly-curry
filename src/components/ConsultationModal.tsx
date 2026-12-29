@@ -1,24 +1,24 @@
-import ConsultationFlow from './ConsultationFlow';
-import type { AppointmentServiceType } from './ConsultationFlow';
+import { SectionEyebrow } from './Atoms';
+import BookingNotice from './BookingNotice';
 import Modal from './Modal';
+import styles from '../styles/Website.module.css';
 
 type ConsultationModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  defaultService?: AppointmentServiceType;
 };
 
 export default function ConsultationModal({
   isOpen,
   onClose,
-  defaultService,
 }: ConsultationModalProps) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} titleId="consultation-title">
-      <ConsultationFlow
-        titleId="consultation-title"
-        defaultService={defaultService}
-      />
+      <SectionEyebrow>Request an Appointment</SectionEyebrow>
+      <h2 className={styles['kbc-modal-title']} id="consultation-title">
+        You’re heading to Kelly’s booking page
+      </h2>
+      <BookingNotice onLeave={onClose} />
     </Modal>
   );
 }

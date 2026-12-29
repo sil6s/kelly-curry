@@ -1,5 +1,3 @@
-import type { AppointmentServiceType } from '../components/ConsultationFlow';
-
 export type ServiceSlug =
   | 'individual-therapy'
   | 'couples-therapy'
@@ -14,7 +12,6 @@ type Line = { title: string; body: string };
 /** Paragraphs and line bodies may contain `[label](href)` links. */
 export type ServiceDetail = {
   slug: ServiceSlug;
-  serviceKey: AppointmentServiceType;
   title: string;
   seoTitle: string;
   metaDescription: string;
@@ -45,7 +42,6 @@ export type ServiceDetail = {
 export const serviceDetails: ServiceDetail[] = [
   {
     slug: 'individual-therapy',
-    serviceKey: 'individual',
     title: 'Individual Therapy',
     seoTitle: 'Individual Therapy in Fort Thomas KY | Kelly Baker Curry',
     metaDescription:
@@ -161,7 +157,7 @@ export const serviceDetails: ServiceDetail[] = [
       'Clients come to individual therapy from Fort Thomas and nearby towns, and online sessions work well when you are short on time or would like to talk from your own couch.',
     cost: [
       'Individual therapy is $150 for a 50-minute session. Kelly accepts the insurance plans below for individual therapy. Your benefits may need to be verified before the first visit.',
-      'Not sure what your plan covers? Choose “Not sure” on the request form and the office can help you with next steps.',
+      'Not sure what your plan covers? Call, text, or send a message and the office can help you with next steps.',
     ],
     faq: [
       {
@@ -186,7 +182,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: 'What if I am not sure whether therapy is right for me?',
         answer:
-          'You do not need to be certain before reaching out. The appointment request helps the office follow up about fit, availability, and next steps.',
+          'You do not need to be certain before reaching out. You can call, text, or send a message to ask about fit, availability, and next steps.',
       },
       {
         question: 'How long does individual therapy take?',
@@ -219,11 +215,10 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: 'couples-therapy',
-    serviceKey: 'couples',
     title: 'Couples Therapy',
-    seoTitle: 'Couples Therapy in Fort Thomas KY | Kelly Baker Curry, LCSW',
+    seoTitle: 'Couples Therapy & Marriage Counseling in Fort Thomas, KY',
     metaDescription:
-      'Couples therapy in Fort Thomas, KY, with Kelly Baker Curry, MSW, MEd, LCSW. Support for communication, trust, conflict, and relationship stress.',
+      'Couples therapy and marriage counseling in Fort Thomas, KY, with Kelly Baker Curry, LCSW. Help with communication, trust, and conflict. $175 a session.',
     ogDescription:
       'Support for couples who want to improve communication, rebuild connection, navigate conflict, or strengthen their relationship.',
     heroCopy:
@@ -393,7 +388,6 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: 'family-therapy',
-    serviceKey: 'family',
     title: 'Family Therapy',
     seoTitle: 'Family Therapy in Fort Thomas KY | Kelly Baker Curry, LCSW',
     metaDescription:
@@ -563,7 +557,6 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: 'coparenting-therapy',
-    serviceKey: 'coparenting',
     title: 'Coparenting Therapy',
     seoTitle: 'Coparenting Therapy in Fort Thomas KY | Kelly Baker Curry',
     metaDescription:
@@ -670,7 +663,7 @@ export const serviceDetails: ServiceDetail[] = [
       items: [
         {
           title: 'Either parent can reach out',
-          body: 'The request form lets you include the other parent, so you both hear about scheduling directly.',
+          body: 'One of you can make the first contact. Ask the office how to include the other parent in scheduling.',
         },
         {
           title: 'Agree on what matters for your child',
@@ -697,7 +690,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: 'Can both parents receive scheduling communication?',
         answer:
-          'Yes. The appointment request form allows additional people to be included for scheduling communication.',
+          'Ask when you first reach out. Tell the office how to contact the other parent, so scheduling can include you both.',
       },
       {
         question: 'Is this service court-related?',

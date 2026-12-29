@@ -12,7 +12,7 @@ export const homeFaq = [
   {
     question: 'Do you take insurance?',
     answer:
-      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, MedBen, Custom Design Benefits, and Lyra. Couples, family, and coparenting therapy are self-pay.',
+      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, UMR, Medical Mutual, MedBen, Custom Design Benefits, and Lyra. Couples, family, and coparenting therapy are self-pay.',
   },
   {
     question: 'What happens in the first session?',
@@ -27,7 +27,7 @@ export const homeFaq = [
   {
     question: 'What if I do not know which type of therapy I need?',
     answer:
-      'That is fine, and it is common. Choose the closest fit on the request form. Kelly will help you decide between individual, couples, family, and coparenting therapy.',
+      'That is fine, and it is common. Call, text, or send a message, and Kelly will help you decide between individual, couples, family, and coparenting therapy.',
   },
 ];
 
@@ -35,7 +35,7 @@ export const servicesFaq = [
   {
     question: 'Which of these therapy services is right for me?',
     answer:
-      'Start with who the problem involves. If it is mostly about how you feel, choose individual therapy. If it is between you and a partner, choose couples therapy. Family therapy is for the wider family, and coparenting therapy is for parents who live apart. If you are unsure, say so on the request form and the office can help.',
+      'Start with who the problem involves. If it is mostly about how you feel, choose individual therapy. If it is between you and a partner, choose couples therapy. Family therapy is for the wider family, and coparenting therapy is for parents who live apart. If you are unsure, call, text, or send a message and the office can help.',
   },
   {
     question: 'How much do therapy services cost?',
@@ -68,7 +68,7 @@ export const feesFaq = [
   {
     question: 'Does Kelly take insurance?',
     answer:
-      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, MedBen, Custom Design Benefits, and Lyra. Benefits and eligibility may need to be verified before an appointment is confirmed.',
+      'Yes, for individual therapy. Kelly accepts Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, UMR, Medical Mutual, MedBen, Custom Design Benefits, and Lyra. Benefits and eligibility may need to be verified before an appointment is confirmed.',
   },
   {
     question: 'Is couples or family therapy covered by insurance?',
@@ -82,11 +82,34 @@ export const feesFaq = [
   },
 ];
 
+export const bookingFaq = [
+  {
+    question: 'Can I use insurance?',
+    answer:
+      'Yes, for individual therapy only. Couples, family, and coparenting sessions are self-pay. If you plan to use insurance, have photos of the front and back of your card ready.',
+  },
+  {
+    question: 'What if I do not see my service or a time that works?',
+    answer:
+      'If no time suits you, choose “Join Waitlist” on the calendar page. If your service is not listed, call, text, or send a message and Kelly will help you book it.',
+  },
+  {
+    question: 'Do I need a portal account to book?',
+    answer:
+      'No. Choose “I’m a New Client” and follow the steps. The sign-in link is for people who already see Kelly.',
+  },
+  {
+    question: 'How much is a session?',
+    answer:
+      'A 50-minute session is $150 for individual therapy, $175 for couples therapy, $200 for family therapy, and $225 for coparenting therapy.',
+  },
+];
+
 export const contactFaq = [
   {
     question: 'How do I schedule a consultation?',
     answer:
-      'Use the appointment request form to share the service you are seeking, scheduling preferences, and payment information. The office will follow up about availability, fit, and next steps.',
+      'Choose “Request an Appointment” on any page. The booking page walks you through each step, then links to SimplePractice, the secure service Kelly uses for scheduling. If you do not see the service you need, call, text, or send a message.',
   },
   {
     question: 'Where is Kelly’s office located?',
@@ -96,7 +119,7 @@ export const contactFaq = [
   {
     question: 'How do existing clients sign in to the Client Portal?',
     answer:
-      'Open the Client Portal from the menu, or go to kbc-therapy.com/portal, and choose “I’m an existing client.” New clients do not need the portal to begin. They can send an appointment request instead.',
+      'Open the Client Portal from the menu, or go to kbc-therapy.com/portal, and choose “I’m an existing client.” New clients do not need the portal to begin. They can request an appointment instead.',
   },
   {
     question: 'Where do I park for my therapy session?',
@@ -304,7 +327,7 @@ export const siteSchema = {
           '@type': 'EducationalOccupationalCredential',
           credentialCategory: 'license',
           name: 'Licensed Clinical Social Worker (LCSW), Kentucky',
-          identifier: '254927',
+          identifier: '254297',
         },
         {
           '@type': 'EducationalOccupationalCredential',

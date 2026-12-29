@@ -12,13 +12,19 @@ export function InsuranceLogo({ plan }: { plan: Plan }) {
         plan.onDark ? styles['kbc-insurance-logo-dark'] : ''
       }`}
     >
-      <Image
-        src={plan.logo}
-        alt={`${plan.name} logo`}
-        fill
-        sizes="200px"
-        unoptimized
-      />
+      {plan.logo ? (
+        <Image
+          src={plan.logo}
+          alt={`${plan.name} logo`}
+          fill
+          sizes="200px"
+          unoptimized
+        />
+      ) : (
+        <span className={styles['kbc-insurance-wordmark']} aria-hidden="true">
+          {plan.name}
+        </span>
+      )}
     </div>
   );
 }

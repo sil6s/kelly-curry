@@ -65,7 +65,7 @@ export default function ExistingClients({
       <div className={styles['kbc-existing-new']}>
         <p>
           <strong>New here?</strong> You do not need a portal account to get
-          started. Send an appointment request first.
+          started. Request an appointment first.
         </p>
         {newClientAction}
       </div>

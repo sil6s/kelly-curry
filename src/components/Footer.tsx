@@ -33,6 +33,7 @@ export default function Footer() {
           <Link href="/patient-resources">Patient Resources</Link>
           <Link href="/resources">Therapy Blog</Link>
           <Link href="/contact">Contact</Link>
+          <Link href="/book">Book an appointment</Link>
           <PortalLink />
         </div>
         <div className={styles['kbc-footer-col']}>
@@ -42,6 +43,7 @@ export default function Footer() {
           <Link href="/specialties/grief-counseling">Grief</Link>
           <Link href="/specialties/trauma-therapy">Trauma</Link>
           <Link href="/specialties/premarital-counseling">Premarital</Link>
+          <Link href="/specialties/divorce-counseling">Divorce</Link>
           <Link href="/specialties">All specialties</Link>
         </div>
         <div className={styles['kbc-footer-col']}>
@@ -56,6 +58,10 @@ export default function Footer() {
           <Link href="/areas-served/cincinnati-ohio">
             Cincinnati &amp; Ohio
           </Link>
+          <Link href="/areas-served/campbell-county-ky">Newport</Link>
+          <Link href="/areas-served/covington-fort-mitchell-ky">Covington</Link>
+          <Link href="/areas-served/florence-union-ky">Florence</Link>
+          <Link href="/areas-served">All areas served</Link>
           <Link href="/online-therapy">Online therapy</Link>
         </div>
         <div className={styles['kbc-footer-col']}>

@@ -1,9 +1,7 @@
 'use client';
 
-import { useState } from 'react';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
-import ConsultationModal from '../components/ConsultationModal';
 import { SectionEyebrow } from '../components/Atoms';
 import CtaBand from '../components/CtaBand';
 import ExistingClients from '../components/ExistingClients';
@@ -77,11 +75,9 @@ const EXPECTATIONS = [
 ];
 
 export default function PatientResourcesPage() {
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
-
   return (
     <>
-      <Header onRequestConsultation={() => setIsConsultationOpen(true)} />
+      <Header />
       <main className={styles['kbc-page']}>
         <PageHero path="/patient-resources">
           <SectionEyebrow>Patient Resources</SectionEyebrow>
@@ -98,13 +94,9 @@ export default function PatientResourcesPage() {
 
         <ExistingClients
           newClientAction={
-            <button
-              type="button"
-              className={styles['kbc-link-quiet']}
-              onClick={() => setIsConsultationOpen(true)}
-            >
+            <a href="/book" className={styles['kbc-link-quiet']}>
               Request an Appointment
-            </button>
+            </a>
           }
         />
 
@@ -260,25 +252,17 @@ export default function PatientResourcesPage() {
 
         <CtaBand
           title="Ready to get started?"
-          body="Use the appointment request form to share what you are looking for, or contact Kelly directly with questions about forms, fees, or fit."
+          body="Request an appointment online, or contact Kelly directly with questions about forms, fees, or fit."
         >
-          <button
-            type="button"
-            className={styles['kbc-pill']}
-            onClick={() => setIsConsultationOpen(true)}
-          >
+          <a href="/book" className={styles['kbc-pill']}>
             Request an Appointment
-          </button>
+          </a>
           <a href="/contact" className={styles['kbc-link-quiet']}>
             Contact Kelly
           </a>
         </CtaBand>
       </main>
       <Footer />
-      <ConsultationModal
-        isOpen={isConsultationOpen}
-        onClose={() => setIsConsultationOpen(false)}
-      />
     </>
   );
 }

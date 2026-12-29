@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
-import ConsultationModal from '../components/ConsultationModal';
 import { SectionEyebrow } from '../components/Atoms';
 import { breadcrumbSchema, faqSchema, SITE_URL } from '../data/seo';
 import CtaBand from '../components/CtaBand';
@@ -300,7 +299,6 @@ const GROWTH = [0, 1, 2, 3] as const;
 const GUIDE_ICONS = ['heart', 'chat', 'home', 'clock'] as const;
 
 export default function ApproachPage() {
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [activeAudience, setActiveAudience] = useState(AUDIENCES[0].id);
   const selectedAudience =
     AUDIENCES.find((audience) => audience.id === activeAudience) ??
@@ -308,7 +306,7 @@ export default function ApproachPage() {
 
   return (
     <>
-      <Header onRequestConsultation={() => setIsConsultationOpen(true)} />
+      <Header />
       <main className={styles['kbc-page']}>
         <script
           type="application/ld+json"
@@ -342,13 +340,9 @@ export default function ApproachPage() {
                   work with Kelly can feel like.
                 </p>
                 <div className={styles['kbc-hero-actions']}>
-                  <button
-                    type="button"
-                    className={styles['kbc-pill']}
-                    onClick={() => setIsConsultationOpen(true)}
-                  >
+                  <a href="/book" className={styles['kbc-pill']}>
                     Request an Appointment
-                  </button>
+                  </a>
                   <a href="#sessions" className={styles['kbc-link-quiet']}>
                     See How Therapy Works
                   </a>
@@ -393,13 +387,9 @@ export default function ApproachPage() {
                 You do not need to know exactly what kind of therapy you need
                 before reaching out. The first step is simply a conversation.
               </p>
-              <button
-                type="button"
-                className={styles['kbc-pill']}
-                onClick={() => setIsConsultationOpen(true)}
-              >
+              <a href="/book" className={styles['kbc-pill']}>
                 Request an Appointment
-              </button>
+              </a>
             </div>
           </div>
         </section>
@@ -614,13 +604,9 @@ export default function ApproachPage() {
               ))}
             </div>
             <div className={styles['kbc-section-link-row']}>
-              <button
-                type="button"
-                className={styles['kbc-pill']}
-                onClick={() => setIsConsultationOpen(true)}
-              >
+              <a href="/book" className={styles['kbc-pill']}>
                 Start with a consultation
-              </button>
+              </a>
             </div>
           </div>
         </section>
@@ -723,23 +709,15 @@ export default function ApproachPage() {
           title="Ready to take the first step?"
           body="You do not have to have everything figured out before reaching out. Kelly will follow up about fit, availability, and next steps."
         >
-          <button
-            type="button"
-            className={styles['kbc-pill']}
-            onClick={() => setIsConsultationOpen(true)}
-          >
+          <a href="/book" className={styles['kbc-pill']}>
             Request an Appointment
-          </button>
+          </a>
           <a href="/contact" className={styles['kbc-link-quiet']}>
             Contact Kelly
           </a>
         </CtaBand>
       </main>
       <Footer />
-      <ConsultationModal
-        isOpen={isConsultationOpen}
-        onClose={() => setIsConsultationOpen(false)}
-      />
     </>
   );
 }

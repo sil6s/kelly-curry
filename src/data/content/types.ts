@@ -1,5 +1,3 @@
-import type { AppointmentServiceType } from '../../components/ConsultationFlow';
-
 export type ContentSection = {
   heading: string;
   paragraphs: string[];
@@ -26,7 +24,6 @@ export type ContentPage = {
   /** Paths of related pages, resolved to cards. */
   related: string[];
   sources: Array<{ label: string; href: string }>;
-  service?: AppointmentServiceType;
   /** ISO date of the last meaningful content change. */
   updated: string;
 };

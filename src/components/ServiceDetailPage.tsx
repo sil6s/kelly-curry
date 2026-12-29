@@ -238,7 +238,7 @@ export default function ServiceDetailPage({
   ];
 
   return (
-    <PageShell service={service.serviceKey}>
+    <PageShell>
       <div className={styles['kbc-service']}>
         <script
           type="application/ld+json"
@@ -452,8 +452,21 @@ export default function ServiceDetailPage({
                 >
                   Fort Thomas, Kentucky
                 </Link>
-                , a short drive from Newport, Bellevue, Highland Heights, Cold
-                Spring, Covington, and{' '}
+                , a short drive from{' '}
+                <Link
+                  href="/areas-served/campbell-county-ky"
+                  className={styles['kbc-text-link']}
+                >
+                  Newport, Bellevue, and Cold Spring
+                </Link>
+                ,{' '}
+                <Link
+                  href="/areas-served/covington-fort-mitchell-ky"
+                  className={styles['kbc-text-link']}
+                >
+                  Covington
+                </Link>
+                , and{' '}
                 <Link
                   href="/areas-served/cincinnati-ohio"
                   className={styles['kbc-text-link']}

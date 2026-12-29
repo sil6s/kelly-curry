@@ -12,7 +12,7 @@ const LICENSES = [
   {
     state: 'Kentucky',
     title: 'LCSW',
-    number: '254927',
+    number: '254297',
     verifyHref:
       'https://secure.kentucky.gov/formservices/BSW/LicenseVerification/search',
   },

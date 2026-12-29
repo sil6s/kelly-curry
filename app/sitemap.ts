@@ -12,9 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/approach',
     '/services',
     '/specialties',
+    '/areas-served',
     '/resources',
     '/patient-resources',
     '/contact',
+    '/book',
     '/fees-insurance',
     ...serviceDetails.map((service) => `/services/${service.slug}`),
   ];

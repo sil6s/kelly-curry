@@ -2,19 +2,21 @@ import type { ReactNode } from 'react';
 import { PORTAL_URL } from '../data/practice';
 import styles from '../styles/Website.module.css';
 
-/** Opens the SimplePractice Client Portal in a new tab. Sign-in happens there. */
+/** Opens SimplePractice in a new tab: the Client Portal unless `href` says so. */
 export default function PortalLink({
+  href = PORTAL_URL,
   children = 'Client Portal',
   className,
   onClick,
 }: {
+  href?: string;
   children?: ReactNode;
   className?: string;
   onClick?: () => void;
 }) {
   return (
     <a
-      href={PORTAL_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={className}
