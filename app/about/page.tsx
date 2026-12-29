@@ -1,3 +1,5 @@
+import JsonLd from '@/src/components/JsonLd';
+import { breadcrumbSchema, SITE_URL } from '@/src/data/seo';
 import AboutPage from '@/src/views/AboutPage';
 import { pageMetadata } from '@/src/data/metadata';
 
@@ -11,5 +13,15 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <AboutPage />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', url: SITE_URL },
+          { name: 'About', url: `${SITE_URL}/about` },
+        ])}
+      />
+      <AboutPage />
+    </>
+  );
 }

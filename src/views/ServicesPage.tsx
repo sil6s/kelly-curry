@@ -39,7 +39,7 @@ const SERVICES: Service[] = [
       'You take care of a lot of people. This is the place where someone pays attention to you. Bring the worry that keeps you up, the grief that caught you off guard, or the feeling that you have been running on empty.',
       'People often come for [anxiety](/specialties/anxiety-therapy), [grief](/specialties/grief-counseling), [depression](/specialties/depression-therapy), [trauma](/specialties/trauma-therapy), or [a big life change](/specialties/life-transitions).',
     ],
-    price: '$150 for 50 minutes. Insurance accepted.',
+    price: '$150 for 50 minutes. Insurance or self-pay.',
     photo: yellowField,
     alt: 'Woman in a cream sweater looking out over a field of yellow flowers',
   },
@@ -69,7 +69,7 @@ const SERVICES: Service[] = [
   },
   {
     href: '/services/coparenting-therapy',
-    name: 'Coparenting therapy',
+    name: 'Coparenting therapy or divorce support',
     heading: { text: 'Coparenting therapy:', em: 'one team for your child' },
     paragraphs: [
       'You are no longer together, and you will be raising a child together for years. These sessions keep the focus on your kids: calmer messages, smoother handoffs, and a few clear agreements you can both live with.',

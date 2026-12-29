@@ -12,6 +12,9 @@ export const PHONE_HREF: string | null = PHONE
   ? `tel:+1${(PHONE as string).replace(/\D/g, '')}`
   : null;
 
+/** The one business name for titles, share cards, and structured data. */
+export const BUSINESS_NAME = 'Kelly Baker Curry, LCSW';
+
 export const EMAIL = 'contact@kbc-therapy.com';
 
 /**

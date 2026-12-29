@@ -66,7 +66,7 @@ const CORE_LINKS: LinkCard[] = [
   {
     href: '/services',
     title: 'Therapy services',
-    body: 'Compare individual, couples, family, and coparenting therapy.',
+    body: 'Compare individual, couples, family, and coparenting therapy or divorce support.',
   },
   {
     href: '/fees-insurance',

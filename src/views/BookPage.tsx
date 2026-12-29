@@ -121,8 +121,8 @@ export default function BookPage() {
                 </p>
                 <p className={styles['kbc-book-note']}>
                   <strong>Using insurance?</strong> It can only be used for
-                  individual therapy. Couples, family, and coparenting sessions
-                  are self-pay.{' '}
+                  individual therapy. Couples, family, coparenting, and divorce
+                  support sessions are self-pay.{' '}
                   <Link href="/fees-insurance">See fees and plans</Link>
                 </p>
                 <p>

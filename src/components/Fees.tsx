@@ -27,7 +27,7 @@ const FEES = [
   },
   {
     amount: '$225',
-    label: 'Co-parenting Therapy',
+    label: 'Coparenting Therapy or Divorce Support',
     sub: '50 minutes',
     payOnly: 'Self-pay only',
     included:

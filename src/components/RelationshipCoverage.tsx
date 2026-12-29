@@ -24,8 +24,8 @@ export default function RelationshipCoverage() {
         <div className={styles['kbc-page-copy-stack']}>
           <p className={styles['kbc-body']}>
             We accept some insurance plans for individual therapy. Couples,
-            family, and co-parenting sessions are self-pay, and we want to be
-            open about why.
+            family, coparenting, and divorce support sessions are self-pay, and
+            we want to be open about why.
           </p>
           <h3>What insurance covers</h3>
           <p className={styles['kbc-body']}>

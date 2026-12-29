@@ -43,7 +43,7 @@ export default function Footer() {
           <Link href="/specialties/grief-counseling">Grief</Link>
           <Link href="/specialties/trauma-therapy">Trauma</Link>
           <Link href="/specialties/premarital-counseling">Premarital</Link>
-          <Link href="/specialties/divorce-counseling">Divorce</Link>
+          <Link href="/specialties/divorce-counseling">Divorce support</Link>
           <Link href="/specialties">All specialties</Link>
         </div>
         <div className={styles['kbc-footer-col']}>
@@ -69,7 +69,7 @@ export default function Footer() {
           <p>Individual therapy: $150</p>
           <p>Couples therapy: $175</p>
           <p>Family therapy: $200</p>
-          <p>Co-parenting therapy: $225</p>
+          <p>Coparenting or divorce support: $225</p>
           <p>50-minute sessions</p>
           <p>Mon to Thu, 9am to 6pm</p>
           <p>Virtual sessions Friday</p>

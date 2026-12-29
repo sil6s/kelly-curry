@@ -13,6 +13,9 @@ type Line = { title: string; body: string };
 export type ServiceDetail = {
   slug: ServiceSlug;
   title: string;
+  /** The service as the practice lists it: breadcrumbs, labels, structured data. */
+  officialName: string;
+  payment: 'Insurance or self-pay' | 'Self-pay';
   seoTitle: string;
   metaDescription: string;
   ogDescription: string;
@@ -43,6 +46,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: 'individual-therapy',
     title: 'Individual Therapy',
+    officialName: 'Individual Therapy',
+    payment: 'Insurance or self-pay',
     seoTitle: 'Individual Therapy in Fort Thomas KY | Kelly Baker Curry',
     metaDescription:
       'Individual therapy in Fort Thomas, KY, with Kelly Baker Curry, MSW, MEd, LCSW. Support for anxiety, grief, trauma, stress, and life transitions.',
@@ -216,6 +221,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: 'couples-therapy',
     title: 'Couples Therapy',
+    officialName: 'Couples Therapy',
+    payment: 'Self-pay',
     seoTitle: 'Couples Therapy & Marriage Counseling in Fort Thomas, KY',
     metaDescription:
       'Couples therapy and marriage counseling in Fort Thomas, KY, with Kelly Baker Curry, LCSW. Help with communication, trust, and conflict. $175 a session.',
@@ -389,6 +396,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: 'family-therapy',
     title: 'Family Therapy',
+    officialName: 'Family Therapy',
+    payment: 'Self-pay',
     seoTitle: 'Family Therapy in Fort Thomas KY | Kelly Baker Curry, LCSW',
     metaDescription:
       'Family therapy in Fort Thomas, KY, with Kelly Baker Curry, MSW, MEd, LCSW. Support for conflict, transitions, parenting stress, and communication.',
@@ -558,9 +567,11 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: 'coparenting-therapy',
     title: 'Coparenting Therapy',
-    seoTitle: 'Coparenting Therapy in Fort Thomas KY | Kelly Baker Curry',
+    officialName: 'Coparenting Therapy or Divorce Support',
+    payment: 'Self-pay',
+    seoTitle: 'Coparenting Therapy & Divorce Support in Fort Thomas, KY',
     metaDescription:
-      'Coparenting therapy in Fort Thomas, KY, with Kelly Baker Curry, MSW, MEd, LCSW. Structured support for parent communication and conflict reduction.',
+      'Coparenting therapy and divorce support in Fort Thomas, KY and online with Kelly Baker Curry, LCSW. Calmer communication and less conflict. Self-pay.',
     ogDescription:
       'Structured support for parents who want to communicate more effectively, reduce conflict, and stay focused on their child’s well-being.',
     heroCopy:
@@ -598,8 +609,8 @@ export const serviceDetails: ServiceDetail[] = [
           body: 'Two homes will never match perfectly. You can still agree on the few things that matter most.',
         },
         {
-          title: 'The separation is new',
-          body: 'If you are still working out [how to talk to your children about separation](/resources/talking-to-children-about-separation), you do not have to find the words alone.',
+          title: 'The separation or divorce is new',
+          body: 'If you are still working out [how to talk to your children about separation](/resources/talking-to-children-about-separation), you do not have to find the words alone. There is also [divorce support](/specialties/divorce-counseling) for what you are carrying yourself.',
         },
         {
           title: 'A new partner has joined the picture',
@@ -678,7 +689,7 @@ export const serviceDetails: ServiceDetail[] = [
     local:
       'Coparenting therapy in person gives you neutral ground that belongs to neither of you. Online sessions are worth asking about if you live in different towns or would rather not share a waiting area.',
     cost: [
-      'Coparenting therapy is $225 for a 50-minute session. It is a self-pay service.',
+      'Coparenting therapy or divorce support is $225 for a 50-minute session. It is a self-pay service.',
       '[Here is why couples and family work is not billed to insurance](/fees-insurance#couples-family-insurance).',
     ],
     faq: [

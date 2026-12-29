@@ -5,9 +5,9 @@ export const metadata = pageMetadata({
   path: '/',
   title: 'Therapist in Fort Thomas KY | Kelly Baker Curry, LCSW',
   description:
-    'Kelly Baker Curry, MSW, MEd, LCSW, offers individual, couples, family, and coparenting therapy in Fort Thomas, KY, serving clients in Kentucky and Ohio.',
+    'Individual, couples, and family therapy, plus coparenting therapy or divorce support, in Fort Thomas, KY and online. Kelly Baker Curry, LCSW.',
   ogDescription:
-    'Therapy in Fort Thomas, KY, for individuals, couples, families, and co-parents, with services available for clients in Kentucky and Ohio.',
+    'Individual therapy, family therapy, couples therapy, and coparenting therapy or divorce support in Fort Thomas, KY and online.',
 });
 
 export default function Page() {

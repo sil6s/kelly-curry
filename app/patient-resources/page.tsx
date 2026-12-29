@@ -1,3 +1,5 @@
+import JsonLd from '@/src/components/JsonLd';
+import { breadcrumbSchema, SITE_URL } from '@/src/data/seo';
 import PatientResourcesPage from '@/src/views/PatientResourcesPage';
 import { pageMetadata } from '@/src/data/metadata';
 
@@ -11,5 +13,15 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <PatientResourcesPage />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', url: SITE_URL },
+          { name: 'Patient Resources', url: `${SITE_URL}/patient-resources` },
+        ])}
+      />
+      <PatientResourcesPage />
+    </>
+  );
 }

@@ -49,7 +49,7 @@ export const nearbyAreas: ContentPage[] = [
         heading: 'Cost and insurance',
         paragraphs: [
           'Individual therapy is $150 for 50 minutes, and Kelly accepts [Aetna](/insurance/aetna), [Cigna](/insurance/cigna), [Anthem and other Blue Cross Blue Shield plans](/insurance/blue-cross-blue-shield), [UnitedHealthcare](/insurance/unitedhealthcare), [UMR](/insurance/umr), [Medical Mutual](/insurance/medical-mutual), [MedBen](/insurance/medben), [Custom Design Benefits](/insurance/custom-design-benefits), and [Lyra](/insurance/lyra).',
-          'Couples therapy is $175, family therapy is $200, and coparenting therapy is $225. Those three are self-pay.',
+          'Couples therapy is $175, family therapy is $200, and coparenting therapy or divorce support is $225. Those three are self-pay.',
         ],
       },
     ],
@@ -120,7 +120,7 @@ export const nearbyAreas: ContentPage[] = [
       {
         heading: 'Cost and insurance',
         paragraphs: [
-          'A 50-minute individual session is $150, and [several insurance plans are accepted](/fees-insurance). Couples therapy is $175, family therapy is $200, and coparenting therapy is $225, all self-pay.',
+          'A 50-minute individual session is $150, and [several insurance plans are accepted](/fees-insurance). Couples therapy is $175, family therapy is $200, and coparenting therapy or divorce support is $225, all self-pay.',
         ],
       },
     ],
@@ -138,7 +138,7 @@ export const nearbyAreas: ContentPage[] = [
       {
         question: 'Which insurance plans are accepted?',
         answer:
-          'For individual therapy: Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, UMR, Medical Mutual, MedBen, Custom Design Benefits, and Lyra. Couples, family, and coparenting therapy are self-pay.',
+          'For individual therapy: Aetna, Cigna, Blue Cross Blue Shield, UnitedHealthcare, UMR, Medical Mutual, MedBen, Custom Design Benefits, and Lyra. Couples, family, coparenting, and divorce support sessions are self-pay.',
       },
     ],
     related: [
@@ -256,7 +256,7 @@ export const nearbyAreas: ContentPage[] = [
         heading: 'Fees and Ohio insurance plans',
         paragraphs: [
           'Individual therapy is $150 for 50 minutes. Kelly accepts [several plans](/fees-insurance), including [Anthem](/insurance/blue-cross-blue-shield), [Medical Mutual](/insurance/medical-mutual), and [Custom Design Benefits](/insurance/custom-design-benefits). If your plan is from an Ohio employer, ask whether it covers a Kentucky office as well as video sessions.',
-          'Couples therapy is $175, family therapy is $200, and coparenting therapy is $225, all self-pay.',
+          'Couples therapy is $175, family therapy is $200, and coparenting therapy or divorce support is $225, all self-pay.',
         ],
       },
     ],
@@ -475,13 +475,13 @@ export const nearbyAreas: ContentPage[] = [
 export const divorceCounseling: ContentPage = {
   path: '/specialties/divorce-counseling',
   kind: 'specialty',
-  name: 'Divorce Counseling',
-  h1: 'Divorce counseling in Fort Thomas, KY',
-  seoTitle: 'Divorce Counseling in Northern Kentucky | Kelly Baker Curry',
+  name: 'Divorce Support',
+  h1: 'Divorce support and counseling in Fort Thomas, KY',
+  seoTitle: 'Divorce Support & Counseling in Northern Kentucky | LCSW',
   metaDescription:
-    'Divorce counseling in Fort Thomas, KY and online in Kentucky and Ohio. Support before, during, and after a divorce or separation, with an LCSW.',
+    'Divorce support in Fort Thomas, KY and online in Kentucky and Ohio, with an LCSW. Help before, during, and after a divorce or separation. Self-pay.',
   summary: 'Support for you before, during, and after a divorce or separation.',
-  lead: 'Divorce counseling is individual therapy for you while a marriage or long relationship is ending. It gives you a steady place to grieve, make decisions with a clearer head, and work out who you are on the other side. Kelly sees adults in Fort Thomas and online in Kentucky and Ohio.',
+  lead: 'Divorce support is for you while a marriage or long relationship is ending. It gives you a steady place to grieve, make decisions with a clearer head, and work out who you are on the other side. Kelly sees adults in Fort Thomas and online in Kentucky and Ohio.',
   checklist: {
     title: 'You may be',
     items: [
@@ -516,9 +516,9 @@ export const divorceCounseling: ContentPage = {
       ],
     },
     {
-      heading: 'Divorce counseling, couples therapy, or coparenting therapy?',
+      heading: 'Divorce support, couples therapy, or coparenting therapy?',
       paragraphs: [
-        'If you both want to work on the relationship, or decide its future together, look at [couples therapy](/services/couples-therapy). If the relationship is over and you share children, [coparenting therapy](/services/coparenting-therapy) is for the two of you as parents. Divorce counseling is yours alone.',
+        'If you both want to work on the relationship, or decide its future together, look at [couples therapy](/services/couples-therapy). If the relationship is over and you share children, [coparenting therapy](/services/coparenting-therapy) is for the two of you as parents. Divorce support is yours alone.',
       ],
     },
     {
@@ -530,13 +530,18 @@ export const divorceCounseling: ContentPage = {
     {
       heading: 'Cost and insurance',
       paragraphs: [
-        'Divorce counseling is billed as individual therapy, at $150 for 50 minutes. Kelly accepts [several insurance plans](/fees-insurance) for individual therapy. Insurers generally pay to treat a diagnosed condition, so ask yours what it covers.',
+        'Divorce support is self-pay and is not billed to insurance. It is $225 for a 50-minute session, the same as coparenting therapy. Insurance can only be used for [individual therapy](/services/individual-therapy). If you are not sure which one fits, [ask the office](/contact) before you book.',
       ],
     },
   ],
   faq: [
     {
-      question: 'Should I start divorce counseling before or after I file?',
+      question: 'Does insurance cover divorce support?',
+      answer:
+        'Not at this practice. Divorce support is self-pay. Insurance is accepted for individual therapy only.',
+    },
+    {
+      question: 'Should I start divorce support before or after I file?',
       answer:
         'Either is fine. Starting before can help you decide with more care. Starting after can help you get through it and recover.',
     },
@@ -551,14 +556,14 @@ export const divorceCounseling: ContentPage = {
         'Yes. You can be sure of the decision and still miss the person, the house, or the life you thought you would have.',
     },
     {
-      question: 'Can I do divorce counseling online?',
+      question: 'Can I do divorce support online?',
       answer:
         'Yes. Video sessions are held on Fridays for clients in Kentucky or Ohio. Make sure you have a private place to talk, especially if you still share a home.',
     },
   ],
   related: [
-    '/services/individual-therapy',
     '/services/coparenting-therapy',
+    '/services/individual-therapy',
     '/specialties/life-transitions',
     '/resources/coparenting-in-northern-kentucky',
   ],

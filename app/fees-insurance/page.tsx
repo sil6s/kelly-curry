@@ -5,7 +5,7 @@ export const metadata = pageMetadata({
   path: '/fees-insurance',
   title: 'Therapy Fees & Accepted Insurance in Fort Thomas KY',
   description:
-    'Session fees, accepted insurance, and payment details for individual, couples, family, and co-parenting therapy with Kelly Baker Curry, LCSW.',
+    'Individual therapy: insurance or self-pay. Family, couples, and coparenting therapy or divorce support: self-pay. See fees and accepted plans.',
 });
 
 export default function Page() {

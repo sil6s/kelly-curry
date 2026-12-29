@@ -4,10 +4,10 @@ import InsuranceLogos from './InsuranceLogos';
 import { RELATIONSHIP_COVERAGE_HREF } from './RelationshipCoverage';
 
 const RATES = [
-  { name: 'Individual', rate: '$150', note: 'Insurance accepted' },
+  { name: 'Individual', rate: '$150', note: 'Insurance or self-pay' },
   { name: 'Couples', rate: '$175', note: 'Self-pay' },
   { name: 'Family', rate: '$200', note: 'Self-pay' },
-  { name: 'Co-parenting', rate: '$225', note: 'Self-pay' },
+  { name: 'Coparenting or divorce support', rate: '$225', note: 'Self-pay' },
 ];
 
 /** The short version. The full details live on /fees-insurance. */

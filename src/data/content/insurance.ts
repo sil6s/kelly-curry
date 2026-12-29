@@ -48,7 +48,7 @@ export const insurancePages: ContentPage[] = [
       {
         heading: 'What you can use Aetna for here',
         paragraphs: [
-          'Aetna can be used for [individual therapy](/services/individual-therapy), including support for [anxiety](/specialties/anxiety-therapy), [depression](/specialties/depression-therapy), and [grief](/specialties/grief-counseling). Couples, family, and coparenting sessions are [self-pay](/fees-insurance#couples-family-insurance), whichever insurance you have.',
+          'Aetna can be used for [individual therapy](/services/individual-therapy), including support for [anxiety](/specialties/anxiety-therapy), [depression](/specialties/depression-therapy), and [grief](/specialties/grief-counseling). Couples, family, coparenting, and divorce support sessions are [self-pay](/fees-insurance#couples-family-insurance), whichever insurance you have.',
         ],
       },
     ],
@@ -122,7 +122,7 @@ export const insurancePages: ContentPage[] = [
       {
         heading: 'Using Cigna for individual therapy',
         paragraphs: [
-          'Cigna can be used for [individual therapy](/services/individual-therapy) with Kelly. People often come for [anxiety](/specialties/anxiety-therapy), [stress and burnout](/specialties/stress-and-burnout), or a [major life change](/specialties/life-transitions). Couples, family, and coparenting therapy are [self-pay](/fees-insurance#couples-family-insurance).',
+          'Cigna can be used for [individual therapy](/services/individual-therapy) with Kelly. People often come for [anxiety](/specialties/anxiety-therapy), [stress and burnout](/specialties/stress-and-burnout), or a [major life change](/specialties/life-transitions). Couples, family, coparenting, and divorce support sessions are [self-pay](/fees-insurance#couples-family-insurance).',
         ],
       },
     ],
@@ -191,7 +191,7 @@ export const insurancePages: ContentPage[] = [
       {
         heading: 'What your plan can cover here',
         paragraphs: [
-          'You can use BCBS for [individual therapy](/services/individual-therapy) with Kelly, [in person](/areas-served/northern-kentucky) or [online](/online-therapy). Couples, family, and coparenting sessions are [self-pay](/fees-insurance#couples-family-insurance).',
+          'You can use BCBS for [individual therapy](/services/individual-therapy) with Kelly, [in person](/areas-served/northern-kentucky) or [online](/online-therapy). Couples, family, coparenting, and divorce support sessions are [self-pay](/fees-insurance#couples-family-insurance).',
         ],
       },
     ],
@@ -260,7 +260,7 @@ export const insurancePages: ContentPage[] = [
       {
         heading: 'What you can use it for',
         paragraphs: [
-          'UnitedHealthcare can be used for [individual therapy](/services/individual-therapy), such as work on [trauma](/specialties/trauma-therapy), [self-esteem](/specialties/self-esteem-therapy), or [anxiety](/specialties/anxiety-therapy). Couples, family, and coparenting sessions are [self-pay](/fees-insurance#couples-family-insurance).',
+          'UnitedHealthcare can be used for [individual therapy](/services/individual-therapy), such as work on [trauma](/specialties/trauma-therapy), [self-esteem](/specialties/self-esteem-therapy), or [anxiety](/specialties/anxiety-therapy). Couples, family, coparenting, and divorce support sessions are [self-pay](/fees-insurance#couples-family-insurance).',
         ],
       },
     ],
@@ -350,7 +350,7 @@ export const insurancePages: ContentPage[] = [
       {
         question: 'Can I use Lyra for couples therapy with Kelly?',
         answer:
-          'Couples, family, and coparenting therapy are self-pay at this practice. The benefit can be used for individual therapy.',
+          'Couples, family, coparenting, and divorce support sessions are self-pay at this practice. The benefit can be used for individual therapy.',
       },
       {
         question: 'Do I need my health insurance card for Lyra?',
@@ -419,7 +419,7 @@ export const insurancePages: ContentPage[] = [
       {
         question: 'Can MedBen be used for family or couples therapy?',
         answer:
-          'At this practice it can be used for individual therapy only. Couples, family, and coparenting sessions are self-pay.',
+          'At this practice it can be used for individual therapy only. Couples, family, coparenting, and divorce support sessions are self-pay.',
       },
       {
         question: 'Can I see Kelly online with MedBen?',
@@ -548,7 +548,7 @@ export const insurancePages: ContentPage[] = [
       {
         heading: 'What you can use UMR for here',
         paragraphs: [
-          'UMR can be used for [individual therapy](/services/individual-therapy), including support for [anxiety](/specialties/anxiety-therapy), [depression](/specialties/depression-therapy), and [burnout](/specialties/stress-and-burnout). Couples, family, and coparenting sessions are [self-pay](/fees-insurance#couples-family-insurance).',
+          'UMR can be used for [individual therapy](/services/individual-therapy), including support for [anxiety](/specialties/anxiety-therapy), [depression](/specialties/depression-therapy), and [burnout](/specialties/stress-and-burnout). Couples, family, coparenting, and divorce support sessions are [self-pay](/fees-insurance#couples-family-insurance).',
         ],
       },
     ],
@@ -624,7 +624,7 @@ export const insurancePages: ContentPage[] = [
       {
         heading: 'What it can cover here',
         paragraphs: [
-          'You can use Medical Mutual for [individual therapy](/services/individual-therapy). Couples, family, and coparenting sessions are [self-pay](/fees-insurance#couples-family-insurance). If you live in Ohio, there is more about [therapy for Cincinnati and Ohio clients](/areas-served/cincinnati-ohio).',
+          'You can use Medical Mutual for [individual therapy](/services/individual-therapy). Couples, family, coparenting, and divorce support sessions are [self-pay](/fees-insurance#couples-family-insurance). If you live in Ohio, there is more about [therapy for Cincinnati and Ohio clients](/areas-served/cincinnati-ohio).',
         ],
       },
     ],
